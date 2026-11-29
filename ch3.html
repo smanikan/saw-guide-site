@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 3: Coordinate rotation | Acoustic waves course</title>
+<meta name="description" content="Material constants are tabulated along the crystal’s own axes X, Y, Z. A device is a slab cut at some angle, with the wave running in some direction on it.">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch3.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch3">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch3">
+<p class="eyebrow">Chapter 3 · Coordinate rotation</p>
+<h1>Rotations and Euler angles</h1>
+<p class="lead">Material constants are tabulated along the crystal’s own axes X, Y, Z. A device is a slab cut at some angle, with the wave running in some direction on it. This chapter is the bookkeeping that carries the constants from crystal axes to device axes x, y, z.</p>
+<div class="plain"><h3 id="s1">In plain words</h3>
+<p>A plank of wood is strong along the grain and weak across it. Saw it at an angle and the plank’s length no longer follows the grain, so its “lengthwise strength” becomes a mixture of the two. The wood has not changed; your choice of direction has. A crystal wafer is the same, with stiffness and piezoelectricity in place of strength, and this chapter is the arithmetic of that mixing.</p></div>
+
+<h2 id="s2">The idea in two dimensions</h2>
+<p>Nothing physical changes when you turn your coordinate axes. A force, a displacement, a state of stress stays what it is. Only the numbers you use to describe it change. The transformation matrix [a] holds the cosines of the angles between each new axis and each old axis; row 1 is the new x axis written in old coordinates, and so on.</p>
+<figure class="fig" data-scene="rot2d">
+  <canvas></canvas>
+  <div class="ctl"><label>Turn the axes by <input type="range" min="-90" max="90" step="1" data-k="ang" id="r2-a"><output data-for="ang" data-unit="°"></output></label></div>
+  <div class="ro"><div class="cell"><small>Components in X, Y</small><span data-o="old"></span></div><div class="cell"><small>Components in x, y</small><span data-o="new"></span></div><div class="cell"><small>[a]</small><span data-o="a"></span></div><div class="cell"><small>Length, unchanged</small><span data-o="len"></span></div></div>
+  <figcaption>{v′} = [a]{v}. Each new component is the projection of the same arrow onto a turned axis.</figcaption>
+</figure>
+
+<h2 id="s3">Two kinds of quantity, two rules</h2>
+<p>Quantities sort by how many times [a] has to be applied.</p>
+<div class="tbl"><table>
+<tr><th>Name</th><th>Examples</th><th>Rule</th><th>Why</th></tr>
+<tr><td>Primary variables</td><td>position, displacement, E, D</td><td>[r′] = [a][r]</td><td>one direction attached</td></tr>
+<tr><td>Secondary variables</td><td>stress [T], strain [S], permittivity [ϵ]</td><td>[R′] = [a][R][a]<sup>T</sup></td><td>two directions attached (for stress: the face and the force)</td></tr>
+</table></div>
+<p>The second rule has a consequence that surprises people the first time: a pure pull seen from turned axes contains shear.</p>
+<figure class="fig" data-scene="stressrot">
+  <canvas></canvas>
+  <div class="ctl"><label>Turn the element by <input type="range" min="0" max="90" step="1" data-k="ang" id="sr-a"><output data-for="ang" data-unit="°"></output></label></div>
+  <div class="ro"><div class="cell"><small>Normal stress on the x faces</small><span data-o="sx"></span></div><div class="cell"><small>Normal stress on the y faces</small><span data-o="sy"></span></div><div class="cell"><small>Shear stress</small><span data-o="t"></span></div><div class="cell"><small>Sum of normal stresses, unchanged</small><span data-o="sum"></span></div></div>
+  <figcaption>The bar is under the same uniaxial pull throughout. Only the orientation of the small element used to describe the stress changes. This is [T′] = [a][T][a]<sup>T</sup> drawn as a picture.</figcaption>
+</figure>
+
+<h2 id="s4">From the 3×3 rule to a 6×6 matrix</h2>
+<p>Hooke’s law uses six-entry columns, so the three-factor rule is rewritten as a single multiplication. Multiply out [a][T][a]<sup>T</sup>, collect the six independent results, and you can read off a 6×6 matrix [M] made of products of entries of [a]:</p>
+<div class="eq">{<i>T</i>′} = [<i>M</i>]{<i>T</i>} &nbsp;&nbsp;&nbsp; {<i>S</i>′} = [<i>N</i>]{<i>S</i>} &nbsp;&nbsp;&nbsp; [<i>M</i>]<sup>−1</sup> = [<i>N</i>]<sup>T</sup></div>
+<ul>
+<li>Top-left 3×3 block of [M]: squares of the entries of [a]. Normal stresses feed normal stresses.</li>
+<li>Top-right block: twice the products of pairs of entries. Shear feeds normal stress.</li>
+<li>Bottom-left block: products of pairs. Normal stress feeds shear.</li>
+<li>Bottom-right block: sums of cross products. Shear feeds shear.</li>
+<li>[N] is the same with the factor 2 moved from the top-right to the bottom-left block, because the strain column stores full γ.</li>
+</ul>
+<p>Two cautions: the six entries must be in the fixed order σ<sub>x</sub>, σ<sub>y</sub>, σ<sub>z</sub>, τ<sub>yz</sub>, τ<sub>xz</sub>, τ<sub>xy</sub>, and the strain column carries doubled shear.</p>
+<figure class="fig" data-scene="bond">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Rotate about <select data-k="axis"><option>Z</option><option>X</option><option>Y</option></select></label>
+    <label>Angle <input type="range" min="-180" max="180" step="1" data-k="ang" id="bd-a"><output data-for="ang" data-unit="°"></output></label>
+  </div>
+  <figcaption>For a rotation about Z, entry 3 (zz) is left alone, entries 1, 2 and 6 (xx, yy, xy) mix among themselves, and entries 4 and 5 (yz, xz) mix like the two components of a vector. Try 180°: [M] becomes diagonal with +1 and −1. That sign pattern is the starting point of Chapter 4.</figcaption>
+</figure>
+
+<h2 id="s5">Transforming the material constants</h2>
+<p>Write Hooke’s law in the new axes, substitute the rules for stress and strain, and compare:</p>
+<div class="tbl"><table>
+<tr><th>Property</th><th>Size</th><th>Transformation</th></tr>
+<tr><td>Stiffness</td><td>6×6</td><td>[c′] = [M][c][M]<sup>T</sup></td></tr>
+<tr><td>Compliance</td><td>6×6</td><td>[s′] = [N][s][N]<sup>T</sup></td></tr>
+<tr><td>Piezoelectric stress constants</td><td>3×6</td><td>[e′] = [a][e][M]<sup>T</sup></td></tr>
+<tr><td>Piezoelectric strain constants</td><td>3×6</td><td>[d′] = [a][d][N]<sup>T</sup></td></tr>
+<tr><td>Permittivity, thermal expansion</td><td>3×3</td><td>[ϵ′] = [a][ϵ][a]<sup>T</sup></td></tr>
+<tr><td>Link between the two piezoelectric matrices</td><td></td><td>[e] = [d][c], [d] = [e][s]</td></tr>
+</table></div>
+<p>[e] has one electrical index (a primary variable, one [a]) and one mechanical index (one [M]); that is why its rule mixes the two.</p>
+
+<h2 id="s6">Euler angles: three numbers define any cut</h2>
+<p>One convention is used throughout. Start with x, y, z lined up with X, Y, Z.</p>
+<ol class="steps">
+<li>Turn by <b>φ about Z</b>. z stays on Z; x and y swing round in the XY plane.</li>
+<li>Tilt by <b>θ about the new x</b>. This leans z away from Z.</li>
+<li>Turn by <b>ψ about the new z</b>. This spins x and y within the plane of the plate.</li>
+</ol>
+<p>The overall matrix is the product of the three single rotations, applied in that order. After it, z is the surface normal of the wafer and x is the direction the surface wave travels. Positive angles follow the right-hand rule: thumb along the axis, fingers show the positive sense.</p>
+<figure class="fig" data-scene="euler">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Named cut <select data-k="preset"><option value="0,0,0">ZX: Z-cut, X-propagating (0°, 0°, 0°)</option><option value="0,-90,0">YX: Y-cut, X-propagating (0°, −90°, 0°)</option><option value="0,-90,-90">YZ: Y-cut, Z-propagating (0°, −90°, −90°)</option><option value="90,90,0">XY: X-cut, Y-propagating (90°, 90°, 0°)</option><option value="0,38,0">128° Rt.-YX(∥), common for LiNbO₃ (0°, 38°, 0°)</option><option value="0,-47.25,0">ST quartz, 42.75° Rt.-YX(∥) (0°, −47.25°, 0°)</option><option value="0,-54.75,0">AT quartz, 35.25° Rt.-YX(∥) (0°, −54.75°, 0°)</option><option value="90,90,112">X-cut 112° LiTaO₃ (90°, 90°, 112°)</option></select></label>
+    <button class="btn" type="button" data-act="play">Play the three steps</button>
+  </div>
+  <div class="ctl">
+    <label>φ <input type="range" min="-180" max="180" step="0.25" data-k="phi" id="eu-a"><output data-for="phi" data-unit="°"></output></label>
+    <label>θ <input type="range" min="-180" max="180" step="0.25" data-k="theta" id="eu-b"><output data-for="theta" data-unit="°"></output></label>
+    <label>ψ <input type="range" min="-180" max="180" step="0.25" data-k="psi" id="eu-c"><output data-for="psi" data-unit="°"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Propagation x, in crystal axes</small><span data-o="x"></span></div><div class="cell"><small>Surface normal z, in crystal axes</small><span data-o="z"></span></div><div class="cell"><small>Transformation matrix [a]</small><span data-o="a"></span></div></div>
+  <figcaption>Each row of [a] is one device axis written in crystal coordinates. A plain Y cut has θ = −90°, which is why a cut “rotated 128° from Y” has θ = −90° + 128° = 38°.</figcaption>
+</figure>
+<h3 id="s7">What a rotation does to the constants</h3>
+<p>A crystal that looks simple in its own axes, with many zeros in its matrices, generally looks full and complicated in device axes. Those newly filled entries decide which wave components couple to each other.</p>
+<figure class="fig" data-scene="rotmat" data-opts='{"mat":"LiNbO3","theta":38}'>
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Material <select data-k="mat"><option value="LiNbO3">Lithium niobate LiNbO₃ (3m)</option><option value="LiTaO3">Lithium tantalate LiTaO₃ (3m)</option><option value="SiO2">Quartz SiO₂ (32)</option><option value="LGS">Langasite (32)</option><option value="ZnO">Zinc oxide ZnO (6mm)</option><option value="CdS">Cadmium sulfide CdS (6mm)</option><option value="GaAs">Gallium arsenide GaAs (-43m)</option><option value="BGO">Bi₁₂GeO₂₀ (23)</option><option value="Si">Silicon Si (m3m)</option><option value="Al2O3">Alumina Al₂O₃ (-3m)</option><option value="Iso">Isotropic solid</option></select></label>
+    <label>φ <input type="range" min="-180" max="180" step="1" data-k="phi" id="rm-a"><output data-for="phi" data-unit="°"></output></label>
+    <label>θ <input type="range" min="-180" max="180" step="1" data-k="theta" id="rm-b"><output data-for="theta" data-unit="°"></output></label>
+    <label>ψ <input type="range" min="-180" max="180" step="1" data-k="psi" id="rm-c"><output data-for="psi" data-unit="°"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Crystal</small><span data-o="cls"></span></div><div class="cell"><small>Non-zero stiffness entries</small><span data-o="nz"></span></div><div class="cell"><small>Compared with θ = φ = ψ = 0</small><span data-o="same"></span></div></div>
+  <figcaption>Material constants expressed in the rotated device axes, computed live from the constants tabulated in Chapter 4. Teal cells are positive, red cells negative, blank cells zero. Set all three angles to 0 to see the tabulated matrices.</figcaption>
+</figure>
+<div class="ex"><h3 id="s8">Worked example: where does the 128° cut point?</h3>
+<p>Euler angles (0°, 38°, 0°). Only the middle rotation is active: a tilt of θ = 38° about X.</p>
+<p class="calc">x stays (1, 0, 0): the wave still travels along crystal X<br>y becomes (0, cos 38°, sin 38°) = (0, 0.788, 0.616)<br>z becomes (0, −sin 38°, cos 38°) = (0, −0.616, 0.788): the wafer normal</p>
+<p>The normal is tilted 38° from Z, which is the same as 128° from +Y. Hence the name. Set the figure to this preset and compare the matrix.</p></div>
+<div class="warn"><h3 id="s9">Common mistakes</h3><ul>
+<li>Rotating the wrong way. Positive angles follow the right-hand rule about the stated axis.</li>
+<li>Applying the three rotations about the fixed crystal axes. The second and third are about the axes as already rotated.</li>
+<li>Using one rotation matrix for everything. Vectors take [a]; six-entry stress and strain columns take [M] and [N].</li>
+<li>Confusing a cut name with its Euler angle: a Y cut has θ = −90°, so “128° rotated Y” is θ = +38°.</li>
+</ul></div>
+<div class="key"><h3 id="s10">Keep from this chapter</h3><ul>
+<li>[a] is a table of direction cosines; its rows are the new axes.</li>
+<li>One-direction quantities take one [a]; two-direction quantities take two; the 6×6 matrices [M] and [N] do the same job on six-entry columns.</li>
+<li>(φ, θ, ψ) fixes both the wafer surface (z) and the propagation direction (x).</li>
+<li>Rotation never changes the physics, only the numbers you write it with.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: which Euler angles give a Y-cut, Z-propagating plate?</summary><p>(0°, −90°, −90°). The −90° tilt points z along Y; the further −90° turn about that normal swings x from X to Z. Select “YZ” in the figure to see it.</p></details>
+<details class="q"><summary>Check yourself: under a 180° turn about Z, which of the six stress entries change sign?</summary><p>Entries 4 and 5 (yz and xz). x and y both flip sign, so anything with exactly one of them flips; xx, yy, zz and xy do not. Set the [M] figure to Z and 180° to confirm.</p></details>
+<h2 id="s11">Every step: building the rotation tables</h2>
+<p>This section builds every table used above from the beginning, in the order you would program them.</p>
+<h3 id="s12">Step 1. The 3×3 table of direction cosines</h3>
+<p>Write the three new axes as arrows in the old axes. Put the components of new axis x′ in the first row, y′ in the second and z′ in the third. That table is [<i>a</i>]. For a turn of the axes by an angle <i>θ</i> about z it is</p>
+<div class="eq">[<i>a</i>] = <table class="mat"><tr><td>cos <i>θ</i></td><td>sin <i>θ</i></td><td>0</td></tr><tr><td>−sin <i>θ</i></td><td>cos <i>θ</i></td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></table></div>
+<p>The rows are perpendicular arrows of length one, so multiplying [<i>a</i>] by its transpose gives the identity. The inverse of a rotation table is simply its transpose, and undoing a rotation costs nothing.</p>
+<h3 id="s13">Step 2. One rule for arrows, another for stress</h3>
+<p>An arrow such as a force or a displacement is re-described by one multiplication: {<i>v</i>′} = [<i>a</i>]{<i>v</i>}. Stress links two arrows, the force on a face and the direction that face points in. Both arrows must be re-described, so the table is applied twice, once from each side.</p>
+<div class="eq">[<i>T</i>′] = [<i>a</i>] [<i>T</i>] [<i>a</i>]<sup>T</sup>  &nbsp;&nbsp;&nbsp;  [<i>S</i>′] = [<i>a</i>] [<i>S</i>] [<i>a</i>]<sup>T</sup></div>
+<h3 id="s14">Step 3. The same thing written out for a turn about z</h3>
+<div class="eq"><i>σ</i><sub>x</sub>′ = <i>σ</i><sub>x</sub> cos²<i>θ</i> + <i>σ</i><sub>y</sub> sin²<i>θ</i> + 2<i>τ</i><sub>xy</sub> sin<i>θ</i> cos<i>θ</i><br><i>σ</i><sub>y</sub>′ = <i>σ</i><sub>x</sub> sin²<i>θ</i> + <i>σ</i><sub>y</sub> cos²<i>θ</i> − 2<i>τ</i><sub>xy</sub> sin<i>θ</i> cos<i>θ</i><br><i>τ</i><sub>xy</sub>′ = (<i>σ</i><sub>y</sub> − <i>σ</i><sub>x</sub>) sin<i>θ</i> cos<i>θ</i> + <i>τ</i><sub>xy</sub> (cos²<i>θ</i> − sin²<i>θ</i>)</div>
+<p>Two checks are worth doing by eye. Add the first two lines: the sum <i>σ</i><sub>x</sub>′ + <i>σ</i><sub>y</sub>′ equals <i>σ</i><sub>x</sub> + <i>σ</i><sub>y</sub> for every angle, as it must, because the average pressure cannot depend on the viewpoint. And put a pure pull of 100 MPa along x at 45°: the lines give 50, 50 and −50 MPa.</p>
+<h3 id="s15">Step 4. Pack the double multiplication into one 6×6 table</h3>
+<p>The three lines above are linear in the stresses, so they can be written as one table acting on the six-entry stress column: {<i>T</i>′} = [<i>M</i>]{<i>T</i>}. Doing this for a general rotation gives a 6×6 table made of four 3×3 blocks.</p>
+<div class="tbl"><table>
+<tr><th>Block of [M]</th><th>Built from</th><th>Links</th></tr>
+<tr><td>Upper left</td><td>Squares of the entries of [a]</td><td>Normal stresses to normal stresses</td></tr>
+<tr><td>Upper right</td><td>Twice the products of two entries from the same row of [a]</td><td>Shear stresses to normal stresses</td></tr>
+<tr><td>Lower left</td><td>Products of two entries from the same column of [a]</td><td>Normal stresses to shear stresses</td></tr>
+<tr><td>Lower right</td><td>Sums of cross products of entries of [a]</td><td>Shear stresses to shear stresses</td></tr>
+</table></div>
+<p>The strain column needs its own table [<i>N</i>], because it stores twice the shear strain. [<i>N</i>] is the same as [<i>M</i>] except that the factor of two sits in the lower-left block instead of the upper-right. The two are tied together by a useful identity: the inverse of [<i>N</i>] is the transpose of [<i>M</i>].</p>
+<h3 id="s16">Step 5. Rotate the material constants</h3>
+<p>Start from Hooke’s law in the old axes, {<i>T</i>} = [<i>c</i>]{<i>S</i>}. Multiply by [<i>M</i>] to get the new stress, and replace the old strain by the inverse of [<i>N</i>] times the new strain. Using the identity of step 4, the stiffness in the new axes appears between two copies of [<i>M</i>]. The same argument gives every other table.</p>
+<div class="tbl"><table>
+<tr><th>Quantity</th><th>Rule in the new axes</th><th>Why this form</th></tr>
+<tr><td>Stiffness</td><td>[c′] = [M][c][M]ᵀ</td><td>Links a stress column to a strain column</td></tr>
+<tr><td>Compliance</td><td>[s′] = [N][s][N]ᵀ</td><td>Links a strain column to a stress column</td></tr>
+<tr><td>Piezoelectric stress constants</td><td>[e′] = [a][e][M]ᵀ</td><td>Links a three-entry field to a six-entry stress</td></tr>
+<tr><td>Piezoelectric strain constants</td><td>[d′] = [a][d][N]ᵀ</td><td>Links a three-entry field to a six-entry strain</td></tr>
+<tr><td>Permittivity</td><td>[ϵ′] = [a][ϵ][a]ᵀ</td><td>Links two three-entry arrows</td></tr>
+</table></div>
+<h3 id="s17">Step 6. Three Euler turns, multiplied in order</h3>
+<p>Each Euler angle is one simple turn with its own table. The turn <i>φ</i> about Z and the turn <i>ψ</i> about the new z have the form of step 1. The tilt <i>θ</i> about the new x is</p>
+<div class="eq">[<i>a</i><sub>θ</sub>] = <table class="mat"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>cos <i>θ</i></td><td>sin <i>θ</i></td></tr><tr><td>0</td><td>−sin <i>θ</i></td><td>cos <i>θ</i></td></tr></table>  &nbsp;&nbsp;&nbsp;  [<i>a</i>] = [<i>a</i><sub>ψ</sub>] [<i>a</i><sub>θ</sub>] [<i>a</i><sub>φ</sub>]</div>
+<p>The first turn stands on the right, because it acts on the crystal axes first. The order matters: turning then tilting does not give the same orientation as tilting then turning. As a check, set <i>θ</i> = −90° with the other two angles zero. The third row of the table, which is the new z axis, becomes (0, 1, 0): the surface normal now points along the crystal Y axis. That is the plain Y cut.</p>
+<h3 id="s18">Step 7. Four checks before trusting a rotated table</h3>
+<ul>
+<li>The rotated stiffness must still be symmetric about its diagonal.</li>
+<li>Rotating by the same angles in reverse order with opposite signs must return the original table to the last digit.</li>
+<li>An isotropic material must come out unchanged for every angle.</li>
+<li>Rotating a crystal by one of its own symmetry operations must also leave every table unchanged. Station 4 turns this last check into a method.</li>
+</ul>
+<h2 id="s19">Questions people ask at this point</h2>
+<h3 id="s20">Am I rotating the crystal or the axes?</h3>
+<p>The axes. The crystal sits still and you describe it from a new viewpoint that is lined up with the device: x along the direction of travel, z out of the surface. All the rotation tables in this course are of this “passive” kind. Mixing it up with turning the object itself flips the sign of every angle.</p>
+<h3 id="s21">Why not simply keep the crystal axes and work there?</h3>
+<p>You can, but then the surface is a tilted plane and the direction of travel is a slanted line, and every boundary condition becomes awkward. Rotating the constants once puts all the awkwardness into one table, after which the surface is always z = 0 and the wave always runs along x.</p>
+<h3 id="s22">Do different books use the same Euler angles?</h3>
+<p>No. The order of the turns and the names of the angles vary, and some authors rotate the object instead of the axes. Before comparing a cut between two sources, check that both give the same known result, for example that the 128° YX cut of lithium niobate comes out with a speed near 3990 m/s.</p>
+<h2 id="s23">Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A vector has components (1, 0) in the old axes. The axes are turned by 30° anticlockwise. What are its components in the new axes?</summary><p>x′ = cos 30° = 0.866, y′ = −sin 30° = −0.500. The vector did not move; the axes turned under it, so it appears to have turned the other way.</p></details>
+<details class="q"><summary>Problem 2. A bar carries a pure tension of 100 MPa along x. What are the stresses in axes turned by 45°?</summary><p>Apply the rotation twice: σ_x′ = 100·cos²45° = 50 MPa, σ_y′ = 100·sin²45° = 50 MPa, and the shear is −100·sin45°·cos45° = −50 MPa. A pure pull looks like equal pull in two directions plus shear when seen at 45°. That is why a bar in tension can fail along a slanted plane.</p></details>
+<details class="q"><summary>Problem 3. How many numbers are needed to specify (a) the direction of the surface normal of a wafer and (b) the complete orientation of a SAW device?</summary><p>A direction in space needs two angles, like latitude and longitude. The device also needs the direction of travel within the surface, which is one more angle. Three in total, which is why there are three Euler angles.</p></details>
+<details class="q"><summary>Problem 4. An isotropic material is rotated by any angle. What happens to its stiffness table? What does that tell you about a crystal whose table does change?</summary><p>Nothing happens: every direction is equivalent, so the table is identical in all axes. A table that changes under rotation is the mathematical statement that the material is anisotropic. The size of the change is a measure of how strongly the wave speed depends on direction.</p></details>
+<details class="q"><summary>Problem 5. Why does the 6×6 rotation table for strain differ from the one for stress?</summary><p>Because the strain column stores twice the shear strain, and the stress column stores the shear stress itself. The physics rotates in the same way, but the factor of two sits in different places, so the two 6×6 tables differ by factors of two in their off-diagonal blocks. Using the stress table on a strain column gives wrong shear terms.</p></details>
+<div class="quiz" data-quiz="ch3"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch3">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="ch2.html">← Chapter 2</a><a class="btn primary" href="ch4.html">Next: crystal symmetry →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

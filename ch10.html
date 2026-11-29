@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 10: Design and measurement | Acoustic waves course</title>
+<meta name="description" content="The earlier chapters explain what waves a crystal supports. This one turns that into engineering: how the two device families set their frequency, how a re">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch10.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch10">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch10">
+<p class="eyebrow">Chapter 10 · Design and measurement</p>
+<h1>From understanding waves to building and reading a device</h1>
+<p class="lead">The earlier chapters explain what waves a crystal supports. This one turns that into engineering: how the two device families set their frequency, how a resonator looks to an electrical instrument, how to size a SAW delay line, and how a wave becomes a sensor.</p>
+<div class="plain"><h3 id="s1">In plain words</h3>
+<p>A guitar string and an organ pipe both make a note, but one is tuned by its length and tension and the other by the length of an air column. BAW and SAW devices differ in the same way: a BAW device is tuned by how <em>thick</em> the piezoelectric plate is, a SAW device by how <em>far apart</em> the electrode fingers are.</p></div>
+
+<h2 id="s2">1. The two families at a glance</h2>
+<div class="tbl"><table>
+<tr><th></th><th>Bulk acoustic wave (BAW)</th><th>Surface acoustic wave (SAW)</th></tr>
+<tr><td>Wave travels</td><td>through the thickness of a plate or film</td><td>along the surface</td></tr>
+<tr><td>Electrodes</td><td>one on each face</td><td>interdigitated fingers on one face</td></tr>
+<tr><td>Frequency set by</td><td>thickness: f ≈ v / (2t)</td><td>finger period: f = v / λ, λ = 4 × finger width</td></tr>
+<tr><td>Made by</td><td>thinning a plate or depositing a film</td><td>one lithography step on a wafer</td></tr>
+<tr><td>Typical forms</td><td>quartz crystal (MHz), thin-film resonators on a membrane or on an acoustic mirror (GHz)</td><td>delay line, one-port and two-port resonators, filters</td></tr>
+<tr><td>Energy sits</td><td>in the whole thickness</td><td>within about one wavelength of the surface</td></tr>
+<tr><td>Good at</td><td>very high Q, high frequency, power handling</td><td>easy fabrication, access to the wave path for sensing and signal processing</td></tr>
+</table></div>
+<div class="ex"><h3 id="s3">Worked example: the same frequency, two ways</h3>
+<p>Target: 433.92 MHz.</p>
+<p class="calc">SAW on 128° YX LiNbO₃: λ = v/f = 3995 / 433.92×10⁶ = 9.21 µm → finger width λ/4 = 2.30 µm<br>BAW in AT quartz (shear speed 3360 m/s): t = v/(2f) = 3360 / (2 × 433.92×10⁶) = 3.87 µm</p>
+<p>The SAW version needs 2.3 µm lines, routine lithography. The BAW version needs a free-standing quartz plate under 4 µm thick, which is impractical; at this frequency a BAW device would use a deposited thin film instead. Below about 50 MHz the balance reverses: SAW fingers become wide and the device long, while a quartz plate tens of micrometres thick is easy.</p></div>
+
+<h2 id="s4">2. A resonator seen from its terminals</h2>
+<p>Whatever happens mechanically, an instrument only sees current and voltage. Near one resonance every piezoelectric resonator, BAW or SAW, behaves like a small circuit with two branches. One branch is the plain capacitance of the electrodes, C₀. The other, the motional branch, stands for the vibration: an inductor L₁ for the moving mass, a capacitor C₁ for the elastic spring, a resistor R₁ for the losses.</p>
+<figure class="fig" data-scene="bvd">
+  <canvas></canvas>
+  <div class="ctl">
+    <label><span>Resonance f<sub>s</sub></span> <input type="range" min="50" max="2500" step="1" data-k="fs" id="bv-f"><output data-for="fs" data-unit=" MHz"></output></label>
+    <label><span>Coupling k²<sub>eff</sub></span> <input type="range" min="0.02" max="8" step="0.02" data-k="k2" data-fmt="2" id="bv-k"><output data-for="k2" data-unit=" %"></output></label>
+    <label>Quality factor Q <input type="range" min="100" max="20000" step="100" data-k="Q" id="bv-q"><output data-for="Q"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Anti-resonance f<sub>a</sub></small><span data-o="fa"></span></div><div class="cell"><small>Spacing f<sub>a</sub> − f<sub>s</sub></small><span data-o="df"></span></div><div class="cell"><small>Capacitance ratio C₀/C₁</small><span data-o="r"></span></div><div class="cell"><small>Width of the resonance, f<sub>s</sub>/Q</small><span data-o="bw"></span></div><div class="cell"><small>Motional resistance (for C₀ = 1 pF)</small><span data-o="R"></span></div></div>
+  <figcaption>At f<sub>s</sub> the motional branch conducts freely: the admittance peaks. Slightly higher, at f<sub>a</sub>, the two branches cancel and almost no current flows. The gap between the two is a direct measure of coupling; the sharpness of the peaks measures Q.</figcaption>
+</figure>
+<div class="eq"><i>f</i><sub>s</sub> = <span class="fr"><span>1</span><span>2π√(<i>L</i><sub>1</sub><i>C</i><sub>1</sub>)</span></span> &nbsp;&nbsp; <i>f</i><sub>a</sub> = <i>f</i><sub>s</sub> √(1 + <span class="fr"><span><i>C</i><sub>1</sub></span><span><i>C</i><sub>0</sub></span></span>) &nbsp;&nbsp; <i>k</i>²<sub>eff</sub> = <span class="fr"><span><i>f</i><sub>a</sub>² − <i>f</i><sub>s</sub>²</span><span><i>f</i><sub>a</sub>²</span></span> &nbsp;&nbsp; <i>Q</i> = <span class="fr"><span>2π<i>f</i><sub>s</sub><i>L</i><sub>1</sub></span><span><i>R</i><sub>1</sub></span></span></div>
+<ul>
+<li><b>Strong coupling</b> (lithium niobate) pushes f<sub>a</sub> far from f<sub>s</sub>: wide filters are possible.</li>
+<li><b>Weak coupling</b> (quartz) keeps them close: narrow, very stable resonators.</li>
+<li><b>Q</b> is 2π times the energy stored divided by the energy lost per cycle. Left alone, a resonator rings for roughly Q/π cycles before its amplitude falls to 37 percent. Q also equals the centre frequency divided by the width of the resonance.</li>
+<li>The product k²·Q is the usual figure of merit: you want a resonator that both couples well and rings long.</li>
+</ul>
+
+<h2 id="s5">3. Reading a measurement</h2>
+<p>Radio-frequency devices are measured with a network analyser, which sends a wave down a cable and compares what comes back and what gets through. The results are the scattering parameters.</p>
+<div class="tbl"><table>
+<tr><th>Quantity</th><th>Meaning</th><th>What you read from it</th></tr>
+<tr><td>S₁₁</td><td>fraction of the signal reflected at port 1</td><td>a dip marks a resonance or a matched passband</td></tr>
+<tr><td>S₂₁</td><td>fraction transmitted from port 1 to port 2</td><td>passband shape of a filter or delay line</td></tr>
+<tr><td>Insertion loss</td><td>−20 log₁₀|S₂₁| at the peak</td><td>how much signal the device costs</td></tr>
+<tr><td>Bandwidth</td><td>width where S₂₁ is within 3 dB of its peak</td><td>how selective the device is</td></tr>
+<tr><td>Phase of S₂₁</td><td>how many cycles fit in the path</td><td>its slope against frequency gives the delay</td></tr>
+<tr><td>Q</td><td>f₀ divided by the 3 dB width of a resonance</td><td>how low the losses are</td></tr>
+</table></div>
+<h3 id="s6">The same data seen in time</h3>
+<p>Transform S₂₁ of a delay line to the time domain and the separate paths line up in order of arrival:</p>
+<ul>
+<li><b>At essentially zero delay:</b> electromagnetic feedthrough, the signal that jumps directly from input to output electrodes.</li>
+<li><b>At τ = path / v:</b> the acoustic signal you want.</li>
+<li><b>At 3τ:</b> the triple-transit echo, the wave that bounced off the output IDT, back off the input IDT, and arrived again.</li>
+</ul>
+<p>Because the three arrive at different times, they produce ripple in the frequency response: feedthrough and the main signal beat with a period of 1/τ, and the triple-transit echo adds ripple with a period of 1/(2τ). Seeing that ripple and knowing its period tells you which unwanted path is responsible.</p>
+
+<h2 id="s7">4. Sizing a SAW delay line</h2>
+<ol class="steps">
+<li><b>Choose the substrate</b> from what you need most: coupling, temperature stability, or wave type.</li>
+<li><b>Wavelength:</b> λ = v / f₀. Finger width and gap are λ/4 each.</li>
+<li><b>Finger pairs N:</b> bandwidth falls as 1/N. More pairs transduce more strongly but narrow the band.</li>
+<li><b>Path length:</b> sets the delay τ and, for a sensor, how much surface the wave samples.</li>
+<li><b>Aperture</b> (finger overlap): tens of wavelengths, so the beam stays collimated and the impedance is practical.</li>
+<li><b>Check temperature drift</b> with the TCD of Chapter 7.</li>
+</ol>
+<figure class="fig" data-scene="designer">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Centre frequency <input type="number" min="20" max="3000" step="0.01" data-k="f" id="ds-f"> MHz</label>
+    <label>Substrate <select data-k="sub"><option value="st">ST-X quartz</option><option value="ln128">128° YX LiNbO₃</option><option value="lnyz">YZ LiNbO₃</option><option value="lt112">X-112°Y LiTaO₃</option><option value="lt36">36° YX LiTaO₃</option></select></label>
+    <label>Finger pairs per IDT <input type="range" min="3" max="150" step="1" data-k="N" id="ds-n"><output data-for="N"></output></label>
+  </div>
+  <div class="ctl">
+    <label>Gap between IDTs <input type="range" min="10" max="600" step="5" data-k="Lg" id="ds-g"><output data-for="Lg" data-unit=" λ"></output></label>
+    <label>Aperture <input type="range" min="15" max="200" step="5" data-k="W" id="ds-w"><output data-for="W" data-unit=" λ"></output></label>
+    <label>Temperature swing <input type="range" min="10" max="150" step="5" data-k="dT" id="ds-t"><output data-for="dT" data-unit=" °C"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Wavelength</small><span data-o="lam"></span></div><div class="cell"><small>Finger width and gap</small><span data-o="we"></span></div><div class="cell"><small>Length of one IDT</small><span data-o="li"></span></div><div class="cell"><small>Centre-to-centre delay</small><span data-o="tau"></span></div><div class="cell"><small>3 dB bandwidth, two IDTs</small><span data-o="bw"></span></div><div class="cell"><small>Coupling K² of this substrate</small><span data-o="k2"></span></div><div class="cell"><small>Finger pairs that suit this K²</small><span data-o="nopt"></span></div><div class="cell"><small>Drift over the temperature swing</small><span data-o="drift"></span></div><div class="wide" data-o="note"></div></div>
+  <figcaption>A first-pass sizing tool. Substrate figures are typical published values (speed, K², first-order TCD) and vary with source and metallisation. Bandwidth uses the response of two identical uniform IDTs, 0.64·f₀/N. The suitable finger count is the standard estimate √(π / 4K²). It does not model electrode reflections, diffraction or matching networks.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>Substrate</th><th class="num">Speed (m/s)</th><th class="num">K² (%)</th><th class="num">TCD (ppm/°C)</th><th>Choose it when</th></tr>
+<tr><td>ST-X quartz</td><td class="num">3158</td><td class="num">0.11</td><td class="num">about 0</td><td>frequency must not drift: oscillators, resonant sensors</td></tr>
+<tr><td>128° YX LiNbO₃</td><td class="num">3992</td><td class="num">5.3</td><td class="num">75</td><td>strong signal, wide band, little bulk-wave interference</td></tr>
+<tr><td>YZ LiNbO₃</td><td class="num">3488</td><td class="num">4.8</td><td class="num">94</td><td>delay lines and signal processing where the beam must not spread</td></tr>
+<tr><td>X-112°Y LiTaO₃</td><td class="num">3290</td><td class="num">0.75</td><td class="num">18</td><td>a compromise between coupling and stability</td></tr>
+<tr><td>36° YX LiTaO₃</td><td class="num">4160</td><td class="num">about 5</td><td class="num">about 32</td><td>shear-horizontal (leaky) wave: filters, and sensing in liquids</td></tr>
+</table></div>
+<p class="note">Typical literature values for a free surface; treat them as starting points and confirm against your own substrate data.</p>
+<h3 id="s8">Where the loss goes</h3>
+<ul>
+<li><b>Bidirectionality.</b> A plain IDT launches half its power each way. Two of them cost at least 6 dB.</li>
+<li><b>Mismatch.</b> If the IDT’s impedance is far from the 50 Ω of the instrument, power is reflected before it becomes a wave.</li>
+<li><b>Weak coupling.</b> Low K² needs many finger pairs to transduce efficiently.</li>
+<li><b>Propagation.</b> Scattering, air loading and, for leaky waves, radiation into the bulk.</li>
+<li><b>Diffraction and beam steering.</b> A narrow aperture spreads; a non-zero Poynting angle walks the beam off the receiver.</li>
+</ul>
+
+<h2 id="s9">5. How a wave becomes a sensor</h2>
+<p>Anything that changes the wave’s speed or path length shifts the frequency or the delay. Each effect below is a perturbation of something from an earlier chapter.</p>
+<div class="tbl"><table>
+<tr><th>Stimulus</th><th>What it changes</th><th>Sign</th><th>Chapter</th></tr>
+<tr><td>Added mass on the surface</td><td>more inertia for the same stiffness</td><td>speed and frequency fall</td><td>2, 9</td></tr>
+<tr><td>Stiff film</td><td>extra restoring force</td><td>speed can rise</td><td>8</td></tr>
+<tr><td>Conductive film or liquid</td><td>shorts the wave’s electric field, as metallising does</td><td>speed falls by up to K²/2</td><td>6</td></tr>
+<tr><td>Temperature</td><td>expansion and stiffness</td><td>given by TCD</td><td>7</td></tr>
+<tr><td>Strain of the substrate</td><td>path length and, through the stiffness, speed</td><td>frequency usually falls as the path is stretched; size and sign depend on the cut</td><td>2, 7</td></tr>
+<tr><td>Viscous liquid</td><td>drags on the surface and adds loss</td><td>speed falls, loss rises</td><td>8</td></tr>
+</table></div>
+<div class="ex"><h3 id="s10">Worked example: how sensitive is a quartz microbalance?</h3>
+<p>The Sauerbrey relation for a thin rigid film on a thickness-shear resonator:</p>
+<p class="calc">Δf = −2 f₀² Δm / (A ρ v)<br>AT quartz: ρ = 2648 kg/m³, v = 3360 m/s, f₀ = 5 MHz<br>2 f₀² / (ρ v) = 2 × (5×10⁶)² / (2648 × 3360) = 5.62×10⁶ Hz per kg/m²<br>1 µg/cm² = 10⁻⁵ kg/m² → Δf ≈ −56 Hz</p>
+<p>A 5 MHz crystal shifts by about 56 Hz for one microgram per square centimetre, about the mass of a few molecular layers of a protein. Because the shift grows with f₀², higher-frequency devices are far more sensitive, which is the argument for SAW and thin-film sensors.</p></div>
+<h3 id="s11">Which wave for which environment</h3>
+<ul>
+<li><b>In air or vacuum:</b> a Rayleigh wave works well. Its vertical motion couples strongly to anything on the surface.</li>
+<li><b>In a liquid:</b> a Rayleigh wave’s vertical motion launches sound into the liquid and the wave is quickly lost. Waves that move sideways, shear-horizontal waves and Love waves, push no liquid ahead of them and survive. This is the main practical reason Love-wave sensors exist.</li>
+<li><b>On a membrane:</b> the flexure Lamb mode can be slower than sound in the liquid, so it cannot radiate into it either.</li>
+</ul>
+
+<h2 id="s12">6. The Smith chart: impedance as a picture</h2>
+<p>The Smith chart is a map of every possible impedance drawn inside a circle. The centre is a perfect match to 50 Ω, the rim is total reflection, the upper half is inductive, the lower half capacitive. It is simply the reflection coefficient S₁₁ plotted as a point, with grid lines of constant resistance and reactance added.</p>
+<figure class="fig" data-scene="smith">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Reactance of C₀ at resonance <input type="range" min="10" max="400" step="5" data-k="x0" id="sm-x"><output data-for="x0" data-unit=" Ω"></output></label>
+    <label><span>Coupling k²<sub>eff</sub></span> <input type="range" min="0.05" max="6" step="0.05" data-k="k2" data-fmt="2" id="sm-k"><output data-for="k2" data-unit=" %"></output></label>
+    <label>Q <input type="range" min="200" max="15000" step="100" data-k="Q" id="sm-q"><output data-for="Q"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Frequency at the red dot</small><span data-o="f"></span></div><div class="cell"><small>Impedance there</small><span data-o="z"></span></div><div class="cell"><small>|S₁₁| there</small><span data-o="s"></span></div><div class="cell"><small>Motional resistance R₁</small><span data-o="r1"></span></div></div>
+  <figcaption>The resonator of section 2 swept through resonance. Raise Q or the coupling and the loop grows. The loop passes through the centre, a perfect match, when the motional resistance equals 50 Ω and the static capacitance is tuned out; matching networks exist to arrange exactly that.</figcaption>
+</figure>
+
+<h2 id="s13">7. Where the energy is lost</h2>
+<div class="tbl"><table>
+<tr><th>Mechanism</th><th>Grows with</th><th>What to do about it</th></tr>
+<tr><td>Intrinsic material damping</td><td>about f²</td><td>choose a low-loss crystal; nothing else helps</td></tr>
+<tr><td>Air loading of the surface</td><td>about f</td><td>vacuum or hermetic package</td></tr>
+<tr><td>Scattering from grains, roughness, defects</td><td>steeply with f</td><td>single-crystal substrates, polished surfaces; a limit for ceramics and printed films</td></tr>
+<tr><td>Electrode resistance</td><td>thin, narrow or resistive metal</td><td>thicker metal, wider bus bars, better conductor</td></tr>
+<tr><td>Radiation into the bulk</td><td>leaky cuts, abrupt discontinuities</td><td>choice of cut; smooth transitions</td></tr>
+<tr><td>Diffraction and beam steering</td><td>small aperture, long path</td><td>wider aperture; cuts with zero Poynting angle</td></tr>
+<tr><td>Leakage past reflectors, anchor loss</td><td>too few strips; clamped supports</td><td>longer gratings; supports at nodes</td></tr>
+</table></div>
+<p>Two widely quoted empirical fits for propagation loss in air, in dB per microsecond with f in GHz: about 0.88·f² + 0.19·f for YZ lithium niobate and about 2.6·f² + 0.47·f for ST-X quartz. At 433 MHz that is 0.25 and 0.69 dB per microsecond, negligible on a short chip; at 2.45 GHz it is 5.7 and 17 dB per microsecond, which is why high-frequency devices are short. For resonators, the product f·Q is roughly a material constant, of order 10¹³ Hz for quartz, so the best achievable Q falls as frequency rises.</p>
+
+<h2 id="s14">8. Strain sensing in more detail</h2>
+<p>Stretching the substrate changes the frequency through two effects at once. The electrode period grows with the strain, which lowers the frequency. And the wave speed itself changes, because a strained crystal has slightly different stiffness (this is governed by the third-order elastic constants, which go beyond the linear theory of Chapter 2). The two are lumped into one measured number, a gauge factor G:</p>
+<div class="eq"><span class="fr"><span>Δ<i>f</i></span><span><i>f</i></span></span> = −<i>G</i> <i>ε</i> <small>ε the strain along the wave path; G of order 1, specific to the cut, the direction of strain and the device</small></div>
+<figure class="fig" data-scene="strainsens">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Strain <input type="range" min="0" max="1000" step="10" data-k="eps" id="ss-e"><output data-for="eps" data-unit=" µε"></output></label>
+    <label>Gauge factor G <input type="range" min="0.3" max="3" step="0.05" data-k="G" data-fmt="2" id="ss-g"><output data-for="G"></output></label>
+    <label>TCD of the substrate <input type="range" min="0" max="100" step="1" data-k="tcd" id="ss-t"><output data-for="tcd" data-unit=" ppm/°C"></output></label>
+    <label>Temperature change <input type="range" min="0" max="50" step="1" data-k="dT" id="ss-d"><output data-for="dT" data-unit=" °C"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Shift from strain, at 433.92 MHz</small><span data-o="dfs"></span></div><div class="cell"><small>Shift from temperature</small><span data-o="dft"></span></div><div class="cell"><small>Temperature change looks like a strain of</small><span data-o="eq"></span></div><div class="cell"><small>Strain signal / temperature error</small><span data-o="ratio"></span></div></div>
+  <figcaption>The gauge factor is a property of a particular device and must be calibrated; the slider shows what a given value implies. The comparison with temperature is the real lesson: on a substrate with a TCD of 30 ppm/°C, five degrees look like more than a hundred microstrain. Two more practical points: only the fraction of the structure’s strain that passes through the adhesive reaches the crystal, and a second resonator or mode with a different strain-to-temperature ratio lets the two be separated.</figcaption>
+</figure>
+
+<h2 id="s15">9. Conductive loads: the acoustoelectric effect</h2>
+<p>A surface wave on a piezoelectric crystal carries an electric field. A thin film with mobile charge on the surface partly screens that field. A perfect conductor shorts it completely (the metallised case of Chapter 6); an insulator leaves it alone; in between, the charges lag behind the wave, which both slows it and absorbs energy from it.</p>
+<div class="eq"><span class="fr"><span>Δ<i>v</i></span><span><i>v</i></span></span> = −<span class="fr"><span><i>K</i>²</span><span>2</span></span> · <span class="fr"><span><i>σ</i>²</span><span><i>σ</i>² + <i>σ</i><sub>m</sub>²</span></span> &nbsp;&nbsp;&nbsp; attenuation per radian = <span class="fr"><span><i>K</i>²</span><span>2</span></span> · <span class="fr"><span><i>σσ</i><sub>m</sub></span><span><i>σ</i>² + <i>σ</i><sub>m</sub>²</span></span> &nbsp;&nbsp;&nbsp; <i>σ</i><sub>m</sub> = <i>v</i> (<i>ϵ</i><sub>0</sub> + <i>ϵ</i><sub>substrate</sub>)</div>
+<figure class="fig" data-scene="acel">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Substrate <select data-k="sub"><option value="ln">128° YX LiNbO₃ (K² = 5.3 %)</option><option value="q">ST-X quartz (K² = 0.11 %)</option></select></label>
+    <label>Sheet conductance (log scale) <input type="range" min="-9" max="-3" step="0.05" data-k="ls" id="ae-s"></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Speed change</small><span data-o="dv"></span></div><div class="cell"><small>Attenuation</small><span data-o="at"></span></div><div class="cell"><small>Matching conductance σ<sub>m</sub></small><span data-o="sm"></span></div></div>
+  <figcaption>The whole effect is bounded by K²/2, so a strongly coupled substrate is needed to use it: gas sensors with a semiconducting film, and contact-free measurement of thin conductive layers, work this way. Permittivities of 50 ϵ₀ and 4.5 ϵ₀ are assumed for the two substrates.</figcaption>
+</figure>
+
+<h2 id="s16">10. Wireless, battery-free reading</h2>
+<p>Because a SAW device is passive and stores a radio signal for microseconds, it can be read by radar. An antenna is connected to the IDT. The reader sends a short burst; the antenna turns it into a surface wave; reflectors on the chip send parts of it back; the same antenna re-radiates them.</p>
+<figure class="fig" data-scene="wtag">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Reflector 1 at <input type="range" min="0.5" max="3" step="0.1" data-k="d1" data-fmt="1" id="wt-1"><output data-for="d1" data-unit=" mm"></output></label>
+    <label>Reflector 2 at <input type="range" min="3.2" max="6" step="0.1" data-k="d2" data-fmt="1" id="wt-2"><output data-for="d2" data-unit=" mm"></output></label>
+    <label>Reader distance <input type="range" min="0.2" max="10" step="0.1" data-k="R" data-fmt="1" id="wt-r"><output data-for="R" data-unit=" m"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Radio round trip</small><span data-o="tem"></span></div><div class="cell"><small>Echo 1 arrives</small><span data-o="t1"></span></div><div class="cell"><small>Echo 2 arrives</small><span data-o="t2"></span></div><div class="cell"><small>Echo spacing</small><span data-o="dt"></span></div><div class="cell"><small>Signal relative to 1 m</small><span data-o="pl"></span></div></div>
+  <figcaption>The key idea is time separation. Reflections from walls and furniture die out within a fraction of a microsecond; the acoustic echoes arrive microseconds later, when the air is quiet. The spacing between two echoes depends only on the chip, not on the distance to the reader, so it carries the measurement. The returned signal falls with the fourth power of distance. Wave speed 3158 m/s assumed.</figcaption>
+</figure>
+<ul>
+<li><b>Delay-line tags</b> need bandwidth: resolving two echoes Δt apart takes a bandwidth of about 1/Δt. The 2.45 GHz band (83.5 MHz wide) suits them; the 433 MHz band (1.74 MHz wide) does not.</li>
+<li><b>Resonator tags</b> suit narrow bands. The reader excites the resonator, switches off, and listens to it ring at its own frequency for a time of about Q/(πf): 7 µs for Q = 10 000 at 433 MHz. The ringing frequency is the measurement.</li>
+<li>Either way, temperature, strain or pressure are read as changes of delay, phase or frequency, with no battery and no electronics on the tag.</li>
+</ul>
+
+<h2 id="s17">11. Limits of the linear picture</h2>
+<ul>
+<li><b>Power.</b> A surface wave squeezes its energy into a layer one wavelength deep, so stresses become large at modest power. Aluminium electrodes can migrate and fail; harmonics and intermodulation appear because stiffness is not perfectly constant.</li>
+<li><b>Pyroelectricity.</b> Polar crystals such as lithium niobate and tantalate develop surface charge when their temperature changes. During processing this can spark across fine electrodes; chemically reduced (“black”) wafers and shorting bars are the usual remedies.</li>
+<li><b>Ageing.</b> Stress relaxation in electrodes and mountings and contamination of the surface slowly shift the frequency, which is why precision devices are sealed.</li>
+</ul>
+
+<h2 id="s18">12. From design to chip</h2>
+<ol class="steps">
+<li><b>Wafer.</b> Bought as a specified cut. A ground flat on the edge marks the reference axis; the mask must be aligned to it, since a degree of misalignment changes speed, coupling and beam direction.</li>
+<li><b>Patterning.</b> The finger width fixes the lithography needed: tens of micrometres can be printed or laser-written, a few micrometres need contact lithography, sub-micrometre needs steppers or electron-beam writing.</li>
+<li><b>Metal.</b> Lift-off (pattern resist, deposit, dissolve) or etching (deposit, pattern, etch). Aluminium is the default: light and conductive. Gold is used for chemical stability at the cost of heavy mass loading; a thin titanium or chromium layer makes either stick.</li>
+<li><b>Thickness.</b> A few percent of the wavelength at most: thick enough to conduct, thin enough not to distort the wave.</li>
+<li><b>Edges.</b> Waves that reach the chip edge reflect back as spurious signals. Absorbing material at the ends, or edges cut at an angle, removes them.</li>
+<li><b>Dicing, bonding, sealing.</b> The active surface must stay free and clean: nothing may touch it, and for stable devices the package is hermetic.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Fabrication error</th><th>Effect on the device</th></tr>
+<tr><td>Finger period off by 0.1 %</td><td>centre frequency off by 0.1 % (434 kHz at 433.92 MHz)</td></tr>
+<tr><td>Fingers wider or narrower than designed</td><td>changed metallisation ratio: small frequency shift, changed reflection and impedance</td></tr>
+<tr><td>Metal thicker than designed</td><td>lower frequency, stronger internal reflections</td></tr>
+<tr><td>Mask rotated on the wafer</td><td>different speed and coupling; beam walks off the receiver</td></tr>
+<tr><td>Broken or shorted fingers</td><td>higher loss, distorted passband; a single short across the bus bars kills the device</td></tr>
+</table></div>
+
+<div class="warn"><h3 id="s19">Common mistakes</h3><ul>
+<li>Quoting K² without saying which definition. Bulk K², surface K² and the k²<sub>eff</sub> of a finished resonator are three different numbers for the same crystal.</li>
+<li>Forgetting that a sensor on a high-TCD substrate measures temperature first and everything else second. Use a reference path or a compensated cut.</li>
+<li>Expecting less than 6 dB loss from two plain IDTs. Lower loss needs unidirectional transducers or a resonator layout.</li>
+<li>Reading ripple in the passband as noise. It is usually feedthrough or triple transit, and its period tells you which.</li>
+<li>Scaling a design in frequency without rescaling the metal thickness. What matters is thickness as a fraction of the wavelength.</li>
+</ul></div>
+<div class="key"><h3 id="s20">Keep from this chapter</h3><ul>
+<li>BAW: frequency from thickness. SAW: frequency from finger period.</li>
+<li>Near resonance a device is a capacitor in parallel with a series R–L–C branch. f<sub>s</sub>, f<sub>a</sub> and Q describe it completely.</li>
+<li>Design is a chain of small formulas: λ = v/f, bandwidth ∝ 1/N, delay = path/v, drift = TCD × ΔT × f.</li>
+<li>A sensor is a device in which something you care about perturbs the wave speed.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: a resonator shows f<sub>s</sub> = 433.0 MHz and f<sub>a</sub> = 433.4 MHz. What is k²<sub>eff</sub>?</summary><p>(f<sub>a</sub>² − f<sub>s</sub>²)/f<sub>a</sub>² ≈ 2 × 0.4/433.4 = 0.18 percent. A weak coupler, as expected for quartz. Set the figure to 433 MHz and 0.18 % to see the same spacing.</p></details>
+<details class="q"><summary>Check yourself: the passband ripple of a delay line repeats every 1 MHz. Which path causes it if the acoustic delay is 0.5 µs?</summary><p>Triple transit gives a period of 1/(2τ) = 1 MHz; feedthrough would give 1/τ = 2 MHz. So it is the triple-transit echo.</p></details>
+<details class="q"><summary>Check yourself: you need to weigh a protein layer under water. Rayleigh or Love wave?</summary><p>Love wave. Its motion is parallel to the surface, so it does not radiate sound into the water, and its energy is concentrated in the guiding layer right where the protein binds.</p></details>
+<h2 id="s21">13. Questions people ask at this point</h2>
+<h3 id="s22">My measured frequency is lower than v divided by the period. Why?</h3>
+<p>The electrodes. Their mass and the shorting of the surface slow the wave under the transducer, typically by a fraction of a percent to a few percent depending on metal thickness and coupling. Use the speed under the electrode grating, not the free-surface speed, to predict the centre frequency.</p>
+<h3 id="s23">Why match to 50 ohms at all?</h3>
+<p>Instruments, cables and most antennas are built for 50 ohms. Whatever the device does not accept is reflected and lost, and the reflection also distorts the response. A small matching network of one coil and one capacitor often recovers several decibels.</p>
+<h3 id="s24">How do I tell the acoustic response from electrical leakage?</h3>
+<p>Electrical feedthrough arrives at once; the acoustic signal arrives after the delay. Transform the measurement to the time domain and the two separate cleanly. Gating out the first few tens of nanoseconds and transforming back shows the true acoustic response.</p>
+<h3 id="s25">How can one device tell strain from temperature?</h3>
+<p>It cannot with a single reading, because both shift the same frequency. You need two readings that respond differently: two resonators at different angles on the same chip, two wave modes with different coefficients, or one strained and one unstrained reference device. The difference then carries the strain and the common part carries the temperature.</p>
+<h2 id="s26">14. Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A resonator has its resonance at 433.5 MHz and its anti-resonance at 433.9 MHz. Estimate the effective coupling and the capacitance ratio.</summary><p>K²_eff ≈ (π²/4)(f_p − f_s)/f_p = 2.467 × 0.4 / 433.9 = 0.23 percent. C₀/C_m ≈ f_s/(2(f_p − f_s)) = 542. A small gap between the two frequencies means weak coupling, as expected for quartz.</p></details>
+<details class="q"><summary>Problem 2. An antenna port shows S₁₁ = −10 dB. What fraction of the power is reflected, and what is the standing wave ratio?</summary><p>Power reflected = 10^(−10/10) = 10 percent, so 90 percent is accepted. The amplitude reflection is 10^(−10/20) = 0.316, and the standing wave ratio is (1 + 0.316)/(1 − 0.316) = 1.92. −10 dB is the usual “good enough” line.</p></details>
+<details class="q"><summary>Problem 3. Size a 200 MHz delay line on 128° YX lithium niobate (3994.8 m/s) with 3 mm between transducer centres: wavelength, finger width, delay.</summary><p>λ = 3994.8 / 2×10⁸ = 19.97 µm. Finger width = λ/4 = 4.99 µm. Delay = 0.003 / 3994.8 = 0.751 µs.</p></details>
+<details class="q"><summary>Problem 4. For that delay line, how many degrees does the phase at 200 MHz change if the delay changes by 100 ppm?</summary><p>The path holds f × delay = 2×10⁸ × 0.751×10⁻⁶ = 150.2 cycles, which is 54,070°. A change of 100 ppm is 5.4°. A long path multiplies a tiny change into an easily measured phase shift; this is the working principle of delay-line sensors.</p></details>
+<details class="q"><summary>Problem 5. A reader sends a pulse and environmental radio echoes from up to 150 m away must die out before the sensor answers. How long is that, and how long an acoustic path gives the same delay at 3994.8 m/s?</summary><p>Radio round trip over 150 m: 300 / 3×10⁸ = 1 µs. Acoustic path for 1 µs: 3.99 mm, or half of that if the wave is reflected back to the same transducer. A few millimetres of crystal separate the sensor’s answer from every echo in the surroundings.</p></details>
+<div class="quiz" data-quiz="ch10"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch10">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="ch9.html">← Chapter 9</a><a class="btn primary" href="exam.html">Final test →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

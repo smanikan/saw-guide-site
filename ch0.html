@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 0: Foundations | Acoustic waves course</title>
+<meta name="description" content="You do not need a physics degree to follow this course. You need six ideas: what a wave is, how to write one with a rotating arrow, how waves add, how a wa">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch0.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch0">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch0">
+<p class="eyebrow">Chapter 0 · Foundations</p>
+<h1>The few tools everything else is built from</h1>
+<p class="lead">You do not need a physics degree to follow this course. You need six ideas: what a wave is, how to write one with a rotating arrow, how waves add, how a wave can fade with depth, what a matrix does to a direction, and how engineers quote ratios. This chapter gives you each one with a picture.</p>
+
+<div class="plain"><h3 id="s1">How to use this course</h3>
+<p>Every chapter has the same parts. A <b>plain-words</b> box says what the chapter is about with an everyday comparison. <b>Live figures</b> let you change a number and see what happens: use them, they do the real calculation. <b>Worked examples</b> go through one case with numbers. <b>Common mistakes</b> lists what people usually get wrong. <b>Check yourself</b> questions open when clicked, and a scored <b>station test</b> closes each chapter. Any unfamiliar word is in the glossary at the end.</p>
+<p>If you already know complex exponentials, eigenvalues and decibels, skip to Chapter 1.</p></div>
+
+<h2 id="s2">1. Units and sizes you will meet</h2>
+<div class="tbl"><table>
+<tr><th>Quantity</th><th>Typical size in this field</th><th>Feel for it</th></tr>
+<tr><td>Frequency</td><td>1 MHz to a few GHz (10⁶ to 10⁹ cycles per second)</td><td>FM radio is 100 MHz; Wi-Fi is 2.4 GHz</td></tr>
+<tr><td>Wave speed in a solid</td><td>2000 to 10 000 m/s</td><td>ten to thirty times faster than sound in air, 100 000 times slower than light</td></tr>
+<tr><td>Wavelength</td><td>1 µm to 1 mm</td><td>a human hair is about 70 µm thick</td></tr>
+<tr><td>Particle displacement</td><td>0.01 to 10 nm</td><td>smaller than the spacing between a few atoms</td></tr>
+<tr><td>Stiffness</td><td>10¹⁰ to 10¹¹ N/m² (10 to 100 GPa)</td><td>steel is about 200 GPa, rubber about 0.01 GPa</td></tr>
+<tr><td>Density</td><td>2000 to 9000 kg/m³</td><td>water is 1000 kg/m³</td></tr>
+</table></div>
+<p>Prefixes: n = 10⁻⁹, µ = 10⁻⁶, m = 10⁻³, k = 10³, M = 10⁶, G = 10⁹. “ppm” means parts per million, 10⁻⁶.</p>
+
+<h2 id="s3">2. A wave written as a rotating arrow</h2>
+<p>Something that oscillates smoothly, such as a particle in a sound wave, follows a sine curve. A sine curve is the shadow of an arrow turning at steady speed. The arrow’s length is the <b>amplitude</b>. The angle it starts from is the <b>phase</b>. How many turns it makes per second is the <b>frequency</b> f; the angle swept per second is ω = 2πf.</p>
+<p>Mathematicians write the turning arrow as a complex number, A·e<sup>iθ</sup> = A(cos θ + i sin θ). The symbol i just labels the vertical direction of the arrow’s plane. The physical quantity is always the horizontal shadow, the real part. The reason for the trick: taking a derivative of e<sup>iθ</sup> only multiplies it by a constant, so differential equations turn into ordinary algebra.</p>
+<figure class="fig" data-scene="phasor">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Amplitude <input type="range" min="0.2" max="1" step="0.05" data-k="A" data-fmt="2" id="ph-a"><output data-for="A"></output></label>
+    <label>Starting phase <input type="range" min="-180" max="180" step="5" data-k="ph" id="ph-p"><output data-for="ph" data-unit="°"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Real part now</small><span data-o="re"></span></div><div class="cell"><small>Imaginary part now</small><span data-o="im"></span></div><div class="cell"><small>Arrow angle</small><span data-o="ang"></span></div></div>
+  <figcaption>Changing the starting phase slides the sine curve sideways without changing its shape. Two signals “90° apart” means one arrow is a quarter turn ahead of the other.</figcaption>
+</figure>
+<div class="eq"><i>u</i>(<i>x</i>, <i>t</i>) = <i>A</i> e<sup>i<i>k</i>(<i>vt</i> − <i>x</i>)</sup> <small>a wave moving along +x at speed v; k = 2π/λ counts radians of phase per metre</small></div>
+<p>Read this formula as: at every position x there is a turning arrow; arrows further along x are a little behind in angle. Stand at a point where k(vt − x) stays fixed and you ride along with a crest, at speed v.</p>
+
+<h2 id="s4">3. Waves add</h2>
+<p>When two waves pass through the same place, the displacements simply add. This single fact explains why an electrode pattern selects one frequency, why filters have nulls, and how a resonator stores energy.</p>
+<figure class="fig" data-scene="superpose">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Second wave travels <select data-k="mode"><option value="same">the same way</option><option value="opp">the opposite way</option></select></label>
+    <label>Phase shift of the second wave <input type="range" min="0" max="360" step="5" data-k="dph" id="sp-d"><output data-for="dph" data-unit="°"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Size of the sum</small><span data-o="amp"></span></div><div class="wide" data-o="kind"></div></div>
+  <figcaption>Same direction: set the shift to 0° (double size) and to 180° (nothing left). Opposite directions: the sum stops travelling and stands still, with fixed points of no motion called nodes, half a wavelength apart.</figcaption>
+</figure>
+
+<h2 id="s5">4. A wave that fades with depth</h2>
+<p>Surface waves are built from pieces whose strength dies away below the surface. Chapter 6 writes each piece as e<sup>−ikbz</sup>, where z is depth and b is a number that may be complex. Its two parts do two different jobs.</p>
+<ul>
+<li>The <b>imaginary part</b> of b controls decay. Negative imaginary part: the piece shrinks with depth, and stays attached to the surface. Zero: it never shrinks.</li>
+<li>The <b>real part</b> of b tilts the wavefronts, so the piece also advances downward (or upward) as it travels.</li>
+</ul>
+<figure class="fig" data-scene="decay">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Imaginary part of b <input type="range" min="-1.5" max="0" step="0.02" data-k="bi" data-fmt="2" id="dc-i"><output data-for="bi"></output></label>
+    <label>Real part of b <input type="range" min="-1.5" max="1.5" step="0.05" data-k="br" data-fmt="2" id="dc-r"><output data-for="br"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Depth where it has fallen to 37 %</small><span data-o="d"></span></div><div class="wide" data-o="kind"></div></div>
+  <figcaption>Side view of a solid: red and blue are the positive and negative halves of the wave. Put the imaginary part at zero with a non-zero real part and you have made a bulk wave heading into the depth. That is the “leaky” case of Chapter 9.</figcaption>
+</figure>
+
+<h2 id="s6">5. Two speeds: phase velocity and group velocity</h2>
+<p>A real signal is never an endless sine wave; it is a burst, a packet. A packet has two speeds. The ripples inside it move at the <b>phase velocity</b> v<sub>p</sub> = ω/k. The packet as a whole, and with it the energy and the information, moves at the <b>group velocity</b> v<sub>g</sub> = dω/dk.</p>
+<p>If the phase velocity is the same at every frequency the two are equal and the packet keeps its shape. If the speed depends on frequency (dispersion) they differ, and the packet also spreads out as it travels. Plot ω against k: the slope of the line from the origin to a point is v<sub>p</sub>, the slope of the curve at that point is v<sub>g</sub>.</p>
+<figure class="fig" data-scene="groupvel">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Phase velocity <input type="range" min="0.4" max="2.4" step="0.05" data-k="vp" data-fmt="2" id="gv-p"><output data-for="vp"></output></label>
+    <label>Group velocity <input type="range" min="0.2" max="2.4" step="0.05" data-k="vg" data-fmt="2" id="gv-g"><output data-for="vg"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Group / phase</small><span data-o="r"></span></div><div class="wide" data-o="kind"></div></div>
+  <figcaption>Delay lines and wireless tags time the arrival of the envelope, so their delay is path length divided by group velocity. Rayleigh waves on a plain substrate have no dispersion; Love waves, Lamb waves and waves in layered films do.</figcaption>
+</figure>
+
+<h2 id="s7">6. Vectors, matrices and special directions</h2>
+<p>A <b>vector</b> is a list of numbers with a direction, such as a displacement (u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>). A <b>matrix</b> is a table of numbers that turns one vector into another: each output entry is a weighted sum of the inputs. In this course matrices play two roles. Some describe a material (stiffness links strain to stress). Others describe a change of viewpoint (rotation of axes).</p>
+<p>For most input directions a matrix both stretches and turns the vector. For a few special directions it only stretches. Those directions are the <b>eigenvectors</b>, and the stretch factors are the <b>eigenvalues</b>. In Chapter 5 the matrix is built from the stiffness and the direction of travel; its eigenvectors are the directions in which particles can vibrate, and its eigenvalues give the wave speeds.</p>
+<figure class="fig" data-scene="eigen">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>M₁₁ <input type="range" min="0.5" max="4" step="0.1" data-k="a" data-fmt="1" id="eg-a"><output data-for="a"></output></label>
+    <label>M₂₂ <input type="range" min="0.5" max="4" step="0.1" data-k="d" data-fmt="1" id="eg-d"><output data-for="d"></output></label>
+    <label>M₁₂ = M₂₁ <input type="range" min="-1.5" max="1.5" step="0.1" data-k="c" data-fmt="1" id="eg-c"><output data-for="c"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Larger eigenvalue</small><span data-o="l1"></span></div><div class="cell"><small>Smaller eigenvalue</small><span data-o="l2"></span></div><div class="cell"><small>Eigenvector directions</small><span data-o="ang"></span></div></div>
+  <figcaption>The black arrow sweeps through all directions; the red arrow is what the matrix makes of it. They line up only along the two dashed directions. For a symmetric matrix those directions are always at right angles, which is why the three acoustic polarizations are mutually perpendicular. Set M₁₂ to zero: the special directions are then simply the axes.</figcaption>
+</figure>
+<div class="ex"><h3 id="s8">Worked example: a 2×2 eigenproblem by hand</h3>
+<p>Matrix M = [[3, 1], [1, 3]]. Try the direction (1, 1): M gives (3+1, 1+3) = (4, 4) = 4 × (1, 1). So (1, 1) is an eigenvector with eigenvalue 4. Try (1, −1): M gives (2, −2) = 2 × (1, −1). Eigenvalue 2. Any other direction, such as (1, 0), comes out turned: (3, 1).</p>
+<p>The general recipe: solve det(M − λI) = 0 for λ, here (3 − λ)² − 1 = 0, so λ = 4 or 2. The wave chapters do the same with 3×3 matrices, where λ stands for ρv².</p></div>
+
+<h2 id="s9">7. Derivatives, in one paragraph</h2>
+<p>∂u/∂x means “how fast u changes as you move along x, holding everything else still”. It is a slope. Strain is such a slope: how fast displacement changes with position. ∂²u/∂t² is acceleration: how fast the velocity changes in time. For a wave written as e<sup>ik(vt − x)</sup> these slopes are trivial: each ∂/∂x multiplies by −ik and each ∂/∂t by ikv. That is the whole reason the complex notation is used.</p>
+
+<h2 id="s10">8. Decibels</h2>
+<p>Device responses span huge ranges, so they are quoted on a logarithmic scale. A decibel value is a ratio, never an absolute quantity.</p>
+<div class="eq">dB = 20 log<sub>10</sub>(amplitude ratio) = 10 log<sub>10</sub>(power ratio)</div>
+<figure class="fig" data-scene="dbscale">
+  <canvas></canvas>
+  <div class="ctl"><label>Level <input type="range" min="-60" max="0" step="1" data-k="db" id="db-d"><output data-for="db" data-unit=" dB"></output></label></div>
+  <div class="ro"><div class="cell"><small>Amplitude ratio</small><span data-o="a"></span></div><div class="cell"><small>Power ratio</small><span data-o="p"></span></div><div class="cell"><small>Power getting through</small><span data-o="pc"></span></div></div>
+  <figcaption>Numbers worth memorising: −3 dB is half the power, −6 dB is half the amplitude, −20 dB is one tenth of the amplitude, −40 dB one hundredth. “Insertion loss 12 dB” means about 6 percent of the input power reaches the output.</figcaption>
+</figure>
+
+<div class="warn"><h3 id="s11">Common mistakes</h3><ul>
+<li>Thinking the material travels with the wave. Only the pattern and its energy travel; each particle stays near home.</li>
+<li>Mixing up frequency (cycles per second, set by the source) and wave speed (metres per second, set by the material). The wavelength is whatever makes v = fλ true.</li>
+<li>Treating the imaginary unit as something mysterious. It is bookkeeping for a quarter-turn of phase.</li>
+<li>Reading −3 dB as “3 percent less”. It is half the power.</li>
+</ul></div>
+<div class="key"><h3 id="s12">Keep from this chapter</h3><ul>
+<li>A wave is a row of turning arrows, each a little behind its neighbour: A·e<sup>ik(vt − x)</sup>.</li>
+<li>Waves add. In step they reinforce; half a cycle apart they cancel; head-on they form a standing wave.</li>
+<li>A complex depth factor describes fading (imaginary part) and tilt (real part).</li>
+<li>Eigenvectors are the directions a matrix does not turn. Polarizations are eigenvectors.</li>
+<li>Decibels are ratios on a logarithmic scale.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: a wave has frequency 100 MHz and speed 4000 m/s. What is its wavelength, and what is k?</summary><p>λ = v/f = 4000 / 10⁸ = 40 µm. k = 2π/λ ≈ 157 000 rad/m, or 0.157 rad per micrometre.</p></details>
+<details class="q"><summary>Check yourself: two equal waves travelling the same way are 120° apart. How big is the sum?</summary><p>2·cos(60°) = 1 times a single wave. The same size as one alone. Set the figure to 120° to see it.</p></details>
+<details class="q"><summary>Check yourself: a filter passes 1 percent of the power. What is that in decibels?</summary><p>10·log₁₀(0.01) = −20 dB.</p></details>
+<h2 id="s13">9. Questions people ask at this point</h2>
+<h3 id="s14">Why describe a real vibration with a rotating arrow or a complex number?</h3>
+<p>Because adding sines with different phases by trigonometry is slow and error-prone, while adding arrows is one step. The physical quantity is always the shadow of the arrow on one axis. Nothing about the material is “imaginary”; the second axis is bookkeeping that keeps amplitude and phase together.</p>
+<h3 id="s15">Is a decaying wave losing energy?</h3>
+<p>Not necessarily. A surface wave fades with depth, but it is not being absorbed. The energy simply is not there at depth; it travels along the surface. Fading along the direction of travel is different: that is real loss, and it is what attenuation in decibels per millimetre measures.</p>
+<h3 id="s16">Which of the two speeds do I measure with a network analyser?</h3>
+<p>Both, from different readings. The slope of the phase against frequency gives the group delay, so it gives the group velocity over a known path. The centre frequency of a transducer with a known period gives the phase velocity. On a plain substrate with no layers they agree to within a fraction of a percent.</p>
+<h2 id="s17">10. Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A surface wave travels at 3488 m/s on a chip driven at 433.92 MHz. What is the wavelength, and how wide is each electrode finger if finger and gap are each a quarter wavelength?</summary><p>λ = v / f = 3488 / 433.92×10⁶ = 8.04 µm. Finger width = λ/4 = 2.01 µm. This is why SAW devices need lithography: the features are a few micrometres at most.</p></details>
+<details class="q"><summary>Problem 2. Two waves of equal amplitude A meet. What is the amplitude of the sum if they are 90° apart in phase? 120° apart? 180° apart?</summary><p>Add the two arrows tip to tail. The length of the sum is 2A·cos(φ/2). For 90°: 2A·cos 45° = 1.414 A. For 120°: 2A·cos 60° = 1.000 A, the same as one wave alone. For 180°: zero. Phase decides everything.</p></details>
+<details class="q"><summary>Problem 3. A surface wave amplitude falls as e^(−z/δ) with δ = 0.4 λ. What fraction is left one wavelength down, and what is that in decibels?</summary><p>At z = λ the exponent is −1/0.4 = −2.5, so the amplitude is e^(−2.5) = 0.082 of the surface value, about 8 percent. In decibels: 20·log₁₀(0.082) = −21.7 dB. One wavelength down, almost nothing is left.</p></details>
+<details class="q"><summary>Problem 4. A delay line has an insertion loss of 23 dB. What fraction of the input power comes out? What is the voltage ratio?</summary><p>Power: 10^(−23/10) = 0.0050, that is 0.50 percent. Voltage: 10^(−23/20) = 0.071. Decibels use 10·log for power and 20·log for amplitude; both describe the same 23 dB.</p></details>
+<details class="q"><summary>Problem 5. At 100 MHz a guided wave has a phase velocity of 3000 m/s, and the phase velocity drops by 0.3 m/s for every extra megahertz. What is the group velocity?</summary><p>v_g = v_p / (1 − (f/v_p)·dv_p/df). Here (f/v_p)·dv_p/df = 100 × (−0.3) / 3000 = −0.01, so v_g = 3000 / 1.01 = 2,970.3 m/s. When the phase velocity falls with frequency, the signal travels slower than the ripples.</p></details>
+<div class="quiz" data-quiz="ch0"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch0">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="index.html">← The journey</a><a class="btn primary" href="ch1.html">Next: what acoustic waves are →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

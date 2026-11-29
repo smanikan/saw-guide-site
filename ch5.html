@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 5: Bulk acoustic waves | Acoustic waves course</title>
+<meta name="description" content="Choose a direction inside a crystal. The wave equation then becomes a 3×3 eigenvalue problem, the Christoffel equation. Its three eigenvalues give three wa">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch5.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch5">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch5">
+<p class="eyebrow">Chapter 5 · Bulk acoustic waves</p>
+<h1>Three waves for every direction</h1>
+<p class="lead">Choose a direction inside a crystal. The wave equation then becomes a 3×3 eigenvalue problem, the Christoffel equation. Its three eigenvalues give three wave speeds; its three eigenvectors give three mutually perpendicular polarizations.</p>
+<div class="plain"><h3 id="s1">In plain words</h3>
+<p>Knock on a table and three separate disturbances set off through the wood in every direction: one where the material is pushed and pulled along its path, and two where it is shaken sideways. In glass all directions are alike. In a crystal the speed and the direction of shaking depend on which way the wave is heading, a little like wood carrying sound differently along and across the grain. This chapter is the map of that dependence.</p></div>
+
+<h2 id="s2">The Christoffel equation</h2>
+<p>Assume a plane wave with every displacement proportional to e<sup>ik(vt − l·r)</sup>, where l = (l<sub>x</sub>, l<sub>y</sub>, l<sub>z</sub>) is the unit vector along the direction of travel. Each spatial derivative turns into a multiplication by a direction cosine, and the equation of motion collapses to</p>
+<div class="eq">( [<i>Γ</i>] − <i>ρv</i>² [<i>I</i>] ) {<i>u</i>} = 0 <small>[Γ] is a 3×3 matrix built from [c] and the direction cosines</small></div>
+<p>In an isotropic solid the answer is the same for all directions: one pure L wave and two T waves with equal speed. In a crystal the three speeds change with direction, and the polarizations are usually tilted, giving quasi-longitudinal and quasi-transverse waves. The two transverse waves are labelled by whether they polarize in the chosen section plane, T(∥), or perpendicular to it, T(⊥).</p>
+
+<h3 id="s3">Where it comes from, step by step</h3>
+<ol class="steps">
+<li>Pick the direction of travel as a unit vector with direction cosines (l<sub>x</sub>, l<sub>y</sub>, l<sub>z</sub>). If the direction is given by Euler angles, these are the first row of [a].</li>
+<li>Write the displacement as a constant polarization vector times e<sup>ik(vt − r)</sup>, where r is distance along that direction. The phase k(vt − r) stays constant for a point moving at ∂r/∂t = v: that is the definition of phase velocity.</li>
+<li>Each derivative ∂/∂x becomes −ik·l<sub>x</sub>, and so on. The operator [∇<sub>s</sub>] of Chapter 2 turns into −ik times a 3×6 matrix [l] of direction cosines, laid out the same way.</li>
+<li>The wave equation [∇<sub>s</sub>][c][∇<sub>s</sub>]<sup>T</sup>{u} = ρ ∂²{u}/∂t² becomes [l][c][l]<sup>T</sup>{u} = ρv²{u}.</li>
+</ol>
+<div class="eq">[<i>Γ</i>] = [<i>l</i>] [<i>c</i>] [<i>l</i>]<sup>T</sup> <small>3×6 times 6×6 times 6×3 gives the 3×3 Christoffel matrix</small></div>
+<p>[Γ] is symmetric, so it has three real eigenvalues ρv² and three perpendicular eigenvectors. Nothing else is needed: for any material and any direction, three numbers and three arrows.</p>
+<figure class="fig" data-scene="pol3d">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Material <select data-k="mat"><option value="LiNbO3">Lithium niobate LiNbO₃ (3m)</option><option value="LiTaO3">Lithium tantalate LiTaO₃ (3m)</option><option value="SiO2">Quartz SiO₂ (32)</option><option value="LGS">Langasite (32)</option><option value="ZnO">Zinc oxide ZnO (6mm)</option><option value="CdS">Cadmium sulfide CdS (6mm)</option><option value="GaAs">Gallium arsenide GaAs (-43m)</option><option value="BGO">Bi₁₂GeO₂₀ (23)</option><option value="Si">Silicon Si (m3m)</option><option value="Al2O3">Alumina Al₂O₃ (-3m)</option><option value="Iso">Isotropic solid</option></select></label>
+    <label>Section <select data-k="sec"><option>XZ</option><option>XY</option><option>YZ</option></select></label>
+    <label>Direction <input type="range" min="0" max="180" step="1" data-k="ang" id="p3-a"><output data-for="ang" data-unit="°"></output></label>
+    <label><input type="checkbox" data-k="piezo" id="p3-p" checked> piezoelectric stiffening</label>
+  </div>
+  <div class="ro"><div class="cell"><small>L speed</small><span data-o="vl" style="color:var(--wL)"></span></div><div class="cell"><small>T(⊥) speed</small><span data-o="vs" style="color:var(--wTs)"></span></div><div class="cell"><small>T(∥) speed</small><span data-o="vp" style="color:var(--wTp)"></span></div><div class="cell"><small>L polarization tilted from travel by</small><span data-o="dev"></span></div><div class="wide" data-o="kind"></div></div>
+  <figcaption>The black arrow is the direction of travel. The three coloured arrows are the eigenvectors of [Γ]: the directions in which particles vibrate for each of the three waves. They are always at right angles to one another, but only along special directions is one of them exactly along the direction of travel. Try the isotropic solid: pure modes everywhere.</figcaption>
+</figure>
+<h3 id="s4">Section planes and their Euler angles</h3>
+<div class="tbl"><table>
+<tr><th>Section</th><th>Euler angles of the direction</th><th>T(∥) polarizes</th><th>T(⊥) polarizes</th></tr>
+<tr><td>XY</td><td>(ϕ<sub>XY</sub>, 0°, 0°)</td><td>in the XY plane</td><td>along Z</td></tr>
+<tr><td>XZ</td><td>(0°, −90°, ψ<sub>XZ</sub>)</td><td>in the XZ plane</td><td>along Y</td></tr>
+<tr><td>YZ</td><td>(90°, 90°, ψ<sub>YZ</sub>)</td><td>in the YZ plane</td><td>along X</td></tr>
+</table></div>
+<p>The labels ∥ and ⊥ are relative to the section you are looking at. The same physical wave can be T(∥) in one section and T(⊥) in another.</p>
+
+<h2 id="s5">Slowness curves</h2>
+<p>Plot 1/v as a radius for every direction in a section plane and you get a slowness curve. It is the standard map of a crystal’s acoustics because it shows three things at a glance:</p>
+<ul>
+<li><b>Speed.</b> The radius is the inverse of the phase velocity. A curve further out is a slower wave.</li>
+<li><b>Anisotropy.</b> A circle means the wave does not care about direction. Lobes and dimples mean it does.</li>
+<li><b>Energy flow.</b> Energy travels along the normal to the slowness curve, which is generally not the direction of the wave vector. The angle between them is the Poynting (power-flow) angle.</li>
+</ul>
+<figure class="fig" data-scene="christoffel">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Material <select data-k="mat"><option value="LiNbO3">Lithium niobate LiNbO₃ (3m)</option><option value="LiTaO3">Lithium tantalate LiTaO₃ (3m)</option><option value="SiO2">Quartz SiO₂ (32)</option><option value="LGS">Langasite (32)</option><option value="ZnO">Zinc oxide ZnO (6mm)</option><option value="CdS">Cadmium sulfide CdS (6mm)</option><option value="GaAs">Gallium arsenide GaAs (-43m)</option><option value="BGO">Bi₁₂GeO₂₀ (23)</option><option value="Si">Silicon Si (m3m)</option><option value="Al2O3">Alumina Al₂O₃ (-3m)</option><option value="Iso">Isotropic solid</option></select></label>
+    <label>Section <select data-k="sec"><option>XY</option><option>XZ</option><option>YZ</option></select></label>
+    <label>Direction <input type="range" min="0" max="359" step="1" data-k="ang" id="cf-a"><output data-for="ang" data-unit="°"></output></label>
+  </div>
+  <div class="ctl">
+    <label><input type="checkbox" data-k="piezo" id="cf-p" checked> include piezoelectric stiffening</label>
+    <label><input type="checkbox" data-k="sweep" id="cf-s"> sweep the direction</label>
+    <label>Follow <select data-k="wave"><option value="Tpar">T(∥)</option><option value="Tperp">T(⊥)</option><option value="L">L</option></select></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Direction of travel (X, Y, Z)</small><span data-o="n"></span></div></div>
+  <div class="tbl" style="margin:0;border:0;border-top:1px solid var(--line);border-radius:0" data-o="tbl"></div>
+  <figcaption>Left: slowness curves solved live from the material constants of Chapter 4. Thick lines include piezoelectric stiffening, thin lines leave it out. The coloured arrow is the direction of energy flow for the wave you follow. Right: the wavefronts stay perpendicular to the wave vector while the beam itself drifts sideways by the energy-flow angle. The angle is computed within the section plane.</figcaption>
+</figure>
+
+<h3 id="s6">Reading the curves</h3>
+<ul>
+<li><b>A point on a curve.</b> The line from the origin to the point is the direction of travel. Its length is the slowness. The tangent to the curve there is the wavefront. The outward normal is the direction of energy flow, the Poynting vector.</li>
+<li><b>Pure or quasi.</b> Where the normal lines up with the radius the Poynting angle is zero. A circular curve means this holds everywhere.</li>
+<li><b>Repeats every 180°.</b> [Γ] only contains squares and products of the direction cosines, so reversing the direction changes nothing.</li>
+<li><b>Symmetry shows.</b> In the XY section of a trigonal crystal the curves have the 3-fold pattern of the Z axis (6-fold in appearance, because of the 180° rule). In the XY section of a hexagonal crystal they are circles.</li>
+<li><b>Sections of one shell.</b> The three sections are cuts through three closed surfaces, the slowness shells. Curves in different sections that hit a shared axis at the same value belong to the same shell. The L shell is the small inner one; the two T shells cross each other, which is why they cannot be named simply “fast” and “slow”.</li>
+</ul>
+<h3 id="s7">Three surfaces, one set of information</h3>
+<div class="tbl"><table>
+<tr><th>Surface</th><th>Radius in a given direction</th><th>Use</th></tr>
+<tr><td>Slowness surface</td><td>1/v for a wave vector in that direction</td><td>normals give energy direction; matching at boundaries</td></tr>
+<tr><td>Velocity surface</td><td>phase velocity v for that wave-vector direction</td><td>the inverse of the slowness surface</td></tr>
+<tr><td>Wave surface</td><td>energy velocity for energy travelling in that direction</td><td>the shape a pulse from a point source would have after one second</td></tr>
+</table></div>
+<p>Energy velocity and phase velocity are linked by the Poynting angle: the phase velocity is the projection of the energy velocity onto the wave vector, v = v<sub>energy</sub> cos θ<sub>Poynting</sub>. Energy never travels slower than the phase.</p>
+
+<h2 id="s8">Piezoelectric stiffening and the coupling coefficient</h2>
+<p>In a piezoelectric crystal the wave drags an electric field along with it, and that field pushes back. The result is the same Christoffel problem with an effectively larger stiffness, [c] plus a term built from [e] and [ϵ] along the direction of travel. The effect is quantified by comparing the speed with and without the coupling:</p>
+<div class="eq"><i>K</i>²<sub>BAW</sub> = 1 − ( <span class="fr"><span><i>v</i><sub>unstiffened</sub></span><span><i>v</i><sub>stiffened</sub></span></span> )²</div>
+<h3 id="s9">Things to try in the figure</h3>
+<ul>
+<li><b>Lithium niobate, XY section, 0°.</b> The L wave is untouched at 6572 m/s. The two T waves jump from 3445 to 4079 m/s and from 4105 to 4795 m/s, K ≈ 0.54 and 0.52.</li>
+<li><b>Quartz.</b> The thin and thick curves almost coincide: K² stays below about 2 percent.</li>
+<li><b>Zinc oxide, XY section.</b> All curves are circles. In the XZ section the L and T waves couple strongly instead.</li>
+<li><b>Silicon.</b> Clearly anisotropic, but the checkbox does nothing: no piezoelectricity.</li>
+<li><b>Lithium niobate, YZ section, follow T(∥) and sweep.</b> The beam walks off the wave vector by more than ten degrees to either side.</li>
+</ul>
+<h3 id="s10">How it is derived</h3>
+<p>Take the two governing equations of Chapter 2 with the plane-wave form for both the displacement and the potential. The electrical equation gives the potential in terms of the displacements, because for a plane wave [l<sub>v</sub>][ϵ][l<sub>v</sub>]<sup>T</sup> is a single number (l<sub>v</sub> being the direction as a row vector). Substituting back:</p>
+<div class="eq">( [<i>l</i>][<i>c</i>][<i>l</i>]<sup>T</sup> + <span class="fr"><span>[<i>l</i>][<i>e</i>]<sup>T</sup>{<i>l</i><sub>v</sub>} {<i>l</i><sub>v</sub>}<sup>T</sup>[<i>e</i>][<i>l</i>]<sup>T</sup></span><span>ϵ<sub>l</sub></span></span> − <i>ρv</i>²[<i>I</i>] ) {<i>u</i>} = 0 <small>the stiffened Christoffel equation, with ϵ<sub>l</sub> the permittivity along the direction of travel</small></div>
+<p>The added term is never negative, so stiffening can only raise speeds. It depends on direction through [l], so the effect is direction dependent, and it vanishes for any wave whose strain is not coupled by [e] to a field along the direction of travel.</p>
+<h3 id="s11">Largest K²<sub>BAW</sub> in each section, computed from the constants of Chapter 4</h3>
+<div class="tbl" id="k2Table"></div>
+<p class="note">Maximum over direction and over the three waves, pairing the waves by speed order.</p>
+<h2 id="s12">Acoustic impedance: what happens at a boundary</h2>
+<p>When a bulk wave meets a boundary between two materials, part goes through and part comes back. One number per material decides the split: the <b>acoustic impedance</b> Z = ρv, density times wave speed, in units of rayl (kg/m²s; 1 MRayl = 10⁶). It measures how much stress it takes to move the material at a given particle velocity.</p>
+<div class="eq"><i>r</i> = <span class="fr"><span><i>Z</i><sub>2</sub> − <i>Z</i><sub>1</sub></span><span><i>Z</i><sub>2</sub> + <i>Z</i><sub>1</sub></span></span> &nbsp;&nbsp;&nbsp; power reflected = <i>r</i>² &nbsp;&nbsp;&nbsp; power transmitted = <span class="fr"><span>4<i>Z</i><sub>1</sub><i>Z</i><sub>2</sub></span><span>(<i>Z</i><sub>1</sub> + <i>Z</i><sub>2</sub>)²</span></span> <small>stress amplitude, wave arriving at right angles</small></div>
+<figure class="fig" data-scene="interface">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Wave comes from <select data-k="m1"><option value="aln">AlN</option><option value="si">silicon</option><option value="sio2">SiO₂</option><option value="al">aluminium</option><option value="mo">molybdenum</option><option value="w">tungsten</option><option value="water">water</option></select></label>
+    <label>and meets <select data-k="m2"><option value="air">air</option><option value="water">water</option><option value="sio2">SiO₂</option><option value="al">aluminium</option><option value="si">silicon</option><option value="aln">AlN</option><option value="mo">molybdenum</option><option value="w">tungsten</option></select></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Stress reflection coefficient r</small><span data-o="r"></span></div><div class="cell"><small>Power reflected</small><span data-o="R"></span></div><div class="cell"><small>Power transmitted</small><span data-o="T"></span></div><div class="wide" data-o="kind"></div></div>
+  <figcaption>Impedances are typical values for longitudinal waves. Solid against air reflects essentially everything, which is why a free surface is a perfect mirror and why a plate resonates between its two faces.</figcaption>
+</figure>
+<h3 id="s13">Many weak reflections add up: the quarter-wave stack</h3>
+<p>One interface between two solids reflects only part of the wave. Stack layers that are each a quarter wavelength thick, alternating high and low impedance, and the reflections from every interface return in step. A few pairs then reflect almost everything, but only in a band of frequencies around the design value. The same arithmetic describes the acoustic mirror under a thin-film resonator and, with much weaker reflections and many more periods, the strip gratings of a SAW resonator (Chapter 9).</p>
+<figure class="fig" data-scene="bragg">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Structure <select data-k="kind"><option value="mirror">Acoustic mirror: tungsten and SiO₂ layers</option><option value="grating">Surface grating: many weak strips</option></select></label>
+    <label>Layer pairs (mirror) <input type="range" min="1" max="6" step="1" data-k="n" id="bg-n"><output data-for="n"></output></label>
+    <label>Strips (grating) <input type="range" min="20" max="400" step="10" data-k="n2" id="bg-m"><output data-for="n2"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Reflected at the design frequency</small><span data-o="R"></span></div><div class="cell"><small>Width of the reflecting band</small><span data-o="bw"></span></div><div class="cell"><small>Leak-through</small><span data-o="leak"></span></div></div>
+  <figcaption>Strong contrast (tungsten against SiO₂, impedance ratio near 8) needs only three pairs and reflects over a wide band. Weak contrast (1 percent per strip edge) needs hundreds of strips and reflects over a band about one percent wide. Calculated with the transmission-line model for waves at right angles to the layers.</figcaption>
+</figure>
+
+<div class="ex"><h3 id="s14">Worked example: silicon by hand</h3>
+<p>Cubic silicon: c₁₁ = 16.56, c₁₂ = 6.39, c₄₄ = 7.59 (×10¹⁰ N/m²), ρ = 2329 kg/m³.</p>
+<p class="calc">Along [100]: v<sub>L</sub> = √(c₁₁/ρ) = 8432 m/s; both T waves √(c₄₄/ρ) = 5709 m/s<br>Along [110]: v<sub>L</sub> = √((c₁₁+c₁₂+2c₄₄)/2ρ) = 9048 m/s<br>&nbsp;&nbsp;T polarized along Z: √(c₄₄/ρ) = 5709 m/s<br>&nbsp;&nbsp;T polarized in the XY plane: √((c₁₁−c₁₂)/2ρ) = 4673 m/s</p>
+<p>The same crystal, two directions 45° apart: the L wave is 7 percent faster and one T wave 18 percent slower. Select silicon, XY section, 0° and 45° in the figure to confirm all five numbers.</p></div>
+<div class="warn"><h3 id="s15">Common mistakes</h3><ul>
+<li>Expecting particle motion to be exactly along or across the direction of travel. In crystals that holds only along special directions.</li>
+<li>Assuming energy travels along the wave vector. It follows the normal to the slowness curve.</li>
+<li>Comparing K² values across definitions. The bulk-wave K² here is not the surface-wave K² of the next chapter.</li>
+<li>Reading a slowness curve as a speed curve: the outermost curve is the slowest wave.</li>
+</ul></div>
+<div class="key"><h3 id="s16">Keep from this chapter</h3><ul>
+<li>Direction in, three speeds and three polarizations out.</li>
+<li>Read slowness curves for speed (radius), anisotropy (shape) and energy direction (normal).</li>
+<li>Piezoelectric coupling raises wave speed, by an amount that depends on direction and wave type.</li>
+<li>LiNbO₃ reaches K²<sub>BAW</sub> near 30 percent; quartz, langasite and GaAs are weak couplers.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: a transducer launches a beam along a direction where the Poynting angle is 6°. Where does the energy arrive after 10 mm?</summary><p>About 10 mm × tan 6° ≈ 1.05 mm to the side of where the wave vector points. A receiver placed straight ahead would miss part of the beam, which is why cuts with zero Poynting angle are preferred.</p></details>
+<h2 id="s17">Questions people ask at this point</h2>
+<h3 id="s18">Why exactly three bulk waves?</h3>
+<p>A point in a solid can move in three independent directions, so there are three independent ways to vibrate for each direction of travel. In a liquid, which cannot resist shear, two of them disappear and only the longitudinal wave is left.</p>
+<h3 id="s19">What does “quasi” mean in quasi-longitudinal?</h3>
+<p>In an isotropic solid the motion is exactly along the direction of travel or exactly across it. In a crystal, the stiffness pulls the motion a few degrees away from those ideal directions, except along special symmetry directions. The waves are named for what they mostly are. Along a symmetry axis the “quasi” disappears and the modes are called pure.</p>
+<h3 id="s20">If the energy does not travel along the wave vector, where does my beam go?</h3>
+<p>It walks off sideways at the power flow angle, which can be several degrees. On a slowness curve, the energy direction is the perpendicular to the curve at your point. Where the curve is locally a circle, the two directions coincide. Device designers pick such directions so the beam hits the second transducer.</p>
+<h3 id="s21">Is a large K always better?</h3>
+<p>For wide-band filters and strong sensors, yes. For narrow, stable resonators, no: strongly coupled materials tend to drift with temperature and their electrodes reflect the wave strongly. The right K is the one that matches the bandwidth you need.</p>
+<h2 id="s22">Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. Silicon has c₁₁ = 16.57, c₁₂ = 6.39, c₄₄ = 7.95 (×10¹⁰ N/m²) and ρ = 2329 kg/m³. Find the bulk speeds along the cube edge [100].</summary><p>Along a cube edge the Christoffel table is already diagonal. v_L = √(c₁₁/ρ) = 8,434.8 m/s. Both shear waves have v_T = √(c₄₄/ρ) = 5,842.5 m/s.</p></details>
+<details class="q"><summary>Problem 2. Same crystal, along the face diagonal [110]. Find the three speeds.</summary><p>v_L = √((c₁₁ + c₁₂ + 2c₄₄)/(2ρ)) = 9,133.8 m/s. Shear moving along z: √(c₄₄/ρ) = 5,842.5 m/s. Shear moving in the face: √((c₁₁ − c₁₂)/(2ρ)) = 4,674.9 m/s. The two shear waves now have different speeds, and the longitudinal wave is faster than along [100]. This is anisotropy in numbers.</p></details>
+<details class="q"><summary>Problem 3. A longitudinal wave in aluminium (ρ = 2700 kg/m³, v = 6295 m/s) meets water (ρ = 1000 kg/m³, v = 1480 m/s) head on. How much power is reflected? And against air (Z = 413 kg/m²s)?</summary><p>Z_Al = 17.0×10⁶, Z_water = 1.48×10⁶ kg/m²s. Amplitude reflection = (Z₂ − Z₁)/(Z₂ + Z₁) = −0.84; power reflected = 71 percent. Against air the power reflected is 99.99 percent. A free surface is an almost perfect mirror, which is what makes resonators possible.</p></details>
+<details class="q"><summary>Problem 4. In lithium niobate a shear wave along X travels at 4079.2 m/s with the piezoelectric effect switched off and 4794.8 m/s with it on. What is K²?</summary><p>The stiffened constant is proportional to speed squared, so K² = 1 − (4079.2/4794.8)² = 0.276. About 28 percent of the stiffness this wave feels is electrical in origin.</p></details>
+<div class="quiz" data-quiz="ch5"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch5">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="ch4.html">← Chapter 4</a><a class="btn primary" href="ch6.html">Next: surface acoustic waves →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

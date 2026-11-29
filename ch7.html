@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 7: Temperature effects | Acoustic waves course</title>
+<meta name="description" content="Heat a SAW device and two things change at once: the substrate expands, so the path gets longer, and the material constants shift, so the wave speed change">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch7.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch7">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch7">
+<p class="eyebrow">Chapter 7 · Temperature effects</p>
+<h1>Why frequency drifts with temperature</h1>
+<p class="lead">Heat a SAW device and two things change at once: the substrate expands, so the path gets longer, and the material constants shift, so the wave speed changes. The delay between two transducers follows both.</p>
+<div class="plain"><h3 id="s1">In plain words</h3>
+<p>A pendulum clock runs slow in summer because the rod grows longer. A SAW device has the same problem twice over: the path gets longer and the wave changes speed. In some crystal cuts the two effects push in opposite directions and cancel, like a clockmaker’s compensated pendulum. Finding those cuts is the business of this chapter.</p></div>
+
+<h2 id="s2">TCD and TCV</h2>
+<p>The delay is τ = l / v<sub>s</sub>. Differentiating with respect to temperature gives the relation the chapter is built on:</p>
+<div class="eq">TCD = <span class="fr"><span>1</span><span><i>τ</i></span></span> <span class="fr"><span>d<i>τ</i></span><span>d<i>T</i></span></span> &nbsp;&nbsp; TCV = <span class="fr"><span>1</span><span><i>v</i><sub>s</sub></span></span> <span class="fr"><span>d<i>v</i><sub>s</sub></span><span>d<i>T</i></span></span> &nbsp;&nbsp; TCD = <i>α</i> − TCV</div>
+<p>α is the thermal expansion coefficient along the direction of travel. A cut has zero TCD when the speed change exactly makes up for the expansion. Frequency moves opposite to delay: Δf/f = −Δτ/τ.</p>
+<figure class="fig" data-scene="tcd">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Typical substrate <select data-k="mat"><option value="ln128">128° YX LiNbO₃ (TCD about 75 ppm/°C)</option><option value="lnyz">YZ LiNbO₃ (about 94 ppm/°C)</option><option value="st">ST-cut quartz (zero at 25 °C)</option><option value="lt112">X-cut 112° LiTaO₃ (about 18 ppm/°C)</option></select></label>
+    <label>Temperature <input type="range" min="-40" max="120" step="1" data-k="T" id="tc-t"><output data-for="T" data-unit=" °C"></output></label>
+  </div>
+  <div class="ctl">
+    <label>Expansion α <input type="range" min="0" max="25" step="0.1" data-k="alpha" data-fmt="1" id="tc-a"><output data-for="alpha" data-unit=" ppm/°C"></output></label>
+    <label>TCV <input type="range" min="-110" max="30" step="0.1" data-k="tcv" data-fmt="1" id="tc-v"><output data-for="tcv" data-unit=" ppm/°C"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>TCD = α − TCV</small><span data-o="tcd"></span></div><div class="cell"><small>Path length change</small><span data-o="dl"></span></div><div class="cell"><small>Speed change</small><span data-o="dv"></span></div><div class="cell"><small>Delay change</small><span data-o="dt"></span></div><div class="cell"><small>Shift of a 200 MHz device</small><span data-o="df"></span></div></div>
+  <figcaption>The grey pulse is the device at 25 °C; the coloured pulse is the same device at the chosen temperature. The preset coefficients are rounded, commonly quoted values chosen to illustrate the behaviour; a full treatment computes TCD curves against cut angle. Move the α and TCV sliders to build your own case. The quartz preset adds the small second-order term that turns its curve into a parabola.</figcaption>
+</figure>
+
+<h2 id="s3">How TCD is computed</h2>
+<ol class="steps">
+<li>Write every constant in [c], [e] and [ϵ] as a Taylor series in temperature about T₀ = 25 °C, using tabulated first-order (and where available second-order) thermal coefficients.</li>
+<li>Do the same for thermal expansion. Get the density from mass conservation: as the crystal expands in three directions, ρ falls by the sum of the three expansion coefficients.</li>
+<li>Run the Chapter 6 velocity search three times, at 15, 25 and 35 °C.</li>
+<li>Take the centred difference:</li>
+</ol>
+<div class="eq">TCV ≈ <span class="fr"><span><i>v</i><sub>s</sub>(35 °C) − <i>v</i><sub>s</sub>(15 °C)</span><span>20 °C · <i>v</i><sub>s</sub>(25 °C)</span></span> &nbsp;&nbsp; TCD ≈ <i>α</i>(25 °C) − TCV</div>
+<p>The effect is a few parts per million per degree, so the velocity has to be found to about 0.001 m/s. Where that precision is too slow to reach, the result is smoothed with a running average, which is why published TCD plots often show a noisy trace and a smooth one.</p>
+
+<h3 id="s4">Why two parts per million matter</h3>
+<p>A 433 MHz resonator with a TCD of 75 ppm/°C moves 32.5 kHz for every degree. Over an outdoor range of 100 °C that is 3.25 MHz, wider than many licence-free bands. A strain or mass sensor built on the same substrate cannot tell that drift from its signal unless temperature is measured separately or cancelled by design, for example by comparing two modes or two delay paths with different coefficients.</p>
+<h3 id="s5">Why a “zero” is only zero at one temperature</h3>
+<p>TCD and TCV are slopes at T₀. The second-order terms of the Taylor series bend the curve, so a zero-TCD cut has a turnover temperature where frequency peaks, and drifts quadratically either side of it. The cut angle moves the turnover temperature; ST quartz places it near room temperature.</p>
+
+<h2 id="s6">What comes out</h2>
+<div class="tbl"><table>
+<tr><th>Material and cut</th><th>Result</th></tr>
+<tr><td>Langasite, Y cut</td><td>TCD crosses zero at propagation angles near 23°, 36°, 70°, 110°, 144° and 157° (free surface)</td></tr>
+<tr><td>Quartz, Rt.-YX(∥) cuts</td><td>TCD crosses zero near 42.75°, the ST cut, and again at 90°</td></tr>
+<tr><td>Quartz, X and Y cuts</td><td>several zero-TCD propagation directions</td></tr>
+<tr><td>LiNbO₃, X, Rt.-YX(∥) and Rt.-YX(⊥) cuts</td><td>TCD stays between about 70 and 96 ppm/°C, never near zero</td></tr>
+</table></div>
+<div class="ex"><h3 id="s7">Worked example: drift of two devices</h3>
+<p class="calc">LiNbO₃ device: α = 15.4 ppm/°C, TCV = −59.6 ppm/°C<br>TCD = α − TCV = 15.4 − (−59.6) = 75 ppm/°C<br>from 25 °C to 65 °C: Δτ/τ = 75 × 40 = +3000 ppm, so Δf/f = −3000 ppm<br>at 200 MHz: Δf = −0.003 × 200 MHz = −600 kHz<br><br>Compensated quartz cut: α = 13.7, TCV = +13.7 → TCD = 0 at 25 °C<br>second-order term 0.032 ppm/°C²: at 65 °C, Δτ/τ = 0.032 × 40² = 51 ppm → Δf = −10 kHz</p>
+<p>Sixty times less drift, at the price of a coupling coefficient about fifty times smaller.</p></div>
+<div class="warn"><h3 id="s8">Common mistakes</h3><ul>
+<li>Forgetting the sign: frequency moves opposite to delay.</li>
+<li>Treating “zero TCD” as “no temperature dependence”. It is zero slope at one temperature; the curve still bends.</li>
+<li>Using the bulk thermal expansion coefficient without rotating it into the direction of travel.</li>
+<li>Comparing the temperature behaviour of a bare substrate with a finished device. Electrodes, films and packaging all shift it.</li>
+</ul></div>
+<div class="key"><h3 id="s9">Keep from this chapter</h3><ul>
+<li>TCD = α − TCV. Stable devices need the two to cancel.</li>
+<li>Strong coupling and temperature stability pull in opposite directions: LiNbO₃ couples well and drifts; quartz and langasite couple weakly and can be made stable.</li>
+<li>Metallising the surface barely changes the speed of a weak coupler but can move its zero-TCD angles noticeably.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: a delay line on LiNbO₃ with TCD = 75 ppm/°C runs at 200 MHz. How far does it move for a 40 °C rise?</summary><p>Δf/f = −75 × 40 = −3000 ppm, so −0.6 MHz. Set the temperature to 65 °C with the first preset to see the same number.</p></details>
+<h2 id="s10">Questions people ask at this point</h2>
+<h3 id="s11">Which matters more, the expansion or the speed change?</h3>
+<p>Usually the speed change. Expansion coefficients are around 5 to 15 ppm per degree, while the speed can change by 20 to 90 ppm per degree in strongly coupled crystals. A cut is stable only when the speed happens to rise with temperature by just the amount of the expansion, which is rare.</p>
+<h3 id="s12">Can a layer on top fix the drift?</h3>
+<p>Yes, and this is how many commercial filters are made. Silicon dioxide gets stiffer when it is warmed, the opposite of almost every other material. A film of it over the electrodes pulls the temperature coefficient towards zero, at the cost of some coupling and extra process steps.</p>
+<h3 id="s13">Is the temperature behaviour of a finished device the same as that of the bare crystal?</h3>
+<p>No. The electrodes, any coating, the glue and the package all expand differently and stress the chip. A glued sensor often shows more drift from that stress than from the crystal itself. Measure the finished part over temperature before trusting a table value.</p>
+<h2 id="s14">Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A 433.92 MHz device has a TCD of 75 ppm/°C. How far does its frequency move when it warms by 30 °C?</summary><p>Δf/f = −TCD × ΔT = −75×10⁻⁶ × 30 = −2250 ppm. Δf = −0.00225 × 433.92 MHz = −0.976 MHz. The whole 433 MHz licence-free band is only 1.74 MHz wide.</p></details>
+<details class="q"><summary>Problem 2. A velocity search gives 3490.78 m/s at 15 °C, 3487.76 m/s at 25 °C and 3484.74 m/s at 35 °C (illustrative values). The expansion along the path is 7.5 ppm/°C. Find TCV and TCD.</summary><p>TCV = (v₃₅ − v₁₅)/(20 × v₂₅) = −6.04 / 69,755.2 = −86.6 ppm/°C. TCD = α − TCV = 7.5 − (−86.6) = 94.1 ppm/°C. Note how small the speed change is: six metres per second out of 3488. This is why the speed must be computed to high precision.</p></details>
+<details class="q"><summary>Problem 3. A crystal expands by 15.4, 15.4 and 7.5 ppm/°C along its three axes. Its density is 4700 kg/m³ at 25 °C. What is it at 75 °C?</summary><p>The volume grows by the sum, 38.3 ppm/°C, and the mass stays the same. Over 50 °C the density falls by 38.3×10⁻⁶ × 50 = 0.19 percent, to 4,691.0 kg/m³.</p></details>
+<details class="q"><summary>Problem 4. A quartz cut has its turnover at 25 °C and a second-order coefficient of 0.032 ppm/°C². How far has the delay moved at −20 °C and at +85 °C? Express it as a frequency shift at 433.92 MHz.</summary><p>At −20 °C: 0.032 × 45² = 64.8 ppm, which is 28.1 kHz. At +85 °C: 0.032 × 60² = 115.2 ppm, which is 50.0 kHz. Both shifts have the same sign, because the curve is a parabola.</p></details>
+<div class="quiz" data-quiz="ch7"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch7">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="ch6.html">← Chapter 6</a><a class="btn primary" href="ch8.html">Next: Love and Lamb waves →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

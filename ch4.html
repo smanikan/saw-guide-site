@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 4: Classes of crystal symmetry | Acoustic waves course</title>
+<meta name="description" content="This chapter answers one question: why do the property matrices of quartz, lithium niobate or zinc oxide have exactly the zeros and repeated entries they h">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch4.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch4">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch4">
+<p class="eyebrow">Chapter 4 · Classes of crystal symmetry</p>
+<h1>Crystals, from the ground up</h1>
+<p class="lead">This chapter answers one question: why do the property matrices of quartz, lithium niobate or zinc oxide have exactly the zeros and repeated entries they have? The answer is symmetry. This page starts from what a crystal is.</p>
+<div class="plain"><h3 id="s1">In plain words</h3>
+<p>A square tile looks the same after a quarter turn; a brick-shaped tile only after a half turn; a random pebble never. The more ways an object can be moved and still look identical, the fewer independent facts are needed to describe it. Crystals are the same: each has a list of moves that leave it unchanged, and that list dictates which material constants can exist and which must be zero.</p></div>
+
+<h2 id="s2">1. What a crystal is</h2>
+<p>A crystal is a solid in which the same small group of atoms repeats over and over in three directions, like wallpaper in 3D. Two ideas describe it.</p>
+<ul>
+<li><b>Lattice.</b> The grid of repeat points. Step from any lattice point to any other and the surroundings look identical.</li>
+<li><b>Unit cell.</b> The box that, stacked without gaps, builds the whole crystal. It has three edge lengths a, b, c and three angles between the edges: α (between b and c), β (between a and c), γ (between a and b).</li>
+</ul>
+<p>The shape of that box sorts all crystals into seven <b>crystal systems</b>. The shape is a consequence of the symmetry of the atomic arrangement, so each system comes with a minimum symmetry.</p>
+<figure class="fig" data-scene="cell">
+  <canvas></canvas>
+  <div class="ctl"><label>Crystal system <select data-k="sys"><option value="trigonal">Trigonal</option><option value="hexagonal">Hexagonal</option><option value="cubic">Cubic</option><option value="tetragonal">Tetragonal</option><option value="orthorhombic">Orthorhombic</option><option value="monoclinic">Monoclinic</option><option value="triclinic">Triclinic</option></select></label></div>
+  <div class="ro"><div class="cell"><small>Cell shape</small><span data-o="shape" style="font-family:var(--f-body);font-size:13.5px"></span></div><div class="cell"><small>Symmetry every member has</small><span data-o="sym" style="font-family:var(--f-body);font-size:13.5px"></span></div><div class="cell"><small>Materials used in this guide</small><span data-o="ex" style="font-family:var(--f-body);font-size:13.5px"></span></div></div>
+  <figcaption>For trigonal and hexagonal crystals, look down the c axis: the lattice points form hexagons. That c axis is the special axis of quartz, lithium niobate and zinc oxide, and it becomes the Z axis of the property tables.</figcaption>
+</figure>
+<h3 id="s3">Single crystal, polycrystal, glass</h3>
+<p>In a <b>single crystal</b> the lattice has one orientation throughout the piece, so a property measured along one direction can differ from the same property along another: the material is <b>anisotropic</b>. A wafer of quartz or LiNbO₃ is a single crystal, which is why its cut angle matters. A <b>polycrystal</b> is many small crystals pointing every way; on average it is isotropic. A <b>glass</b> has no lattice and is isotropic. Fused silica and crystalline quartz are both SiO₂, yet only quartz is piezoelectric, because only quartz has the ordered, non-centrosymmetric arrangement.</p>
+
+<h2 id="s4">2. Symmetry operations</h2>
+<p>A symmetry operation is a movement that leaves the crystal looking exactly as it did before. If you closed your eyes while it was done, you could not tell. Picture a cube of gallium arsenide: turn the frame by a random set of Euler angles and the atoms land in new places; turn it by (90°, 90°, 0°) and every atom lands on the position of an identical atom.</p>
+<p>For material properties, only operations that keep one point fixed matter (shifts of the whole lattice do not change a stiffness). There are four kinds.</p>
+<div class="tbl"><table>
+<tr><th>Operation</th><th>Symbol</th><th>What it does</th><th>Transformation matrix</th></tr>
+<tr><td>n-fold rotation</td><td>2, 3, 4, 6</td><td>turn by 360°/n about an axis</td><td>an ordinary rotation matrix</td></tr>
+<tr><td>Mirror</td><td>m</td><td>reflect in a plane</td><td>identity with one −1 (for the axis perpendicular to the plane)</td></tr>
+<tr><td>Inversion</td><td><span class="ov">1</span></td><td>send every point (x, y, z) to (−x, −y, −z)</td><td>minus the identity</td></tr>
+<tr><td>Rotoinversion</td><td><span class="ov">3</span>, <span class="ov">4</span>, <span class="ov">6</span></td><td>turn by 360°/n, then invert</td><td>minus a rotation matrix</td></tr>
+</table></div>
+<p>Only 2-, 3-, 4- and 6-fold rotations occur. A pattern has to repeat to fill space, and shapes with 5-fold or 7-fold symmetry cannot tile without gaps, in the same way you cannot tile a floor with regular pentagons.</p>
+<figure class="fig" data-scene="symop">
+  <canvas></canvas>
+  <div class="ctl"><label>Operation <select data-k="op"><option value="C3z">3-fold rotation about Z</option><option value="C2z">2-fold rotation about Z</option><option value="C4z">4-fold rotation about Z</option><option value="C6z">6-fold rotation about Z</option><option value="C2x">2-fold rotation about X</option><option value="mx">Mirror in the YZ plane</option><option value="mz">Mirror in the XY plane</option><option value="inv">Inversion</option><option value="S4z">-4: 4-fold rotation, then inversion</option><option value="C3d">3-fold rotation about the cube diagonal</option></select></label></div>
+  <div class="ro"><div class="cell"><small>Matrix [a] of the operation</small><span data-o="a"></span></div><div class="cell"><small>Copies generated</small><span data-o="n"></span></div><div class="cell"><small>Determinant</small><span data-o="det" style="font-family:var(--f-body);font-size:13.5px"></span></div></div>
+  <figcaption>The little flag stands for any group of atoms. If the crystal has this symmetry, a flag at position 1 implies identical flags at all the numbered positions. Rotations move the flag rigidly. Mirrors, inversion and rotoinversions produce a mirror-image flag; that difference is what kills piezoelectricity when a centre of inversion is present.</figcaption>
+</figure>
+
+<h2 id="s5">3. Classes: the 32 allowed combinations</h2>
+<p>Collect <em>all</em> the symmetry operations a given crystal has and you get its <b>class</b> (crystallographers say point group). Operations cannot be combined freely: two axes at the wrong angle would generate infinitely many more. Working through the consistent combinations gives exactly 32 classes, spread over the seven systems.</p>
+<h3 id="s6">Reading a class symbol</h3>
+<ul>
+<li>A <b>number</b> is a rotation axis of that order. The first number is the main axis, placed along Z (along Y for monoclinic here).</li>
+<li><b>m</b> is a mirror plane. Written after a number it contains the main axis (a “vertical” mirror).</li>
+<li><b>/m</b> is a mirror plane perpendicular to the axis just named.</li>
+<li>A <b>bar</b> over a number is a rotoinversion.</li>
+<li>A second or third <b>2</b> is a 2-fold axis perpendicular to the main axis.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Symbol</th><th>Read it as</th><th>Material</th></tr>
+<tr><td><b>32</b></td><td>a 3-fold axis along Z, with 2-fold axes perpendicular to it (one along X). No mirror, no centre.</td><td>quartz, langasite</td></tr>
+<tr><td><b>3m</b></td><td>a 3-fold axis along Z, with mirror planes that contain it (one is the YZ plane). No centre.</td><td>LiNbO₃, LiTaO₃</td></tr>
+<tr><td><b><span class="ov">3</span>m</b></td><td>as 3m but the 3-fold axis is a rotoinversion, which brings a centre of symmetry.</td><td>Al₂O₃ (sapphire)</td></tr>
+<tr><td><b>6mm</b></td><td>a 6-fold axis along Z with two sets of vertical mirrors. No centre.</td><td>ZnO, CdS, and AlN</td></tr>
+<tr><td><b>4mm</b></td><td>a 4-fold axis along Z with vertical mirrors. No centre.</td><td>BaTiO₃ (tetragonal phase)</td></tr>
+<tr><td><b><span class="ov">4</span>3m</b></td><td>cubic: <span class="ov">4</span> axes along X, Y, Z, 3-fold axes along the cube diagonals, diagonal mirrors. No centre.</td><td>GaAs</td></tr>
+<tr><td><b>m3m</b></td><td>cubic with every symmetry a cube has, including a centre.</td><td>Si</td></tr>
+</table></div>
+
+<h3 id="s7">How X, Y, Z are attached to the crystal</h3>
+<p>The matrices only have their standard pattern if the axes are placed in the standard way. The patterns used here correspond to these choices:</p>
+<div class="tbl"><table>
+<tr><th>System</th><th>Z</th><th>X</th><th>Y</th></tr>
+<tr><td>Trigonal 32 (quartz)</td><td>the 3-fold axis (the optic axis, c)</td><td>along a 2-fold axis (an a axis; the “electrical” axis)</td><td>completes a right-handed set</td></tr>
+<tr><td>Trigonal 3m (LiNbO₃)</td><td>the 3-fold axis (c, also the polar axis)</td><td>perpendicular to a mirror plane, so the mirror is the YZ plane</td><td>lies in that mirror plane</td></tr>
+<tr><td>Hexagonal 6mm (ZnO)</td><td>the 6-fold axis (c, the polar axis)</td><td>along an a axis</td><td>completes the set</td></tr>
+<tr><td>Tetragonal</td><td>the 4-fold axis</td><td>along an a axis</td><td>along the other a axis</td></tr>
+<tr><td>Cubic</td><td colspan="3">the three cube edges</td></tr>
+<tr><td>Monoclinic</td><td colspan="3">the 2-fold axis, or the normal of the mirror, is along Y</td></tr>
+</table></div>
+
+<h2 id="s8">4. From symmetry to zeros: the method</h2>
+<p>The principle: <b>a property of the crystal must be at least as symmetric as the crystal</b>. If an operation leaves the crystal unchanged, it must leave [c], [e] and [ϵ] unchanged. Chapter 3 tells us how each matrix transforms, so for every symmetry operation with matrix [a] (and its [M]) we demand</p>
+<div class="eq">[<i>M</i>][<i>c</i>][<i>M</i>]<sup>T</sup> = [<i>c</i>] &nbsp;&nbsp;&nbsp; [<i>a</i>][<i>e</i>][<i>M</i>]<sup>T</sup> = [<i>e</i>] &nbsp;&nbsp;&nbsp; [<i>a</i>][<i>ϵ</i>][<i>a</i>]<sup>T</sup> = [<i>ϵ</i>]</div>
+<p>Carry out the multiplication on a completely full matrix. Some entries come back with a minus sign. An entry that must equal minus itself is zero. Other entries come back as mixtures, which forces equalities. Repeat for each operation of the class.</p>
+
+<h3 id="s9">A shortcut you can do in your head: count the flipped letters</h3>
+<p>For 2-fold axes, mirrors and inversion, the operation only flips the sign of some coordinates. Then each entry is simply multiplied by the product of the signs of its letters.</p>
+<p><b>Worked case: one 2-fold axis along Y (class 2).</b> The operation sends x → −x, z → −z and leaves y alone. Give each of the six mechanical entries its sign:</p>
+<div class="tbl"><table>
+<tr><th>Entry</th><td class="num">1 (xx)</td><td class="num">2 (yy)</td><td class="num">3 (zz)</td><td class="num">4 (yz)</td><td class="num">5 (xz)</td><td class="num">6 (xy)</td></tr>
+<tr><th>Sign under the 2-fold axis along Y</th><td class="num">+</td><td class="num">+</td><td class="num">+</td><td class="num">−</td><td class="num">+</td><td class="num">−</td></tr>
+</table></div>
+<ul>
+<li><b>Stiffness c<sub>IJ</sub></b> gets sign(I) × sign(J). Any entry linking a “+” index to a “−” index must vanish: c₁₄, c₁₆, c₂₄, c₂₆, c₃₄, c₃₆, c₄₅, c₅₆. That is 8 of the 21, leaving <b>13</b>.</li>
+<li><b>Piezoelectric e<sub>kJ</sub></b> gets sign(k) × sign(J), where the electrical index k has sign − for x, + for y, − for z. Survivors: e<sub>x4</sub>, e<sub>x6</sub>, e<sub>y1</sub>, e<sub>y2</sub>, e<sub>y3</sub>, e<sub>y5</sub>, e<sub>z4</sub>, e<sub>z6</sub>. That is <b>8</b> of 18.</li>
+<li><b>Permittivity ϵ<sub>ij</sub></b>: ϵ<sub>xy</sub> and ϵ<sub>yz</sub> vanish, leaving <b>4</b>.</li>
+</ul>
+<p><b>Inversion.</b> All three coordinates flip. [c] has four letters per entry and [ϵ] two, so every sign is +: no constraint. [e] has three letters per entry, so every entry flips: <b>[e] = −[e] = 0</b>. A crystal with a centre of symmetry cannot be piezoelectric. That one line removes 11 of the 32 classes.</p>
+<p><b>3-, 4- and 6-fold axes</b> mix x and y instead of just flipping them, so they produce equalities as well as zeros: c₁₁ = c₂₂, c₁₃ = c₂₃, c₄₄ = c₅₅, and for 3- and 6-fold axes c₆₆ = (c₁₁ − c₁₂)/2. For these the matrix multiplication is the practical route, which is what the figure below does numerically.</p>
+
+<h3 id="s10">The symmetry sieve</h3>
+<p>Pick a class. The slider adds its defining operations one at a time, starting from a crystal with no symmetry. Watch entries drop out and others become equal.</p>
+<figure class="fig" data-scene="sieve">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Class <select data-k="cls" data-num id="sv-c"><optgroup label="Triclinic"><option value="0">1</option><option value="1">-1</option></optgroup><optgroup label="Monoclinic"><option value="2">2</option><option value="3">m</option><option value="4">2/m</option></optgroup><optgroup label="Orthorhombic"><option value="5">2mm</option><option value="6">222</option><option value="7">mmm</option></optgroup><optgroup label="Tetragonal"><option value="8">4</option><option value="9">-4</option><option value="10">4/m</option><option value="11">422</option><option value="12">4mm</option><option value="13">-42m</option><option value="14">4/mmm</option></optgroup><optgroup label="Trigonal"><option value="15">3</option><option value="16">-3</option><option value="17">32</option><option value="18">3m</option><option value="19">-3m</option></optgroup><optgroup label="Hexagonal"><option value="20">6</option><option value="21">-6</option><option value="22">6/m</option><option value="23">622</option><option value="24">6mm</option><option value="25">-6m2</option><option value="26">6/mmm</option></optgroup><optgroup label="Cubic"><option value="27">23</option><option value="28">m3</option><option value="29">432</option><option value="30">m3m</option><option value="31">-43m</option></optgroup></select></label>
+    <label>Operations imposed <input type="range" min="0" max="2" step="1" data-k="step" id="sv-s"><output data-for="step"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Crystal</small><span data-o="sys"></span></div><div class="cell"><small>Equivalent positions</small><span data-o="ord"></span></div><div class="cell"><small>Independent [c]</small><span data-o="nc"></span></div><div class="cell"><small>Independent [e]</small><span data-o="ne"></span></div><div class="cell"><small>Independent [ϵ]</small><span data-o="np"></span></div><div class="cell"><small>Piezoelectric</small><span data-o="pz" style="font-family:var(--f-body);font-size:13.5px"></span></div><div class="wide" data-o="ops"></div></div>
+  <figcaption>Left: every position that one flag is carried to by the operations imposed so far, with the symmetry elements drawn (solid line: rotation axis; dashed line: rotoinversion axis; disc: mirror plane). Right: the resulting matrices. A dot is an entry forced to zero. Entries with the same letter are forced to be equal; a minus sign means equal and opposite. Computed by applying the transformation rules of Chapter 3 for every operation of the group.</figcaption>
+</figure>
+<h3 id="s11">Things to try</h3>
+<ul>
+<li><b>32 (quartz).</b> Step 0 → 1: the 3-fold axis alone takes [c] from 21 to 7 constants and [e] from 18 to 6. Step 2: the 2-fold axis along X removes c₁₅-type terms (7 → 6) and leaves just two piezoelectric constants, e<sub>x1</sub> and e<sub>x4</sub>. The whole bottom row of [e] is empty: a field along Z does nothing in quartz.</li>
+<li><b>3m (LiNbO₃).</b> Same 3-fold axis, but a mirror instead of the 2-fold axis. [c] ends up with the same pattern as quartz; [e] is completely different, with four constants and a filled bottom row.</li>
+<li><b>6mm (ZnO).</b> The pattern of a material with one special axis and no preferred direction around it: e<sub>x5</sub> = e<sub>y4</sub>, e<sub>z1</sub> = e<sub>z2</sub>, e<sub>z3</sub>.</li>
+<li><b><span class="ov">3</span>m (sapphire).</b> One more operation than 3m, the inversion hidden in <span class="ov">3</span>, and [e] is wiped out.</li>
+<li><b><span class="ov">4</span>3m (GaAs) and m3m (Si).</b> Both have [c] with 3 constants. GaAs keeps a single piezoelectric constant, e<sub>x4</sub> = e<sub>y5</sub> = e<sub>z6</sub>; silicon keeps none.</li>
+<li><b>432.</b> No centre of symmetry, yet [e] is empty. The only non-centrosymmetric class that is not piezoelectric.</li>
+</ul>
+
+<h2 id="s12">5. All 32 classes at a glance</h2>
+<div class="tbl" id="classTable"></div>
+<p class="note">Columns [c], [e], [ϵ] give the number of independent constants. 20 classes are piezoelectric. The table is generated by the same calculation as the figure above.</p>
+<p>Patterns to notice. Within a system, [c] and [ϵ] barely change from class to class; it is [e] that tells the classes apart. [ϵ] needs 6, 4, 3, 2 or 1 constants going from triclinic to cubic: a cubic crystal is dielectrically isotropic even though it is elastically anisotropic. Hexagonal [c] has 5 constants and is the same in every direction around Z.</p>
+
+<h2 id="s13">6. What a piezoelectric matrix means physically</h2>
+<p>A row of [e] or [d] belongs to one direction of electric field. Its six entries say which of the six strains (or stresses) that field produces. The figure applies a field along one crystal axis and shows the strain that results, using [d] = [e][s] computed from the constants tabulated below.</p>
+<figure class="fig" data-scene="dstrain">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Material <select data-k="mat"><option value="SiO2">Quartz SiO₂ (32)</option><option value="LiNbO3">Lithium niobate LiNbO₃ (3m)</option><option value="LiTaO3">Lithium tantalate LiTaO₃ (3m)</option><option value="LGS">Langasite (32)</option><option value="ZnO">Zinc oxide ZnO (6mm)</option><option value="CdS">Cadmium sulfide CdS (6mm)</option><option value="GaAs">Gallium arsenide GaAs (-43m)</option><option value="BGO">Bi₁₂GeO₂₀ (23)</option><option value="Si">Silicon Si (m3m)</option><option value="Al2O3">Alumina Al₂O₃ (-3m)</option><option value="Iso">Isotropic solid</option></select></label>
+    <label>Electric field along <select data-k="axis" data-num><option value="0">X</option><option value="1">Y</option><option value="2">Z</option></select></label>
+  </div>
+  <div class="tbl" style="margin:0;border:0;border-top:1px solid var(--line);border-radius:0"><table><tr><th>Strain per unit field (pC/N = pm/V)</th><th class="num">1 (xx)</th><th class="num">2 (yy)</th><th class="num">3 (zz)</th><th class="num">4 (yz)</th><th class="num">5 (xz)</th><th class="num">6 (xy)</th></tr><tr><td>this row of [d]</td><tbody data-o="row" style="display:contents"></tbody></tr></table></div>
+  <div class="ro"><div class="wide" data-o="words"></div></div>
+  <figcaption>The cube edges lie along the crystal axes X, Y, Z. The field alternates, so the strain alternates with it.</figcaption>
+</figure>
+<ul>
+<li><b>Quartz, field along X.</b> The cube stretches along X and shrinks along Y by the same amount (d₁₁ = −d₁₂ ≈ 2.3 pm/V), with a little yz shear. This is why X is called the electrical axis.</li>
+<li><b>Quartz, field along Z.</b> Nothing. The symmetry forbids it.</li>
+<li><b>LiNbO₃, field along Z.</b> Stretch along Z, slight shrink across: the polar-axis response (d₃₃ ≈ 6 pm/V).</li>
+<li><b>LiNbO₃, field along X.</b> Mostly shear in the XZ plane, and large (d₁₅ ≈ 68 pm/V). Shear responses like this are what couple so strongly to transverse waves in Chapter 5.</li>
+<li><b>GaAs, any axis.</b> A pure shear in the plane perpendicular to the field, and nothing else.</li>
+</ul>
+<h3 id="s14">Polar and non-polar piezoelectrics</h3>
+<p>Of the 20 piezoelectric classes, 10 have a unique direction that no symmetry operation reverses: a polar axis. Those crystals carry a built-in polarization along it. 3m (LiNbO₃, LiTaO₃), 6mm (ZnO, AlN) and 4mm (BaTiO₃) are polar, and their Z row of [e] is filled. Quartz (32) and GaAs (<span class="ov">4</span>3m) are piezoelectric without being polar. This distinction explains at a glance why the bottom row of [e] is empty for quartz and full for lithium niobate.</p>
+
+<h2 id="s15">7. Beyond single crystals: ferroelectrics, ceramics, films and polymers</h2>
+<p>Not every piezoelectric device is cut from a single crystal. Four other material families follow the same rules of this chapter.</p>
+<h3 id="s16">Ferroelectrics and poling</h3>
+<p>A <b>ferroelectric</b> is a polar crystal whose built-in polarization can be reversed by an electric field. Lithium niobate, lithium tantalate, barium titanate and lead zirconate titanate (PZT) are ferroelectric; quartz, zinc oxide and ordinary aluminium nitride are not. Above its <b>Curie temperature</b> a ferroelectric loses its polarization and with it its piezoelectricity.</p>
+<p>A ceramic is millions of tiny crystals pointing in random directions. Each grain is piezoelectric, but the effects cancel. Apply a strong field (poling) and the polarization of every grain switches to the allowed direction nearest the field. Remove the field and most of that alignment stays. The ceramic now has one special direction and nothing to distinguish directions around it, so its property matrices have exactly the pattern of class 6mm with Z along the poling direction.</p>
+<figure class="fig" data-scene="ferro">
+  <canvas></canvas>
+  <div class="ctl"><label>Peak field, in units of the coercive field <input type="range" min="1.2" max="2" step="0.05" data-k="E0" data-fmt="2" id="fe-e"><output data-for="E0"></output></label></div>
+  <div class="ro"><div class="cell"><small>Net alignment along the field axis</small><span data-o="P"></span></div><div class="wide" data-o="st"></div></div>
+  <figcaption>A schematic of poling and of the hysteresis loop. The loop is why a poled ceramic remembers its direction, and why too much reverse field or heat can depole it. Loop shape and switching thresholds are illustrative.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>Family</th><th>Examples</th><th>Typical d₃₃ (pC/N)</th><th>Strengths</th><th>Limits</th></tr>
+<tr><td>Single crystals</td><td>quartz, LiNbO₃, LiTaO₃, langasite</td><td>2 to 20 (larger shear terms)</td><td>low loss, reproducible constants, defined cuts</td><td>wafer cost, fixed orientations</td></tr>
+<tr><td>Poled ceramics</td><td>PZT, BaTiO₃</td><td>100 to 600</td><td>very strong coupling, any shape</td><td>higher loss, grain scattering at high frequency, depoling</td></tr>
+<tr><td>Thin films</td><td>AlN, ZnO, sol-gel or sputtered PZT</td><td>5 to 12 for AlN and ZnO</td><td>deposited on silicon, GHz thicknesses</td><td>quality depends on texture: the c axes of the grains must line up</td></tr>
+<tr><td>Polymers</td><td>PVDF and its copolymers</td><td>20 to 30 in magnitude</td><td>flexible, large area, low acoustic impedance</td><td>soft and lossy, low Curie temperature</td></tr>
+</table></div>
+<p class="note">Order-of-magnitude values for orientation. A textured AlN or ZnO film (all c axes normal to the surface, random in the plane) also has the 6mm pattern, for the same reason a poled ceramic does.</p>
+
+<h2 id="s17">8. See a symmetry operation act on real constants</h2>
+<p>Turn the crystal about its Z axis and watch the actual numbers. For quartz and lithium niobate they return to their starting values every 120°. For silicon and gallium arsenide every 90°. For zinc oxide they never change at all.</p>
+<figure class="fig" data-scene="rotmat" data-opts='{"mat":"SiO2","spin":true}'>
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Material <select data-k="mat"><option value="SiO2">Quartz SiO₂ (32)</option><option value="LiNbO3">Lithium niobate LiNbO₃ (3m)</option><option value="LiTaO3">Lithium tantalate LiTaO₃ (3m)</option><option value="LGS">Langasite (32)</option><option value="ZnO">Zinc oxide ZnO (6mm)</option><option value="CdS">Cadmium sulfide CdS (6mm)</option><option value="GaAs">Gallium arsenide GaAs (-43m)</option><option value="BGO">Bi₁₂GeO₂₀ (23)</option><option value="Si">Silicon Si (m3m)</option><option value="Al2O3">Alumina Al₂O₃ (-3m)</option><option value="Iso">Isotropic solid</option></select></label>
+    <label>Turn about Z <input type="range" min="0" max="360" step="1" data-k="phi" id="sy-a"><output data-for="phi" data-unit="°"></output></label>
+    <label><input type="checkbox" data-k="spin" id="sy-s"> keep turning</label>
+  </div>
+  <div class="ro"><div class="cell"><small>Crystal</small><span data-o="cls"></span></div><div class="cell"><small>Non-zero stiffness entries</small><span data-o="nz"></span></div><div class="cell"><small>Compared with the unturned crystal</small><span data-o="same"></span></div></div>
+  <figcaption>Whenever the readout says “identical”, the rotation angle is a symmetry operation of that crystal.</figcaption>
+</figure>
+
+<h2 id="s18">9. Constants for the crystals used later</h2>
+<div class="tbl"><table>
+<tr><th>Material</th><th>Class</th><th class="num">ρ (kg/m³)</th><th class="num">c₁₁</th><th class="num">c₁₂</th><th class="num">c₁₃</th><th class="num">c₁₄</th><th class="num">c₃₃</th><th class="num">c₄₄</th><th>Piezoelectric constants (C/m²)</th><th class="num">ϵ<sub>xx</sub></th><th class="num">ϵ<sub>zz</sub></th></tr>
+<tr><td>LiNbO₃</td><td>3m</td><td class="num">4700</td><td class="num">20.3</td><td class="num">5.3</td><td class="num">7.5</td><td class="num">0.9</td><td class="num">24.5</td><td class="num">6.0</td><td>e<sub>x5</sub> 3.7, e<sub>y2</sub> 2.5, e<sub>z1</sub> 0.2, e<sub>z3</sub> 1.3</td><td class="num">38.9</td><td class="num">25.7</td></tr>
+<tr><td>LiTaO₃</td><td>3m</td><td class="num">7450</td><td class="num">22.9</td><td class="num">4.4</td><td class="num">8.12</td><td class="num">−1.04</td><td class="num">27.98</td><td class="num">9.68</td><td>e<sub>x5</sub> 2.72, e<sub>y2</sub> 1.67, e<sub>z1</sub> −0.38, e<sub>z3</sub> 1.09</td><td class="num">37.7</td><td class="num">37.9</td></tr>
+<tr><td>Quartz SiO₂</td><td>32</td><td class="num">2648</td><td class="num">8.7</td><td class="num">0.7</td><td class="num">1.2</td><td class="num">−1.8</td><td class="num">10.72</td><td class="num">6.0</td><td>e<sub>x1</sub> 0.171, e<sub>x4</sub> −0.04</td><td class="num">4.4</td><td class="num">4.6</td></tr>
+<tr><td>Langasite</td><td>32</td><td class="num">5739</td><td class="num">18.9</td><td class="num">10.4</td><td class="num">8.9</td><td class="num">1.5</td><td class="num">24.5</td><td class="num">5.8</td><td>e<sub>x1</sub> −0.405, e<sub>x4</sub> 0.115</td><td class="num">19.1</td><td class="num">51.8</td></tr>
+<tr><td>ZnO</td><td>6mm</td><td class="num">5676</td><td class="num">20.9</td><td class="num">12.11</td><td class="num">10.51</td><td class="num">0</td><td class="num">21.09</td><td class="num">4.25</td><td>e<sub>x5</sub> −0.48, e<sub>z1</sub> −0.57, e<sub>z3</sub> 1.32</td><td class="num">8.55</td><td class="num">10.2</td></tr>
+<tr><td>CdS</td><td>6mm</td><td class="num">4824</td><td class="num">8.56</td><td class="num">5.32</td><td class="num">4.62</td><td class="num">0</td><td class="num">9.36</td><td class="num">1.49</td><td>e<sub>x5</sub> −0.21, e<sub>z1</sub> −0.24, e<sub>z3</sub> 0.44</td><td class="num">9.02</td><td class="num">9.53</td></tr>
+<tr><td>GaAs</td><td><span class="ov">4</span>3m</td><td class="num">5307</td><td class="num">11.88</td><td class="num">5.38</td><td class="num">5.38</td><td class="num">0</td><td class="num">11.88</td><td class="num">5.94</td><td>e<sub>x4</sub> 0.154</td><td class="num">9.73</td><td class="num">9.73</td></tr>
+<tr><td>Si</td><td>m3m</td><td class="num">2329</td><td class="num">16.56</td><td class="num">6.39</td><td class="num">6.39</td><td class="num">0</td><td class="num">16.56</td><td class="num">7.59</td><td>none</td><td class="num">11.7</td><td class="num">11.7</td></tr>
+</table></div>
+<p class="note">Stiffness in units of 10¹⁰ N/m², permittivity in 10⁻¹¹ F/m, The electrical index of [e] is written as a letter: e<sub>x5</sub> is row x, column 5, the same entry other texts call e₁₅. These are the numbers behind every live calculation on this page.</p>
+<div class="ex"><h3 id="s19">Worked example: class 2mm by counting letters</h3>
+<p>Operations: a 2-fold axis along Z (x → −x, y → −y) and a mirror in the XZ plane (y → −y). Together they also imply a mirror in the YZ plane (x → −x). So x and y can each be flipped on their own.</p>
+<p class="calc">An entry survives only if x appears an even number of times and y appears an even number of times.<br>Mechanical entries: 1 xx, 2 yy, 3 zz → no odd letters; 4 yz → odd in y; 5 xz → odd in x; 6 xy → odd in both<br>[c]: entries must pair like with like → c₁₁ c₁₂ c₁₃ c₂₂ c₂₃ c₃₃ c₄₄ c₅₅ c₆₆ = 9 constants<br>[e]: electrical x needs a mechanical “odd in x” → e<sub>x5</sub>; y needs “odd in y” → e<sub>y4</sub>; z needs “no odd letters” → e<sub>z1</sub>, e<sub>z2</sub>, e<sub>z3</sub> = 5 constants<br>[ϵ]: only the diagonal → 3 constants</p>
+<p>Choose 2mm in the sieve: 9, 5 and 3, in exactly those positions.</p></div>
+<div class="warn"><h3 id="s20">Common mistakes</h3><ul>
+<li>Thinking cubic means isotropic. Cubic crystals have three stiffness constants, an isotropic solid two.</li>
+<li>Assuming every crystal without a centre of symmetry is piezoelectric. Class 432 is the exception.</li>
+<li>Reading a table of constants without checking how X, Y, Z were attached to the crystal. A different convention permutes and re-signs the entries.</li>
+<li>Calling quartz “polar”. It is piezoelectric but has no polar axis; its Z row of [e] is empty.</li>
+<li>Confusing trigonal and hexagonal. Both are drawn on a hexagonal cell, but the main axis is 3-fold in one and 6-fold in the other, and their [c] matrices differ (c₁₄).</li>
+</ul></div>
+<div class="key"><h3 id="s21">Keep from this chapter</h3><ul>
+<li>A crystal is a repeating arrangement; its symmetry operations are the movements that leave it looking the same.</li>
+<li>The full set of operations is the class. There are 32, in 7 systems.</li>
+<li>Each operation must leave [c], [e], [ϵ] unchanged. Entries that would flip sign are zero; entries that would mix are equal.</li>
+<li>A centre of symmetry forces [e] = 0. 20 classes are piezoelectric.</li>
+<li>[c] is nearly the same for all classes of a system; [e] is the fingerprint of the class.</li>
+<li>The pattern of zeros, once rotated into device axes, decides which waves decouple (Chapter 6).</li>
+</ul></div>
+<details class="q"><summary>Check yourself: a crystal has a mirror plane perpendicular to X. Which entries of [e] survive?</summary><p>Only x flips. Mechanical entries 5 (xz) and 6 (xy) are “−”, the rest “+”. The electrical index is “−” for x and “+” for y, z. Survivors need a product of +: e<sub>x5</sub>, e<sub>x6</sub>, and e<sub>y1</sub>, e<sub>y2</sub>, e<sub>y3</sub>, e<sub>y4</sub>, e<sub>z1</sub>, e<sub>z2</sub>, e<sub>z3</sub>, e<sub>z4</sub>: 10 of 18. Pick class m in the sieve to see the same count (there the mirror is perpendicular to Y, so the letters are permuted).</p></details>
+<details class="q"><summary>Check yourself: silicon has only three stiffness constants, yet waves in it travel at different speeds in different directions. Why?</summary><p>Cubic is not isotropic. An isotropic solid needs c₄₄ = (c₁₁ − c₁₂)/2. For silicon (c₁₁ − c₁₂)/2 = 5.09 but c₄₄ = 7.59, so shear stiffness depends on direction.</p></details>
+<details class="q"><summary>Check yourself: you want to drive a thickness vibration with electrodes on the two faces of a plate. Why is a Z-cut quartz plate useless for this?</summary><p>Electrodes on a Z-cut plate make a field along Z, and the Z row of quartz’s piezoelectric matrix is entirely zero. X-cut and rotated Y-cut plates (AT, BT) put the field where the non-zero entries are.</p></details>
+<h2 id="s22">10. All 32 classes, one by one</h2>
+<p>Each entry below gives the operations that define the class, the number of independent constants, and the pattern of the three property tables. The patterns are not typed in: they are produced on this page by applying the operations to a general table and keeping what survives, the same sieve as in section 4. A dot is an entry forced to zero. Entries that share a letter are equal, and a minus sign means equal and opposite.</p>
+<p>Two points to keep in mind when reading the patterns. In the trigonal and hexagonal classes the entry c₆₆ has its own letter but is not independent: it equals (c₁₁ − c₁₂)/2. And the [e] table lists stress constants; in the strain-constant table [d] some of the same positions carry an extra factor of two.</p>
+<div id="classCatalogue"></div>
+<h2 id="s23">11. Questions people ask at this point</h2>
+<h3 id="s24">Why only 32 classes? Why no five-fold symmetry?</h3>
+<p>Because the pattern has to repeat and fill space without gaps. Only rotations by a half, third, quarter and sixth of a turn are compatible with a repeating lattice. You can tile a floor with rectangles, triangles, squares and hexagons, but not with regular pentagons. Combining the allowed rotations with mirrors and inversion gives exactly 32 possibilities.</p>
+<h3 id="s25">Do I have to memorise the tables?</h3>
+<p>No. Remember the method and three patterns: isotropic (two constants), cubic (three), and the trigonal pattern of quartz and lithium niobate, where c₁₄ couples stretching to shear. Everything else can be looked up or regenerated with the symmetry sieve figure in this station.</p>
+<h3 id="s26">Is a piezoelectric ceramic a crystal?</h3>
+<p>It is made of many small crystals pointing in all directions, so before poling it is isotropic on average and not piezoelectric. Poling gives it one special axis. Its tables then have the same pattern as a hexagonal 6mm crystal such as zinc oxide: five elastic, three piezoelectric and two permittivity constants.</p>
+<h3 id="s27">Why does symmetry matter for a device designer?</h3>
+<p>It tells you in advance which waves can be driven. A zero in the piezoelectric table means a certain strain produces no electric field, so electrodes cannot reach that wave on that cut. Whole families of cuts are ruled in or out before any calculation.</p>
+<h2 id="s28">12. Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. Silicon is cubic with c₁₁ = 16.57, c₁₂ = 6.39 and c₄₄ = 7.96 (×10¹⁰ N/m²). Is it isotropic?</summary><p>An isotropic solid has c₄₄ = (c₁₁ − c₁₂)/2. Here (c₁₁ − c₁₂)/2 = 5.09, not 7.96. The anisotropy ratio 2c₄₄/(c₁₁ − c₁₂) = 1.56; it would be 1 for an isotropic solid. Cubic does not mean isotropic for elastic waves.</p></details>
+<details class="q"><summary>Problem 2. Which of these can be piezoelectric: silicon, gallium arsenide, quartz, table salt, zinc oxide, diamond?</summary><p>Gallium arsenide, quartz and zinc oxide. Silicon, salt and diamond each have a centre of symmetry, which forbids the effect. Gallium arsenide has the same atom positions as silicon but two different atoms, and that difference removes the centre.</p></details>
+<details class="q"><summary>Problem 3. How many independent piezoelectric constants do quartz, lithium niobate, zinc oxide and gallium arsenide have?</summary><p>Quartz (class 32): two. Lithium niobate (class 3m): four. Zinc oxide (class 6mm): three. Gallium arsenide (class 4̄3m): one. More symmetry leaves fewer constants.</p></details>
+<details class="q"><summary>Problem 4. A crystal has a two-fold rotation axis along z. Show without matrices that c₁₄ must be zero.</summary><p>A half turn about z sends x to −x and y to −y, and leaves z alone. In four-index form c₁₄ is c with indices x, x, y, z. It contains x twice, y once and z once, so the half turn multiplies it by (−1)×(−1)×(−1) = −1. The crystal is unchanged by the turn, so c₁₄ must equal −c₁₄, which is only possible if it is zero. The same counting works for every entry: an odd number of flipped indices means zero.</p></details>
+<details class="q"><summary>Problem 5. How many independent elastic constants do triclinic, monoclinic, orthorhombic, hexagonal, cubic and isotropic materials have?</summary><p>21, 13, 9, 5, 3 and 2. Each step up in symmetry removes constants. Trigonal crystals such as quartz and lithium niobate have 6.</p></details>
+<div class="quiz" data-quiz="ch4"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch4">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="ch3.html">← Chapter 3</a><a class="btn primary" href="ch5.html">Next: bulk acoustic waves →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

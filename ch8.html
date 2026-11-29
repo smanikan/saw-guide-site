@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 8: Acoustic waves in thin layers | Acoustic waves course</title>
+<meta name="description" content="Add a second boundary and a new length enters the problem: the thickness. The wave speed now depends on thickness measured in wavelengths, so these waves a">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch8.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch8">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch8">
+<p class="eyebrow">Chapter 8 · Acoustic waves in thin layers</p>
+<h1>Love waves and Lamb waves</h1>
+<p class="lead">Add a second boundary and a new length enters the problem: the thickness. The wave speed now depends on thickness measured in wavelengths, so these waves are dispersive, and each structure supports a whole series of modes.</p>
+<div class="plain"><h3 id="s1">In plain words</h3>
+<p>Light stays inside an optical fibre because the glass core is “slower” than its cladding. A Love wave is sound doing the same thing: it stays in a slow coating on a faster substrate. A Lamb wave is what happens when the solid is so thin that both faces matter, like the ripple that runs along a shaken ruler or a sheet of metal.</p></div>
+
+<h2 id="s2">Love waves: a sideways wave trapped in a slow layer</h2>
+<p>Bond a thin layer to a thick substrate. If the bulk TH wave is slower in the layer than in the substrate, a sideways-polarized wave can bounce inside the layer and only leak an exponentially decaying tail into the substrate. The displacement is a cosine through the layer, with its maximum at the free surface, and it must join smoothly, in displacement and in shear stress, to the decaying tail at the interface. No piezoelectricity is required, which is the difference from a Bleustein–Gulyaev wave.</p>
+<figure class="fig" data-scene="love">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Layer thickness <input type="range" min="0.2" max="4" step="0.05" data-k="hl" data-fmt="2" id="lv-h"><output data-for="hl" data-unit=" λ"></output></label>
+    <label>Mode <select data-k="mode" data-num><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option><option value="5">5th</option></select></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Speed of this mode</small><span data-o="v"></span></div><div class="cell"><small>Modes that exist</small><span data-o="n"></span></div><div class="wide">All modes at this thickness: <span data-o="all" style="font-family:var(--f-mono);color:var(--ink)"></span></div></div>
+  <figcaption>Example: layer c₄₄ = 3.12 ×10¹⁰ N/m², ρ = 2203 kg/m³ (bulk TH speed 3763.2 m/s) on a substrate with c₄₄ = 7.95 ×10¹⁰ N/m² and bulk TH speed 5842.5 m/s. At h = 2λ the live solution gives 3790.3, 3999.5, 4384.6, 4895.7 and 5472.7 m/s. The substrate speed corresponds to a density of 2329 kg/m³.</figcaption>
+</figure>
+<ul>
+<li>Every mode travels faster than the bulk TH wave of the layer and slower than that of the substrate.</li>
+<li>Mode n has n peaks of displacement inside the layer.</li>
+<li>A thinner layer gives a faster wave, and fewer modes fit. More of the energy rides in the substrate.</li>
+</ul>
+
+<h3 id="s3">How it is solved</h3>
+<ol class="steps">
+<li>In the layer, take u<sub>y</sub> proportional to cos(kb(z + h)), which automatically has zero shear stress at the free surface z = −h. In the substrate take a decaying exponential.</li>
+<li>Each region has one b, found from its own c₄₄ and ρ at the trial speed v.</li>
+<li>At the interface z = 0 demand equal displacement and equal shear stress on both sides: two equations, two amplitudes.</li>
+<li>Zero determinant gives the allowed speeds. There are several roots, one per mode.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Layer thickness</th><th class="num">1st</th><th class="num">2nd</th><th class="num">3rd</th><th class="num">4th</th><th class="num">5th mode (m/s)</th></tr>
+<tr><td>h = 1.75 λ</td><td class="num">3798.2</td><td class="num">4065.3</td><td class="num">4546.4</td><td class="num">5163.2</td><td class="num">5789.0</td></tr>
+<tr><td>h = 2.00 λ</td><td class="num">3790.3</td><td class="num">3999.5</td><td class="num">4384.6</td><td class="num">4895.7</td><td class="num">5472.7</td></tr>
+<tr><td>h = 3.50 λ</td><td class="num">3772.5</td><td colspan="4">first mode only</td></tr>
+</table></div>
+<p class="note">Set the slider to the same thicknesses to reproduce these values.</p>
+
+<h2 id="s4">Lamb waves: a plate with two free surfaces</h2>
+<p>Take the Rayleigh problem and add a second free surface a distance 2h below the first. The same L and TV partial waves are used, but now they must cancel the stress on both faces. The solutions sort themselves by symmetry about the mid-plane.</p>
+<ul>
+<li><b>Asymmetric, or flexure, modes (A).</b> u<sub>z</sub> is the same on both faces, u<sub>x</sub> is opposite. The plate bends.</li>
+<li><b>Symmetric, or dilation, modes (S).</b> u<sub>x</sub> is the same on both faces, u<sub>z</sub> is opposite. The plate stretches and thins.</li>
+</ul>
+<figure class="fig" data-scene="lamb">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Plate half-thickness, kh <input type="range" min="0.3" max="5" step="0.1" data-k="kh" data-fmt="1" id="lb-k"><output data-for="kh"></output></label>
+    <label>Mode <select data-k="mode"><option value="A0">A0, zeroth-order flexure</option><option value="S0">S0, zeroth-order dilation</option><option value="A1">A1, first-order flexure</option><option value="S1">S1, first-order dilation</option></select></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Phase velocity</small><span data-o="v"></span></div><div class="cell"><small>Rayleigh speed, same solid</small><span data-o="vr"></span></div><div class="wide" data-o="what"></div></div>
+  <figcaption>Solved live for the example isotropic plate (c₁₁ = 10.7, c₄₄ = 2.8 ×10¹⁰ N/m², ρ = 2700 kg/m³). At kh = 3 the zeroth-order speeds are 2851.9 m/s (flexure) and 3336.9 m/s (dilation); at kh = 5 they are 2962.1 and 3050.3 m/s. k = 2π/λ, so kh = 3 is a plate about 0.95 wavelengths thick.</figcaption>
+</figure>
+<ul>
+<li>As the plate gets thick, A0 and S0 both approach the Rayleigh speed from opposite sides: each face then carries its own Rayleigh wave and the two stop noticing each other.</li>
+<li>As the plate gets thin, A0 slows towards zero (a floppy membrane) while S0 speeds up towards the plate’s extensional speed.</li>
+<li>Higher-order modes are faster and have more sign changes through the thickness. They only exist above a cut-off thickness.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Order</th><th class="num">Flexure, kh = 3</th><th class="num">Dilation, kh = 3</th><th class="num">Flexure, kh = 5</th><th class="num">Dilation, kh = 5 (m/s)</th></tr>
+<tr><td>0th</td><td class="num">2851.9</td><td class="num">3336.9</td><td class="num">2962.1</td><td class="num">3050.3</td></tr>
+<tr><td>1st</td><td class="num">4660.5</td><td class="num">5606.4</td><td class="num">3727.2</td><td class="num">4423.0</td></tr>
+</table></div>
+<p class="note">The live figure gives the same values. Like the Rayleigh wave, every Lamb mode has its u<sub>x</sub> and u<sub>z</sub> a quarter cycle apart, so particles move on ellipses.</p>
+<h3 id="s5">Rayleigh waves in a layer on a substrate</h3>
+<p>The chapter closes by combining the two ideas: a Rayleigh-type wave in a thin layer bonded to a substrate, solved with continuity imposed at the interface. One worked example travels at 3408.8 m/s, and its displacement profiles show a kink at the interface: the displacement is continuous but its slope changes where the material changes. When the layer is thin compared with the wavelength the wave mostly feels the substrate; as it thickens the wave takes on the layer’s properties.</p>
+<h2 id="s6">Layered films: more than one Rayleigh-type wave</h2>
+<p>Thin-film devices put a piezoelectric film (ZnO, AlN) on a non-piezoelectric substrate (silicon, sapphire, diamond). The surface wave then lives partly in each, and its speed slides from the substrate’s value towards the film’s as the film thickness grows relative to the wavelength: the wave is dispersive, with a group velocity different from its phase velocity.</p>
+<p>When the film is the slower material, additional guided modes appear above certain thicknesses, as they do for Love waves. The second one is called the <b>Sezawa wave</b>. It is faster than the first Rayleigh-type mode and, at the right thickness, can couple more strongly, which makes it attractive for high-frequency film devices. The coupling of any of these modes depends strongly on h/λ and on whether the electrodes sit on top of the film or at the interface.</p>
+<h2 id="s7">A surface next to a liquid</h2>
+<p>A surface moving sideways drags the liquid next to it. The motion does not travel far: it dies away over the <b>viscous penetration depth</b></p>
+<div class="eq"><i>δ</i> = √( <span class="fr"><span><i>η</i></span><span>π <i>f</i> <i>ρ</i></span></span> ) <small>η viscosity, ρ density of the liquid, f frequency</small></div>
+<p>Only that thin entrained layer loads the wave, which is why shear-horizontal devices survive in liquids and why their response measures the product of density and viscosity.</p>
+<figure class="fig" data-scene="liquid">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Frequency (log scale) <input type="range" min="0" max="3" step="0.02" data-k="lf" id="lq-f"></label>
+    <label>Viscosity (log scale; water = 1 mPa·s) <input type="range" min="-0.5" max="2" step="0.02" data-k="le" id="lq-e"></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Frequency</small><span data-o="f"></span></div><div class="cell"><small>Viscosity</small><span data-o="eta"></span></div><div class="cell"><small>Penetration depth δ</small><span data-o="d"></span></div><div class="cell"><small>Shift of a 5 MHz quartz crystal in this liquid</small><span data-o="kan"></span></div></div>
+  <figcaption>In water at 5 MHz the depth is about 250 nm; at 500 MHz about 25 nm. The last readout uses the Kanazawa–Gordon relation for a quartz thickness-shear resonator with one face in the liquid, about −710 Hz for water. A Rayleigh wave is a different matter: its vertical motion radiates sound into the liquid and the wave is lost within a few wavelengths.</figcaption>
+</figure>
+
+<div class="ex"><h3 id="s8">Worked example: is my film thick enough to guide a Love wave?</h3>
+<p class="calc">Device at 433 MHz on a substrate with wave speed about 5000 m/s: λ ≈ 11.5 µm<br>a 200 nm film is h/λ = 0.2 / 11.5 = 0.017<br>a 2 µm film is h/λ = 0.17</p>
+<p>Set the Love-wave figure to its smallest thickness and watch the mode speed: for h/λ well below 0.1 the wave travels at almost the substrate’s speed and most of its energy is in the substrate, so the film only perturbs it. Guiding becomes effective when the layer is a sizeable fraction of a wavelength, which at this frequency means micrometres of film.</p></div>
+<div class="warn"><h3 id="s9">Common mistakes</h3><ul>
+<li>Putting a fast layer on a slow substrate and expecting a Love wave. The layer must be the slow medium.</li>
+<li>Quoting one speed for a Lamb or Love wave. The speed depends on thickness over wavelength, so it changes with frequency.</li>
+<li>Mixing up the half-thickness h used for plates with the full layer thickness h used for Love waves.</li>
+<li>Forgetting higher modes. A thick layer or plate supports several at once, and a transducer can excite more than one.</li>
+</ul></div>
+<div class="key"><h3 id="s10">Keep from this chapter</h3><ul>
+<li>Thickness over wavelength is the control knob; speed depends on it (dispersion).</li>
+<li>Love wave: needs a slow layer, sideways motion, speed bounded by the two bulk TH speeds.</li>
+<li>Lamb wave: plate modes come in flexure (A) and dilation (S) families, each with orders 0, 1, 2…</li>
+<li>A thick plate recovers the Rayleigh wave.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: you deposit a layer in which shear waves are faster than in the substrate. Do you get a Love wave?</summary><p>No. Trapping needs the layer to be the slow medium, in the same way that light is guided only in the region of higher refractive index. With a fast layer the energy escapes into the substrate.</p></details>
+<h2 id="s11">Questions people ask at this point</h2>
+<h3 id="s12">Why does the Love layer have to be slower than the substrate?</h3>
+<p>Trapping works like light in a glass fibre: the wave is held in the region where it travels slower, and it fades away in the faster region next to it. If the layer were faster, the energy would escape into the substrate and there would be no guided wave.</p>
+<h3 id="s13">What does “dispersive” change for me in practice?</h3>
+<p>The speed now depends on frequency and on film thickness. A pulse spreads as it travels, group and phase velocity differ, and a few percent of thickness variation across a wafer moves the centre frequency. On the other hand, dispersion gives you a design knob: film thickness tunes both speed and sensitivity.</p>
+<h3 id="s14">How many Lamb modes will I see?</h3>
+<p>In a plate that is thin compared with the wavelength, only two: one bending and one stretching mode. Each higher mode switches on above its own cut-off, where the plate thickness fits a whole number of half wavelengths of a bulk wave across it. Thick plates at high frequency carry many modes, which is why their measured responses look crowded.</p>
+<h2 id="s15">Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A layer with a shear speed of 3763.2 m/s sits on a substrate with a shear speed of 5842.5 m/s. In what range must any Love wave speed lie, and how thick must the layer be at 100 MHz before a second mode appears?</summary><p>Between the two shear speeds: faster than 3763.2 and slower than 5842.5 m/s. The second mode appears when the thickness reaches (v₁/2f)/√(1 − v₁²/v₂²) = 18.82 µm / 0.7649 = 24.6 µm. The first mode exists for any thickness, however thin.</p></details>
+<details class="q"><summary>Problem 2. An aluminium plate (E = 74.1 GPa, ν = 0.323, ρ = 2700 kg/m³) is one twentieth of a wavelength thick. Estimate the speed of the bending (A0) wave.</summary><p>For a thin plate, v ≈ k·d·√(E/(12ρ(1 − ν²))), with d the full thickness. k·d = 2π × 0.05 = 0.3142. The square root is 1,598 m/s. So v ≈ 502 m/s. A thin plate bends easily, so its bending wave is very slow, and gets slower the thinner the plate.</p></details>
+<details class="q"><summary>Problem 3. For the same thin plate, estimate the speed of the stretching (S0) wave.</summary><p>v ≈ √(E/(ρ(1 − ν²))) = 5,534 m/s, and it hardly depends on thickness while the plate is thin. The two lowest modes of the same plate differ in speed by a factor of about 11 here.</p></details>
+<details class="q"><summary>Problem 4. A shear-horizontal wave at 100 MHz runs under water (viscosity 0.001 Pa·s, density 1000 kg/m³). How thick is the layer of water that the surface drags along?</summary><p>δ = √(2η/(ρω)) = √(2 × 0.001 / (1000 × 2π × 10⁸)) = 56 nm. Only this very thin layer moves with the surface, which is why sideways waves survive in liquids and why they sense what binds within tens of nanometres of the surface.</p></details>
+<div class="quiz" data-quiz="ch8"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch8">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="ch7.html">← Chapter 7</a><a class="btn primary" href="ch9.html">Next: BAW and SAW devices →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

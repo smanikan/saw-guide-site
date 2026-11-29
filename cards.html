@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards | Acoustic waves course</title>
+<meta name="description" content="Short question on the front, answer and reason on the back. Pick a station or the glossary, flip each card, and sort it into “got it” or “again”. Cards mar">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/cards.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="cards">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="cards">
+<p class="eyebrow">Review</p>
+<h1>Flashcards</h1>
+<p class="lead">Short question on the front, answer and reason on the back. Pick a station or the glossary, flip each card, and sort it into “got it” or “again”. Cards marked “again” come back until you know them.</p>
+<div class="fc-bar">
+  <label for="fcDeck">Deck</label>
+  <select id="fcDeck"></select>
+  <button class="btn" type="button" id="fcShuffle">Shuffle</button>
+  <button class="btn" type="button" id="fcReset">Forget what I marked in this deck</button>
+  <span class="fc-count" id="fcCount"></span>
+</div>
+<div class="fc-stage"><button type="button" class="fc-card" id="fcCard" aria-label="Flashcard. Activate to flip.">
+  <span class="fc-face front"><span class="tag2" id="fcTag"></span><span class="big" id="fcFront"></span><span class="hint">Click, tap or press Space to turn the card</span></span>
+  <span class="fc-face back"><span class="tag2">Answer</span><span class="ans" id="fcAns"></span><span class="why" id="fcWhy"></span></span>
+</button></div>
+<div class="fc-act">
+  <button class="btn" type="button" id="fcPrev">← Back</button>
+  <button class="btn again" type="button" id="fcAgain">Again</button>
+  <button class="btn got" type="button" id="fcGot">Got it</button>
+  <button class="btn" type="button" id="fcNext">Skip →</button>
+</div>
+<p class="note">Keys: Space turns the card, 1 marks “again”, 2 marks “got it”, arrow keys move. What you mark is kept in this browser only.</p>
+<div class="pager"><a class="btn" href="index.html">← The journey</a><a class="btn" href="exam.html">Final test</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 9: Applications and devices | Acoustic waves course</title>
+<meta name="description" content="This chapter looks at finite element models of real device shapes and reads the results with the theory of Chapters 5 to 8. The observed frequencies land w">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch9.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch9">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch9">
+<p class="eyebrow">Chapter 9 · Applications and devices</p>
+<h1>From wave theory to working devices</h1>
+<p class="lead">This chapter looks at finite element models of real device shapes and reads the results with the theory of Chapters 5 to 8. The observed frequencies land where the wave speeds say they should.</p>
+<div class="plain"><h3 id="s1">In plain words</h3>
+<p>A wine glass rings at one clear note when tapped, and the note drops if you put a drop of water on the rim. A quartz resonator is that glass made electrical: it rings at a frequency fixed by its thickness, and the frequency drops when something lands on it. A SAW filter is a row of tiny tuning forks along a surface that only respond when the incoming wave matches their spacing.</p></div>
+
+<h2 id="s2">BAW device 1: the quartz disc resonator</h2>
+<p>A quartz disc with an electrode on each face. The voltage drives a transverse bulk wave across the thickness; it reflects from both faces and resonates when half a wavelength fits in the thickness. The frequency is therefore set by a bulk shear speed from Chapter 5 and by how thick the disc is.</p>
+<div class="eq"><i>f</i><sub>0</sub> ≈ <span class="fr"><span><i>v</i><sub>T</sub></span><span>2 <i>t</i></span></span> <small>t is the plate thickness, v<sub>T</sub> the speed of the shear wave travelling along the plate normal for that cut</small></div>
+<figure class="fig" data-scene="qcm">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Quartz cut <select data-k="cut"><option value="AT">AT (0°, −54.75°, 0°)</option><option value="CT">CT (0°, −52°, 0°)</option><option value="ST">ST (0°, −47.25°, 0°)</option><option value="DT">DT (0°, −142°, 0°)</option><option value="BT">BT (0°, −139°, 0°)</option></select></label>
+    <label>Thickness <input type="range" min="50" max="500" step="10" data-k="thick" id="qc-t"><output data-for="thick" data-unit=" µm"></output></label>
+    <label>Gold film added <input type="range" min="0" max="300" step="10" data-k="film" id="qc-f"><output data-for="film" data-unit=" nm"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Slow shear speed along the normal</small><span data-o="v"></span></div><div class="cell"><small>Resonance, plate estimate</small><span data-o="f"></span></div><div class="cell"><small>Acoustic wavelength</small><span data-o="lam"></span></div><div class="cell"><small>Shift from the film (Sauerbrey)</small><span data-o="df"></span></div></div>
+  <figcaption>The shear speed is solved live from the quartz constants of Chapter 4 rotated into each cut. For a 330 µm disc this simple infinite-plate estimate gives 5.09 MHz for the AT cut; a finite element model of an 850 µm diameter disc gives 5.0757 MHz (AT), 5.0850 (CT), 5.1037 (ST), 5.6341 (DT) and 5.6462 MHz (BT). The film shift uses the standard Sauerbrey formula for a film covering the whole face; the finite element model coats only a central sensing area and gives about 2.4, 7.3 and 14.8 kHz for 50, 150 and 300 nm.</figcaption>
+</figure>
+<p><b>As a microbalance (QCM).</b> Added mass on the face lowers the resonance, so frequency shift measures film thickness down to nanometres. <b>With temperature.</b> Using the Chapter 7 material model from −40 to 90 °C, the modelled AT-cut disc moves by about 2.6 kHz in total and the BT-cut disc by about 14.9 kHz. The modelled BT and ST trends differ from published curves; possible reasons include the idealised electrodes.</p>
+
+<h3 id="s3">Why the cut names matter</h3>
+<p>AT, BT, CT, DT and ST are all rotated Y cuts of quartz, differing only in θ. Changing θ changes which shear wave the electrodes drive and how its speed depends on temperature. In the models the AT and BT plates even show their ripples in perpendicular directions for the same electrode layout, a direct picture of quartz’s anisotropy.</p>
+
+<h2 id="s4">BAW device 2: the tuning-fork resonator</h2>
+<figure class="fig" data-scene="fork">
+  <canvas></canvas>
+  <figcaption>The model: a 5 mm long, 330 µm thick quartz fork with electrodes patterned as in a commercial part. A fork in the tuning-fork cut resonates at about 32.727 kHz, the neighbourhood of the 32.768 kHz used in watches; the same shape in AT-cut quartz resonates at about 35.488 kHz. At resonance the potential on the fork is roughly ten times its off-resonance value.</figcaption>
+</figure>
+
+<h2 id="s5">SAW device 1: the transversal filter (delay line)</h2>
+<p>Two IDTs on a piezoelectric surface. Each finger pair launches a small wave; only at the frequency where the wavelength equals the electrode period do all the contributions add in step. More finger pairs make that condition sharper, so the passband narrows. The model is excited with a ±0.5 V, 1 ns impulse; the output voltage is recorded, and one takes the ratio of the Fourier transforms to obtain S₂₁ in decibels.</p>
+<figure class="fig" data-scene="filter">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Substrate <select data-k="cut"><option value="c128">128° Rt.-YX(∥) LiNbO₃</option><option value="c64">64° Rt.-YX(∥) LiNbO₃</option><option value="c41">41° Rt.-YX(∥) LiNbO₃</option><option value="yz">YZ LiNbO₃</option></select></label>
+    <label>Finger width <input type="range" min="1" max="20" step="0.5" data-k="we" id="fl-w"><output data-for="we" data-unit=" µm"></output></label>
+    <label>Finger pairs <input type="range" min="4" max="80" step="1" data-k="N" id="fl-n"><output data-for="N"></output></label>
+    <label>Film on the path <select data-k="film" data-num><option value="0">none</option><option value="600">600 nm</option><option value="800">800 nm</option></select></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Wavelength 4W<sub>e</sub></small><span data-o="lam"></span></div><div class="cell"><small>Wave speed on this cut</small><span data-o="v"></span></div><div class="cell"><small>Centre frequency</small><span data-o="f"></span></div><div class="cell"><small>Width between first nulls</small><span data-o="bw"></span></div></div>
+  <figcaption>Top view. Wave speeds are the ones the finite element models imply (centre frequency × 20 µm): 199.59, 239.26, 241.70 and 174.20 MHz for the four cuts at 5 µm fingers. The response curve is the textbook sinc-squared shape of two identical uniform IDTs, drawn to show how finger count sets bandwidth; it is not a simulated curve. The film option applies the modelled sensor result on 128° LiNbO₃: 197.75 → 195.3 → 192.9 MHz, with insertion loss rising from 11.4 to 13.6 to 15.7 dB. The slowing under the film is exaggerated in the animation.</figcaption>
+</figure>
+<p><b>As a sensor.</b> Leave a gap between the IDTs and coat it. Mass on the path slows the wave, which lowers the centre frequency and raises the loss. Because a SAW keeps its energy within about a wavelength of the surface, a thin film is a large perturbation.</p>
+
+<h3 id="s6">The filter models in numbers</h3>
+<p>Geometry: substrate 320 µm long, 80 µm wide, 80 µm deep; fingers 30 µm long, 5 µm wide, 5 µm apart, so λ = 20 µm. The models are solved in the time domain for about 70 ns, with the material matrices rotated into each cut as in Chapter 3.</p>
+<div class="tbl"><table>
+<tr><th>Substrate</th><th>Euler angles</th><th class="num">Centre frequency</th><th class="num">Implied speed</th><th>Wave</th></tr>
+<tr><td>128° Rt.-YX(∥) LiNbO₃</td><td>(0°, 38°, 0°)</td><td class="num">199.59 MHz</td><td class="num">3992 m/s</td><td>true SAW (theory in Chapter 6: 3995 m/s)</td></tr>
+<tr><td>64° Rt.-YX(∥) LiNbO₃</td><td>(0°, −26°, 0°)</td><td class="num">239.26 MHz</td><td class="num">4785 m/s</td><td>leaky, double peak</td></tr>
+<tr><td>41° Rt.-YX(∥) LiNbO₃</td><td>(0°, −49°, 0°)</td><td class="num">241.70 MHz</td><td class="num">4834 m/s</td><td>leaky, strongest and fastest output</td></tr>
+<tr><td>YZ LiNbO₃</td><td>(0°, −90°, −90°)</td><td class="num">174.20 MHz</td><td class="num">3484 m/s</td><td>stiffened Rayleigh wave (theory: 3487.76 m/s) plus a separate bulk TH wave</td></tr>
+<tr><td>X-cut 112° LiTaO₃</td><td>(90°, 90°, 112°)</td><td class="num"></td><td class="num">3320 m/s</td><td>theory in Chapter 6: 3329 m/s</td></tr>
+<tr><td>36° Rt.-YX(⊥) quartz</td><td>(0°, −54°, −90°)</td><td class="num"></td><td class="num">4980 m/s</td><td>leaky; literature 5100 m/s</td></tr>
+<tr><td>Langasite</td><td>(0°, 138.5°, 26.6°)</td><td class="num"></td><td class="num">2734 m/s</td><td>leaky; literature 2730 m/s</td></tr>
+</table></div>
+<p>Insertion loss, read as the gap between the response peak and 0 dB, is 4.89 to 12.59 dB for the four LiNbO₃ filters and 23.79 to 43.60 dB for the LiTaO₃, quartz and langasite ones. That ordering follows the coupling coefficients of Chapter 6: the weaker the coupling, the less of the electrical signal becomes a wave.</p>
+
+<h2 id="s7">Why an IDT has the response it has</h2>
+<p>Think of each pair of fingers as a tiny source. Hit the IDT with a very short electrical spike and each pair emits one cycle of wave; the pairs are spaced one wavelength apart, so what leaves the IDT is a burst exactly N cycles long. The frequency response is the Fourier transform of that burst. A burst with sharp ends gives the sin(x)/x shape, with a main lobe of width proportional to 1/N and sidelobes only 13 dB down.</p>
+<p>Sharp ends are the problem, and the cure is <b>apodisation</b>: make the finger overlap grow gradually from the ends towards the middle, so pairs near the ends radiate weakly. The burst then has soft ends, and the sidelobes drop dramatically at the cost of a somewhat wider main lobe. In general, the pattern of overlaps along the IDT is the filter’s impulse response, so a designer draws the desired impulse response directly in metal.</p>
+<figure class="fig" data-scene="idtimp">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Finger pairs <input type="range" min="5" max="80" step="1" data-k="N" id="ii-n"><output data-for="N"></output></label>
+    <label>Overlap weighting <select data-k="win"><option value="none">uniform (no apodisation)</option><option value="cos">cosine-squared</option><option value="ham">Hamming</option></select></label>
+  </div>
+  <div class="ro"><div class="cell"><small>3 dB width of this IDT</small><span data-o="bw"></span></div><div class="cell"><small>Highest sidelobe</small><span data-o="sl"></span></div><div class="cell"><small>Length of the burst</small><span data-o="len"></span></div></div>
+  <figcaption>Computed by summing one source per finger with the chosen weights (the delta-function model). It ignores reflections between fingers and the electrical circuit, which is why real designs go on to the models described below.</figcaption>
+</figure>
+
+<h2 id="s8">Leaky surface waves</h2>
+<p>On most rotated cuts one of the partial waves has a b value that is real, or nearly so. That partial wave does not die away with depth; it carries energy down into the substrate while the rest of the wave stays at the surface. Such leaky (pseudo) SAWs travel faster than the true SAW, with a speed between those of the two bulk T waves, and they show up in the filter models as a higher centre frequency and a double peak.</p>
+<figure class="fig" data-scene="leaky">
+  <canvas></canvas>
+  <div class="ctl"><label>Cut of LiNbO₃ <select data-k="cut"><option value="c64">64° Rt.-YX(∥)</option><option value="c41">41° Rt.-YX(∥)</option><option value="c128">128° Rt.-YX(∥)</option><option value="yz">YZ</option></select></label></div>
+  <div class="ro"><div class="cell"><small>Centre frequency of the model</small><span data-o="f"></span></div><div class="cell"><small>Implied speed at λ = 20 µm</small><span data-o="v"></span></div><div class="wide" data-o="txt"></div></div>
+  <figcaption>A sketch of what time-lapse stress plots of the models show. Radiation angles and decay lengths are drawn for illustration only. Leaky behaviour appears for 64° and 41° Rt.-YX(∥) LiNbO₃, 36° Rt.-YX(⊥) quartz and one langasite cut, and among Rt.-YX(∥) cuts of LiNbO₃ nearly all except 128° leak.</figcaption>
+</figure>
+
+<h2 id="s9">SAW device 2: the one-port resonator</h2>
+<p>One IDT in the middle, a grating of metal strips on each side. Each strip reflects a little; with a strip period of half a wavelength the reflections add up, the gratings act as mirrors, and a standing wave builds between them. Models on 128°, 64° and 41° LiNbO₃ resonate at about 199.60, 239.25 and 241.7 MHz, the same frequencies as the filters on those cuts, and the stress plots again show energy escaping into the bulk for the two leaky cuts.</p>
+<figure class="fig" data-scene="reson">
+  <canvas></canvas>
+  <div class="ctl"><label>Strips in each grating <input type="range" min="4" max="200" step="2" data-k="ng" id="rs-n"><output data-for="ng"></output></label></div>
+  <div class="ro"><div class="cell"><small>Reflected by each grating</small><span data-o="g"></span></div><div class="cell"><small>Energy lost per bounce</small><span data-o="loss"></span></div></div>
+  <figcaption>Illustration of the trapping mechanism, assuming each strip reflects 1.5 percent of the wave amplitude. Few strips let the wave escape past the ends; many strips hold it in and the standing wave grows.</figcaption>
+</figure>
+
+<h2 id="s10">Beyond the simple pictures</h2>
+<h3 id="s11">Reflector gratings in numbers</h3>
+<p>Each strip reflects a small fraction r<sub>s</sub> of the wave amplitude, typically one or two percent, set by the electrical shorting and the mass of the strip. For N strips at the centre frequency the reflections add to tanh(N·r<sub>s</sub>) in amplitude: 100 strips at 2 percent reflect 96 percent of the amplitude, 200 strips 99.9 percent. The grating only reflects inside a <b>stopband</b> whose fractional width is roughly (2/π)·r<sub>s</sub>, about 1.3 percent in this example. The wave penetrates roughly 1/(4r<sub>s</sub>) wavelengths into the grating before turning back, about 12 wavelengths here, so the effective cavity is longer than the gap between the gratings. The quarter-wave stack figure in Chapter 5, set to “surface grating”, plots exactly this.</p>
+<h3 id="s12">Getting rid of the 6 dB: unidirectional transducers</h3>
+<p>A plain IDT radiates equally both ways. If each wavelength of the transducer also contains a small reflector, placed an eighth of a wavelength to one side of the centre of excitation, the reflected and directly launched waves add in one direction and cancel in the other. Such single-phase unidirectional transducers reach insertion losses of a few decibels and suppress the triple-transit echo. A related trick, split fingers (two electrodes of λ/8 per half period), does the opposite job: it makes the reflections from neighbouring edges cancel, for transducers that must not reflect at all.</p>
+<h3 id="s13">How devices are designed in practice: coupling of modes</h3>
+<p>Real transducers launch, reflect and detect at the same time. The standard model treats two wave amplitudes, one travelling each way, that are continuously coupled to each other by reflection and to the electrical port by transduction. Five parameters per unit length describe a uniform structure: wave velocity, reflectivity, transduction strength, capacitance and loss. Solving the coupled equations gives a 3×3 matrix (the P-matrix) linking the two acoustic ends and the electrical port, and whole devices are built by cascading such blocks. The parameters themselves come from the physics of Chapter 6 or from finite element models of a single period.</p>
+<h3 id="s14">Thin-film bulk resonators</h3>
+<p>To reach gigahertz frequencies a BAW resonator must be about a micrometre thick, so the piezoelectric layer is deposited as a film, usually AlN, between two metal electrodes. The wave is a longitudinal one bouncing through the thickness. Two ways keep the energy in: a free membrane with air on both sides, or a solid mounting on a quarter-wave acoustic mirror. Because the electrodes are a sizeable fraction of the total thickness, their mass pulls the frequency well below the bare-film value.</p>
+<figure class="fig" data-scene="fbar">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>AlN thickness <input type="range" min="300" max="3000" step="50" data-k="tp" id="fb-p"><output data-for="tp" data-unit=" nm"></output></label>
+    <label>Each electrode <input type="range" min="0" max="400" step="10" data-k="te" id="fb-e"><output data-for="te" data-unit=" nm"></output></label>
+    <label>Mounting <select data-k="kind"><option value="mem">free membrane</option><option value="smr">on an acoustic mirror</option></select></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Bare film, v / 2t</small><span data-o="fb"></span></div><div class="cell"><small>With electrodes (anti-resonance)</small><span data-o="fp"></span></div><div class="cell"><small>Resonance</small><span data-o="fs"></span></div><div class="cell"><small>Lowered by the electrodes</small><span data-o="drop"></span></div><div class="cell"><small>Resonance spacing</small><span data-o="sp"></span></div></div>
+  <figcaption>One-dimensional model of the electrode, film, electrode stack with free faces, using typical values (AlN 11 000 m/s and 3260 kg/m³; molybdenum 6250 m/s and 10 200 kg/m³; film coupling k<sub>t</sub>² = 6.5 percent). The spacing uses f<sub>a</sub> − f<sub>s</sub> ≈ (4/π²) k<sub>t</sub>² f<sub>a</sub>. The mounting choice changes the drawing, not the number: a mirror shifts the frequency only slightly.</figcaption>
+</figure>
+
+<div class="ex"><h3 id="s15">Worked example: one frequency, three checks</h3>
+<p class="calc">Quartz disc, AT cut, 330 µm thick, shear speed 3360 m/s:<br>f₀ ≈ v / (2t) = 3360 / (2 × 330×10⁻⁶) = 5.09 MHz &nbsp;(detailed model: 5.0757 MHz)<br><br>SAW filter, 5 µm fingers on 128° YX LiNbO₃:<br>λ = 4 × 5 = 20 µm, f₀ = 3995 / 20×10⁻⁶ = 199.75 MHz &nbsp;(detailed model: 199.59 MHz)<br><br>Same filter with 20 finger pairs: null-to-null width = 2 f₀ / N = 20 MHz</p>
+<p>A one-line formula lands within half a percent of a full finite element model in both cases. That is the practical value of knowing the wave speeds.</p></div>
+<div class="warn"><h3 id="s16">Common mistakes</h3><ul>
+<li>Expecting the simple plate formula to be exact. Electrodes, finite diameter and mounting shift the real frequency slightly.</li>
+<li>Reading a higher centre frequency on another cut as “a better SAW”. It may be a leaky wave that is losing energy to the bulk.</li>
+<li>Using the Sauerbrey relation for thick, soft or liquid layers. It assumes a thin, rigid film.</li>
+<li>Judging a filter by its centre frequency alone. Insertion loss, bandwidth, ripple and temperature drift matter as much.</li>
+</ul></div>
+<div class="key"><h3 id="s17">Keep from this chapter</h3><ul>
+<li>BAW resonator: frequency = bulk shear speed over twice the thickness. Cut selects the speed and the temperature behaviour.</li>
+<li>SAW device: frequency = SAW speed over electrode period. Cut selects speed, coupling, temperature drift and whether the wave leaks.</li>
+<li>Sensors work by letting something on the surface change the wave speed.</li>
+<li>Every device number in this chapter traces back to a wave speed computed in Chapters 5 and 6.</li>
+</ul></div>
+<h2 id="s18">Where to go after the last page</h2>
+<p>The fastest way to make this stick is to reproduce one number per chapter yourself, in MATLAB or Octave: the LiNbO₃ bulk speeds of Chapter 5, the isotropic Rayleigh speed 2997.8 m/s, and the Love and Lamb speeds of Chapter 8. The live figures on this page do exactly those calculations, so you can check your code against them.</p>
+<h2 id="s19">Questions people ask at this point</h2>
+<h3 id="s20">Why is quartz used for clocks when it couples so weakly?</h3>
+<p>A clock needs stability, not bandwidth. Quartz has very low internal loss, so its resonance is extremely sharp, and it has cuts whose frequency barely changes with temperature. Weak coupling is no handicap when only one frequency is wanted.</p>
+<h3 id="s21">Why does a plain delay line lose at least 6 dB?</h3>
+<p>A simple comb launches waves equally to the left and to the right, so half the power leaves in the wrong direction: 3 dB. The receiving comb, by the same symmetry, can pick up at most half of what arrives: another 3 dB. Transducers that favour one direction recover most of this.</p>
+<h3 id="s22">Delay line or resonator for a sensor?</h3>
+<p>A delay line has a long open path, which is good for coatings, liquids and for measuring phase, but it is lossy. A resonator is compact, has low loss and a sharp peak, which is good for wireless reading of frequency, but offers little free surface. Strain and temperature sensors usually use resonators; chemical and biological sensors usually use delay lines.</p>
+<h3 id="s23">What limits how high in frequency a surface-wave device can go?</h3>
+<p>The finger width, which is a quarter of the wavelength. At 2.5 GHz on a fast substrate it is about 0.4 µm. Beyond that, electrode resistance and lithography cost rise quickly, and bulk-wave thin-film resonators, whose frequency is set by a film thickness instead of a line width, take over.</p>
+<h2 id="s24">Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. The thickness-shear wave in AT-cut quartz travels at about 3320 m/s. How thick is a 10 MHz disc?</summary><p>The thickness is half a wavelength: t = v/(2f) = 3320 / (2 × 10⁷) = 166 µm. A 100 MHz fundamental would need 16.6 µm, too fragile to handle, which is one reason thin-film resonators were invented.</p></details>
+<details class="q"><summary>Problem 2. A 10 MHz quartz microbalance (ρ = 2648 kg/m³, shear modulus 2.947×10¹⁰ N/m²) gains 1 µg/cm² of mass. By how much does its frequency fall?</summary><p>Δf = −2f₀²·Δm / (A·√(ρμ)). √(ρμ) = 8.834×10⁶ kg/m²s. With Δm/A = 10⁻⁵ kg/m²: Δf = −2 × 10¹⁴ × 10⁻⁵ / 8.834×10⁶ = −226 Hz. A frequency counter resolves 1 Hz easily, so a few nanograms per square centimetre can be seen.</p></details>
+<details class="q"><summary>Problem 3. A watch crystal is 20 ppm fast. How many seconds does the watch gain per day?</summary><p>A day has 86,400 s. 20×10⁻⁶ × 86,400 = 1.73 s per day, close to a minute per month.</p></details>
+<details class="q"><summary>Problem 4. A uniform transducer has 50 finger pairs and works at 200 MHz. Estimate its bandwidth.</summary><p>The response has a sin(x)/x shape. Its first nulls are 2f/N = 8 MHz apart, and the 3 dB width is about 0.885·f/N = 3.54 MHz. Doubling the number of fingers halves the bandwidth.</p></details>
+<details class="q"><summary>Problem 5. A one-port resonator at 433.92 MHz has a 3 dB width of 40 kHz. What is its Q, and for how long does it ring?</summary><p>Q = f/Δf = 433,920 / 40 = 10,848. The stored energy decays with a time constant Q/(2πf) = 3.98 µs. That ringing is what a wireless reader listens to after its own pulse has ended.</p></details>
+<div class="quiz" data-quiz="ch9"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch9">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="ch8.html">← Chapter 8</a><a class="btn primary" href="ch10.html">Next: design and measurement →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

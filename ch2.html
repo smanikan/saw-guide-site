@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 2: Elasticity and piezoelectricity | Acoustic waves course</title>
+<meta name="description" content="A wave equation needs two ingredients: Newton’s law for a small piece of material, and a statement of how the material pushes back when deformed. For a pie">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch2.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch2">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch2">
+<p class="eyebrow">Chapter 2 · Elasticity and piezoelectricity</p>
+<h1>The rules the material obeys</h1>
+<p class="lead">A wave equation needs two ingredients: Newton’s law for a small piece of material, and a statement of how the material pushes back when deformed. For a piezoelectric crystal the second ingredient also ties the mechanics to the electric field.</p>
+<div class="plain"><h3 id="s1">In plain words</h3>
+<p>Think of a block of firm jelly. Press on it and it squashes; let go and it springs back. How hard it pushes back per unit of squash is its stiffness. A wave is that squash-and-recover handed from each bit of jelly to the next, and it travels faster if the jelly is stiffer and slower if it is heavier. A piezoelectric crystal is jelly with one extra trick: squashing it makes a voltage, and a voltage squashes it.</p></div>
+
+<h2 id="s2">Elastic is not the same as linear</h2>
+<p><b>Elastic</b> means the material returns to its original shape when the load is removed. <b>Linear</b> means the response is a straight line. Two examples: pinch an aluminium can gently, or watch a diving board. Both spring back, so both are elastic, but the load against deflection curve is bent because the geometry changes. To describe the material itself and not the shape of the part, we work with stress and strain instead of force and deflection.</p>
+<p>The school version, σ = Eϵ, is one stress, one strain, one constant. It only holds for a slender isotropic bar pulled along its axis with its sides free. Everything below is the full three-dimensional version.</p>
+
+<h2 id="s3">Stress: the free body diagram</h2>
+<p>Imagine cutting an infinitesimal cube out of the solid. Each face feels a force from the neighbouring material. Divide by the face area and you have stress, in N/m². On each face the force has one part perpendicular to the face (normal stress σ) and two parts lying in the face (shear stress τ). Three faces times three directions makes nine components, but shear stresses come in equal pairs, τ<sub>xy</sub> = τ<sub>yx</sub> and so on, so six are independent.</p>
+<figure class="fig" data-scene="cube3d">
+  <canvas></canvas>
+  <div class="ctl"><label>Stress component <select data-k="comp"><option value="sx">σₓ, entry 1</option><option value="sy">σ_y, entry 2</option><option value="sz">σ_z, entry 3</option><option value="tyz">τ_yz, entry 4</option><option value="txz">τ_xz, entry 5</option><option value="txy">τ_xy, entry 6</option></select></label></div>
+  <figcaption>The stress cube. The first subscript of τ names the face (by the axis it cuts); the second names the direction of the force. The entry numbers are the positions in the six-entry stress column used from here on.</figcaption>
+</figure>
+
+<h2 id="s4">Equations of motion</h2>
+<p>If the stress were the same on opposite faces the cube would feel no net force. A net force arises only when stress changes from one face to the opposite one. Summing those differences in each direction and applying F = ma, per unit volume, gives three equations:</p>
+<div class="eq"><span class="fr"><span>∂<i>σ</i><sub>x</sub></span><span>∂<i>x</i></span></span> + <span class="fr"><span>∂<i>τ</i><sub>xy</sub></span><span>∂<i>y</i></span></span> + <span class="fr"><span>∂<i>τ</i><sub>xz</sub></span><span>∂<i>z</i></span></span> + <i>f</i><sub>x</sub> = <i>ρ</i> <span class="fr"><span>∂²<i>u</i><sub>x</sub></span><span>∂<i>t</i>²</span></span><br><span class="fr"><span>∂<i>τ</i><sub>xy</sub></span><span>∂<i>x</i></span></span> + <span class="fr"><span>∂<i>σ</i><sub>y</sub></span><span>∂<i>y</i></span></span> + <span class="fr"><span>∂<i>τ</i><sub>yz</sub></span><span>∂<i>z</i></span></span> + <i>f</i><sub>y</sub> = <i>ρ</i> <span class="fr"><span>∂²<i>u</i><sub>y</sub></span><span>∂<i>t</i>²</span></span><br><span class="fr"><span>∂<i>τ</i><sub>xz</sub></span><span>∂<i>x</i></span></span> + <span class="fr"><span>∂<i>τ</i><sub>yz</sub></span><span>∂<i>y</i></span></span> + <span class="fr"><span>∂<i>σ</i><sub>z</sub></span><span>∂<i>z</i></span></span> + <i>f</i><sub>z</sub> = <i>ρ</i> <span class="fr"><span>∂²<i>u</i><sub>z</sub></span><span>∂<i>t</i>²</span></span></div>
+<p>Left side: net force per volume from the stresses, plus any body force f. Right side: mass per volume times acceleration. u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub> are the displacements of the material point. This is Newton’s second law with stress gradients playing the role of force.</p>
+
+<h2 id="s5">Strain: how displacement varies from point to point</h2>
+<p>Displacement alone does not strain anything. Move or rotate a block as a whole and nothing inside it is stretched. Strain measures how displacement <em>changes</em> with position.</p>
+<figure class="fig" data-scene="strain">
+  <canvas></canvas>
+  <div class="ctl"><label>Displacement field <select data-k="mode"><option value="stretch">Stretch along x</option><option value="shear">Simple shear</option><option value="pure">Pure shear</option><option value="shift">Rigid shift</option><option value="rot">Rigid rotation</option></select></label></div>
+  <figcaption>Dashed grid: the material before. Teal grid: after. Only the first three fields produce strain.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th class="num">Entry</th><th>Stress</th><th>Strain</th><th>Strain from displacements</th><th>Meaning</th></tr>
+<tr><td class="num">1</td><td>σ<sub>x</sub></td><td>ϵ<sub>x</sub></td><td>∂u<sub>x</sub>/∂x</td><td>stretch along x</td></tr>
+<tr><td class="num">2</td><td>σ<sub>y</sub></td><td>ϵ<sub>y</sub></td><td>∂u<sub>y</sub>/∂y</td><td>stretch along y</td></tr>
+<tr><td class="num">3</td><td>σ<sub>z</sub></td><td>ϵ<sub>z</sub></td><td>∂u<sub>z</sub>/∂z</td><td>stretch along z</td></tr>
+<tr><td class="num">4</td><td>τ<sub>yz</sub></td><td>γ<sub>yz</sub></td><td>∂u<sub>y</sub>/∂z + ∂u<sub>z</sub>/∂y</td><td>shear in the yz plane</td></tr>
+<tr><td class="num">5</td><td>τ<sub>xz</sub></td><td>γ<sub>xz</sub></td><td>∂u<sub>x</sub>/∂z + ∂u<sub>z</sub>/∂x</td><td>shear in the xz plane</td></tr>
+<tr><td class="num">6</td><td>τ<sub>xy</sub></td><td>γ<sub>xy</sub></td><td>∂u<sub>x</sub>/∂y + ∂u<sub>y</sub>/∂x</td><td>shear in the xy plane</td></tr>
+</table></div>
+<p>This ordering, 1 to 6, is fixed for the rest of this guide and for every table of crystal constants you will meet. Two bookkeeping forms are used for the same information. The 3×3 symmetric matrices [T] and [S] (with ½γ in the off-diagonal places of [S]) are convenient for rotating. The 6×1 columns {T} and {S} (with full γ) are what Hooke’s law uses. Getting the factor of 2 on shear strain wrong is the classic mistake when moving between them.</p>
+
+<h2 id="s6">Generalised Hooke’s law</h2>
+<div class="eq">{<i>T</i>} = [<i>c</i>] {<i>S</i>} &nbsp;&nbsp;&nbsp; {<i>S</i>} = [<i>s</i>] {<i>T</i>} &nbsp;&nbsp;&nbsp; [<i>s</i>] = [<i>c</i>]<sup>−1</sup></div>
+<p>[c] is the 6×6 stiffness matrix (N/m²) and [s] the compliance matrix (m²/N). Entry c<sub>ij</sub> says how much stress of type i appears per unit strain of type j. Both matrices are symmetric about the diagonal, which leaves at most 21 independent numbers out of 36. Non-zero entries sit in the same positions in [c] and [s].</p>
+<figure class="fig" data-scene="stress">
+  <canvas></canvas>
+  <div class="ctl"><label>Load <select data-k="mode"><option value="normal">Normal stress σₓ (pull and push along x)</option><option value="shear">Shear stress τₓ𝓏 (sliding the faces)</option><option value="hydro">Equal normal stress on every face</option></select></label></div>
+  <figcaption>The dashed square is the unloaded element. A pull along x also makes the element thinner across (Poisson’s effect). That is the physical content of the off-diagonal entry c₁₂: strain of type 1 produces stress of type 2 unless the sides are free to move in.</figcaption>
+</figure>
+
+<h3 id="s7">Isotropic materials: two constants</h3>
+<p>If the material behaves the same in every direction, only two numbers survive. They are written either as c₁₁ and c₄₄, as the Lamé constants λ<sub>L</sub> and μ<sub>L</sub>, or as Young’s modulus E and Poisson’s ratio ν.</p>
+<div class="eq"><i>λ</i><sub>L</sub> = <span class="fr"><span><i>Eν</i></span><span>(1+<i>ν</i>)(1−2<i>ν</i>)</span></span> &nbsp;&nbsp; <i>μ</i><sub>L</sub> = <span class="fr"><span><i>E</i></span><span>2(1+<i>ν</i>)</span></span> &nbsp;&nbsp; <i>c</i><sub>11</sub> = <i>λ</i><sub>L</sub>+2<i>μ</i><sub>L</sub> &nbsp;&nbsp; <i>c</i><sub>12</sub> = <i>λ</i><sub>L</sub> &nbsp;&nbsp; <i>c</i><sub>44</sub> = <i>μ</i><sub>L</sub></div>
+<figure class="fig" data-scene="isocalc">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Young’s modulus E <input type="range" min="10" max="400" step="0.1" data-k="E" data-fmt="1" id="ic-e"><output data-for="E" data-unit=" GPa"></output></label>
+    <label>Poisson’s ratio ν <input type="range" min="0" max="0.45" step="0.001" data-k="nu" data-fmt="3" id="ic-n"><output data-for="nu"></output></label>
+    <label>Density <input type="range" min="1000" max="10000" step="10" data-k="rho" id="ic-r"><output data-for="rho" data-unit=" kg/m³"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>λ<sub>L</sub> = c₁₂</small><span data-o="lam"></span></div><div class="cell"><small>μ<sub>L</sub> = c₄₄</small><span data-o="mu"></span></div><div class="cell"><small>c₁₁</small><span data-o="c11"></span></div><div class="cell"><small>L-wave speed √(c₁₁/ρ)</small><span data-o="vl"></span></div><div class="cell"><small>T-wave speed √(c₄₄/ρ)</small><span data-o="vt"></span></div><div class="cell"><small>Plane-stress stiffness E/(1−ν²)</small><span data-o="ps"></span></div><div class="cell"><small>Plane-strain stiffness</small><span data-o="pe"></span></div></div>
+  <figcaption>The starting values are the isotropic example solid used for the wave examples in later chapters (c₁₁ = 107 GPa, c₄₄ = 28 GPa, ρ = 2700 kg/m³; speeds 6295 and 3220 m/s). Notice that c₄₄ = (c₁₁ − c₁₂)/2 always holds here. That single relation is what “isotropic” means for the stiffness matrix; crystals break it.</figcaption>
+</figure>
+
+<h3 id="s8">Anisotropic materials: 3 to 21 constants</h3>
+<p>In a crystal the atoms are arranged differently along different directions, so stiffness depends on direction. How many independent constants remain is decided by the crystal’s symmetry: 21 for triclinic, 13 monoclinic, 9 orthorhombic, 6 or 7 tetragonal and trigonal, 5 hexagonal, 3 cubic. Chapter 4 derives these patterns, and this guide spends most of its time there.</p>
+
+<h3 id="s9">From 3D to 2D: plane stress and plane strain</h3>
+<ul>
+<li><b>Plane stress.</b> A thin plate loaded in its own plane. The faces are free, so every stress with a z in it is zero. The plate is free to thin as it stretches.</li>
+<li><b>Plane strain.</b> A very long body with the same cross-section and loading all along z. Every strain with a z in it is zero. The material cannot move along z, so it resists more.</li>
+</ul>
+<p>Strike the zero rows and columns from Hooke’s law and you get a 3×3 problem in each case, with different stiffness values. Example (E = 210 GPa): plane strain is the stiffer of the two, 311 GPa against 236 GPa for the leading entry when ν = 0.33. Set those values in the figure above to see both numbers. Treating a plane-stress problem as plane strain makes the structure look stiffer than it is.</p>
+
+<h2 id="s10">The governing equation for acoustic waves in an elastic solid</h2>
+<p>Pack the derivatives into an operator matrix and the whole derivation becomes matrix multiplication:</p>
+<div class="eq">{<i>S</i>} = [∇<sub>s</sub>]<sup>T</sup>{<i>u</i>} &nbsp;&nbsp;&nbsp; [∇<sub>s</sub>]{<i>T</i>} + {<i>f</i>} = <i>ρ</i> <span class="fr"><span>∂²{<i>u</i>}</span><span>∂<i>t</i>²</span></span> &nbsp;&nbsp;&nbsp; {<i>T</i>} = [<i>c</i>]{<i>S</i>}</div>
+<div class="eq">[∇<sub>s</sub>] [<i>c</i>] [∇<sub>s</sub>]<sup>T</sup> {<i>u</i>} + {<i>f</i>} = <i>ρ</i> <span class="fr"><span>∂²{<i>u</i>}</span><span>∂<i>t</i>²</span></span></div>
+<p>[∇<sub>s</sub>] is a 3×6 array of ∂/∂x, ∂/∂y, ∂/∂z placed so that its transpose turns displacements into the six strains (the table above) and it turns the six stresses into three net forces (the equations of motion). Three steps chained together: displacement → strain → stress → force.</p>
+<h3 id="s11">Worked example: waves along x in LiTaO₃</h3>
+<ol class="steps">
+<li>Assume a wave travelling along x: every displacement is an amplitude times e<sup>ik(vt − x)</sup>.</li>
+<li>Then ∂/∂x becomes −ik, ∂/∂y and ∂/∂z give zero, and two time derivatives give −k²v².</li>
+<li>Cancel the common factors. What is left is a 3×3 matrix equation whose entries are stiffness constants minus ρv² on the diagonal.</li>
+<li>Set its determinant to zero and solve for v.</li>
+</ol>
+<p>Results for one published LiTaO₃ data set without piezoelectric coupling: v<sub>L</sub> = 5592.4 m/s polarized along x, and two transverse waves at 3327.5 and 3745.4 m/s. The L wave separates from the other two; the two T waves are coupled to each other through c₁₄-type entries.</p>
+<figure class="fig" data-scene="chain">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Stiffness c <input type="range" min="10" max="500" step="1" data-k="c" id="ch-c"><output data-for="c" data-unit=" GPa"></output></label>
+    <label>Density ρ <input type="range" min="1000" max="10000" step="50" data-k="rho" id="ch-r"><output data-for="rho" data-unit=" kg/m³"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Wave speed √(c/ρ)</small><span data-o="v"></span></div><div class="cell"><small>Wavelength at 100 MHz</small><span data-o="lam"></span></div></div>
+  <figcaption>The one-dimensional picture behind every result: masses joined by springs. Each wave speed in this guide is the square root of some combination of stiffness constants divided by the density.</figcaption>
+</figure>
+
+<h2 id="s12">The piezoelectric effect, both directions</h2>
+<p>In a crystal without a centre of symmetry, straining shifts the positive and negative ions by different amounts. Electric dipoles appear, the crystal becomes polarized, and charge shows up on its faces: the <b>direct effect</b>. The response is linear and vanishes when the strain is removed. Apply an electric field instead and the ions shift and the crystal strains: the <b>reverse effect</b>. An IDT uses the reverse effect to launch a wave and the direct effect to read it out.</p>
+<figure class="fig" data-scene="piezo">
+  <canvas></canvas>
+  <div class="ctl"><label>Show <select data-k="mode"><option value="direct">Direct effect: squeeze the crystal, read a voltage</option><option value="reverse">Reverse effect: apply a voltage, the crystal strains</option></select></label></div>
+  <figcaption>Red: positive ions. Blue: negative ions. The relative shift of the two creates the polarization P and the surface charge. The ion shift is drawn far larger than in reality.</figcaption>
+</figure>
+<h3 id="s13">Building the coupled equations</h3>
+<ol class="steps">
+<li><b>Direct effect.</b> Polarization is proportional to the mechanical state: {P} = [d]{T} or, equivalently, {P} = [e]{S}. [d] is the piezoelectric strain matrix (C/N), [e] the piezoelectric stress matrix (C/m²). Both are 3×6: three electrical directions by six mechanical entries.</li>
+<li><b>Ordinary dielectric response.</b> An electric field also produces displacement, [ϵ]{E}. Add the two: {D} = [e]{S} + [ϵ]{E}.</li>
+<li><b>Reverse effect.</b> A field produces a stress −[e]<sup>T</sup>{E} (the minus sign because it opposes the applied stress) or a strain [d]<sup>T</sup>{E}. Add the elastic part: {T} = [c]{S} − [e]<sup>T</sup>{E}.</li>
+</ol>
+<div class="eq">{<i>T</i>} = [<i>c</i>]{<i>S</i>} − [<i>e</i>]<sup>T</sup>{<i>E</i>}<br>{<i>D</i>} = [<i>e</i>]{<i>S</i>} + [<i>ϵ</i>]{<i>E</i>} <small>stress form</small></div>
+<div class="eq">{<i>S</i>} = [<i>s</i>]{<i>T</i>} + [<i>d</i>]<sup>T</sup>{<i>E</i>}<br>{<i>D</i>} = [<i>d</i>]{<i>T</i>} + [<i>ϵ</i>]{<i>E</i>} <small>strain form</small></div>
+<div class="map">
+  <div class="box"><b>Mechanical side</b>Stress {T}, 6 entries, N/m²<br>Strain {S}, 6 entries, no unit<br>linked by stiffness [c], 6×6, N/m²</div>
+  <div class="bridge"><span>[<i>e</i>]</span><small>3×6, C/m²<br>the bridge</small></div>
+  <div class="box"><b>Electrical side</b>Displacement {D}, 3 entries, C/m²<br>Field {E}, 3 entries, V/m<br>linked by permittivity [ϵ], 3×3, F/m</div>
+</div>
+<p><b>Fine print that matters when you look up data.</b> [c] and [s] in these equations are measured at constant electric field. [ϵ] in the stress form is measured at constant strain, in the strain form at constant stress, and the two differ. The two piezoelectric matrices are tied together by the stiffness: [e] = [d][c] and [d] = [e][s].</p>
+
+<h2 id="s14">Governing equations for waves in a piezoelectric solid</h2>
+<p>Acoustic waves are about 10⁵ times slower than light, so the electric field keeps up instantly and can be treated as static. It then comes from a scalar potential, {E} = −[∇]<sup>T</sup>{φ}, and with no free charge inside the crystal Gauss’s law says the divergence of D is zero. Insert the constitutive relations:</p>
+<div class="eq">[∇<sub>s</sub>][<i>c</i>][∇<sub>s</sub>]<sup>T</sup>{<i>u</i>} + [∇<sub>s</sub>][<i>e</i>]<sup>T</sup>[∇]<sup>T</sup>{<i>φ</i>} = <i>ρ</i> <span class="fr"><span>∂²{<i>u</i>}</span><span>∂<i>t</i>²</span></span><br>[∇][<i>e</i>][∇<sub>s</sub>]<sup>T</sup>{<i>u</i>} − [∇][<i>ϵ</i>][∇]<sup>T</sup>{<i>φ</i>} = 0</div>
+<p>Four equations, four unknowns: u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub> and φ. The second equation lets you express φ through the displacements; substituting it into the first gives the elastic problem again with a larger effective stiffness. Running the LiTaO₃ example with coupling, the L wave stays at 5592.4 m/s while the T waves rise from 3327.5 to 3338.1 m/s and from 3745.4 to 4171.8 m/s. That increase is piezoelectric stiffening.</p>
+
+<h2 id="s15">Unit analysis</h2>
+<div class="tbl"><table>
+<tr><th>Quantity</th><th>Symbol</th><th>Unit</th></tr>
+<tr><td>Stress, stiffness</td><td>{T}, [c]</td><td>N/m²</td></tr>
+<tr><td>Strain</td><td>{S}</td><td>none</td></tr>
+<tr><td>Compliance</td><td>[s]</td><td>m²/N</td></tr>
+<tr><td>Electric field</td><td>{E}</td><td>V/m</td></tr>
+<tr><td>Electric displacement, piezoelectric stress constant</td><td>{D}, [e]</td><td>C/m²</td></tr>
+<tr><td>Piezoelectric strain constant</td><td>[d]</td><td>C/N (the same as m/V)</td></tr>
+<tr><td>Permittivity</td><td>[ϵ]</td><td>F/m</td></tr>
+</table></div>
+<p>The conversions that make every term agree: N = kg·m/s², C = F·V, and N = C·V/m. For example [e]<sup>T</sup>{E} is C/m² × V/m = N/m², a stress, as it must be.</p>
+<div class="ex"><h3 id="s16">Worked example: stress, strain and speed with real numbers</h3>
+<p>The isotropic example solid: c₁₁ = 107 GPa, c₄₄ = 28 GPa, ρ = 2700 kg/m³ (close to aluminium).</p>
+<p class="calc">Stretch a 1 mm length by 1 µm: strain ϵ = 10⁻⁶ / 10⁻³ = 0.001<br>with the sides held: stress σ = c₁₁ ϵ = 107 × 10⁹ × 0.001 = 107 MPa<br>L-wave speed = √(c₁₁/ρ) = √(107×10⁹ / 2700) = 6295 m/s<br>T-wave speed = √(c₄₄/ρ) = √(28×10⁹ / 2700) = 3220 m/s<br>in everyday constants: E = 74.1 GPa, ν = 0.323</p>
+<p>Shear is always the softer deformation, so the transverse wave is always the slower one.</p></div>
+<div class="ex"><h3 id="s17">Worked example: how big is the piezoelectric effect?</h3>
+<p class="calc">Quartz, d₁₁ = 2.3 pC/N: a 1 N force on the X faces gives 2.3 pC of charge<br>ZnO film, d₃₃ = 11.7 pm/V: 1 V across the film changes its thickness by 11.7 pm<br>LiNbO₃, d₁₅ = 68 pm/V: 1 V across a 100 µm plate (field 10⁴ V/m) gives a shear strain of 6.8 × 10⁻⁷</p>
+<p>These are tiny numbers. Piezoelectric devices work because they are driven at resonance or over many wavelengths, where small effects add up in step.</p></div>
+<div class="warn"><h3 id="s18">Common mistakes</h3><ul>
+<li>Using Young’s modulus E to get the bulk L-wave speed. In an extended solid the sides cannot move in, so the relevant stiffness is c₁₁, which is larger than E.</li>
+<li>Losing the factor of 2 between shear strain in the 3×3 matrix (½γ) and in the six-entry column (γ).</li>
+<li>Mixing [e] and [d]. They describe the same effect in different units and are related through the stiffness.</li>
+<li>Mixing units: stiffness tables are in 10¹⁰ N/m², permittivity in 10⁻¹¹ F/m. Convert before multiplying.</li>
+</ul></div>
+<div class="key"><h3 id="s19">Keep from this chapter</h3><ul>
+<li>Six stresses, six strains, in the fixed order xx, yy, zz, yz, xz, xy.</li>
+<li>Strain is the spatial rate of change of displacement; rigid motion produces none.</li>
+<li>[c] has at most 21 constants; symmetry cuts that down to 2 for an isotropic solid.</li>
+<li>Wave speed is always the square root of a stiffness over the density.</li>
+<li>[e] couples the mechanical and electrical sides. A wave in a piezoelectric solid carries a potential, and the coupling stiffens the material.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: what happens to a wave’s speed when piezoelectric coupling is switched on?</summary><p>It can only go up or stay the same. The electric field the wave generates adds a restoring force, so the material acts stiffer.</p></details>
+<details class="q"><summary>Check yourself: a tabulated shear strain is 0.002 in a 3×3 strain matrix. What goes into the 6×1 column?</summary><p>0.004. The matrix holds ½γ, the column holds γ.</p></details>
+<details class="q"><summary>Check yourself: why does the L wave in the LiTaO₃ example ignore the piezoelectric coupling?</summary><p>For travel along x in that crystal, the strain of the L wave (stretch along x) is not linked by [e] to an electric field along x, so it creates no field that could push back. The transverse waves do create one.</p></details>
+<h2 id="s20">Every step: from a force balance to a wave speed</h2>
+<p>The sections above state the results. This section walks through the whole chain once, with nothing skipped, for the simplest material: an isotropic solid. The crystal case follows the same seven steps with bigger tables.</p>
+<h3 id="s21">Step 1. Balance the forces on a small cube</h3>
+<p>Take a cube with edges d<i>x</i>, d<i>y</i>, d<i>z</i>. Look only at forces that point along x. The face at position <i>x</i> carries the stress <i>σ</i><sub>x</sub>. The opposite face, a distance d<i>x</i> further on, carries a slightly different stress, <i>σ</i><sub>x</sub> plus its rate of change times d<i>x</i>. The two pull in opposite directions, so only the difference counts. Multiply that difference by the area of the face, d<i>y</i> d<i>z</i>, to get a force. The shear stresses on the y faces and on the z faces contribute in exactly the same way.</p>
+<div class="eq">net force along x = ( <span class="fr"><span>∂<i>σ</i><sub>x</sub></span><span>∂<i>x</i></span></span> + <span class="fr"><span>∂<i>τ</i><sub>xy</sub></span><span>∂<i>y</i></span></span> + <span class="fr"><span>∂<i>τ</i><sub>xz</sub></span><span>∂<i>z</i></span></span> ) d<i>x</i> d<i>y</i> d<i>z</i></div>
+
+<p>Newton’s law says this equals mass times acceleration. The mass is <i>ρ</i> d<i>x</i> d<i>y</i> d<i>z</i>. The volume cancels on both sides, and the first equation of motion is left. A uniform stress, however large, produces no acceleration; only a stress that changes from place to place does.</p>
+<h3 id="s22">Step 2. Get strain from displacement</h3>
+<p>Let <i>u</i><sub>x</sub>, <i>u</i><sub>y</sub>, <i>u</i><sub>z</sub> be how far a point has moved. If neighbouring points move by the same amount, nothing is stretched. Strain is therefore the rate of change of displacement with position.</p>
+<div class="eq"><i>ε</i><sub>x</sub> = <span class="fr"><span>∂<i>u</i><sub>x</sub></span><span>∂<i>x</i></span></span> &nbsp;&nbsp;&nbsp; <i>ε</i><sub>y</sub> = <span class="fr"><span>∂<i>u</i><sub>y</sub></span><span>∂<i>y</i></span></span> &nbsp;&nbsp;&nbsp; <i>ε</i><sub>z</sub> = <span class="fr"><span>∂<i>u</i><sub>z</sub></span><span>∂<i>z</i></span></span></div>
+
+<div class="eq"><i>γ</i><sub>yz</sub> = <span class="fr"><span>∂<i>u</i><sub>y</sub></span><span>∂<i>z</i></span></span> + <span class="fr"><span>∂<i>u</i><sub>z</sub></span><span>∂<i>y</i></span></span> &nbsp;&nbsp;&nbsp; <i>γ</i><sub>xz</sub> = <span class="fr"><span>∂<i>u</i><sub>x</sub></span><span>∂<i>z</i></span></span> + <span class="fr"><span>∂<i>u</i><sub>z</sub></span><span>∂<i>x</i></span></span> &nbsp;&nbsp;&nbsp; <i>γ</i><sub>xy</sub> = <span class="fr"><span>∂<i>u</i><sub>x</sub></span><span>∂<i>y</i></span></span> + <span class="fr"><span>∂<i>u</i><sub>y</sub></span><span>∂<i>x</i></span></span></div>
+
+<p>Each shear strain is a sum of two terms for a reason. If a block simply rotates, one term is positive and the other is equal and negative, so the sum is zero. A rotation is not a deformation, and the definition is built to ignore it.</p>
+<h3 id="s23">Step 3. Write Hooke’s law out in full</h3>
+<p>For an isotropic solid the 6×6 table has only three different entries, and one of them follows from the other two.</p>
+<div class="eq"><i>σ</i><sub>x</sub> = <i>c</i><sub>11</sub><i>ε</i><sub>x</sub> + <i>c</i><sub>12</sub>(<i>ε</i><sub>y</sub> + <i>ε</i><sub>z</sub>) &nbsp;&nbsp;&nbsp; <i>τ</i><sub>xy</sub> = <i>c</i><sub>44</sub><i>γ</i><sub>xy</sub> &nbsp;&nbsp;&nbsp; <i>c</i><sub>12</sub> = <i>c</i><sub>11</sub> − 2<i>c</i><sub>44</sub></div>
+
+<p>The other two normal stresses and the other two shear stresses have the same form with the letters exchanged.</p>
+<h3 id="s24">Step 4. Try a wave that pushes along its path</h3>
+<p>Suppose the only motion is along x and it depends only on x and time. Then the only strain is <i>ε</i><sub>x</sub>, the stress is <i>c</i><sub>11</sub> times that strain, and the equation of motion of step 1 becomes a single line.</p>
+<div class="eq"><i>c</i><sub>11</sub> <span class="fr"><span>∂²<i>u</i><sub>x</sub></span><span>∂<i>x</i>²</span></span> = <i>ρ</i> <span class="fr"><span>∂²<i>u</i><sub>x</sub></span><span>∂<i>t</i>²</span></span></div>
+
+<p>Now try the wave <i>u</i><sub>x</sub> = <i>A</i> e<sup>i<i>k</i>(<i>vt</i> − <i>x</i>)</sup>. Each derivative with respect to x brings down a factor −i<i>k</i>; each derivative with respect to t brings down i<i>kv</i>. The left side becomes −<i>c</i><sub>11</sub><i>k</i>²<i>u</i><sub>x</sub> and the right side −<i>ρ</i><i>k</i>²<i>v</i>²<i>u</i><sub>x</sub>. The wave shape cancels, the wavenumber cancels, and what remains fixes the speed.</p>
+<div class="eq"><i>v</i><sub>L</sub> = √( <span class="fr"><span><i>c</i><sub>11</sub></span><span><i>ρ</i></span></span> )</div>
+
+<p>Because <i>k</i> cancelled, the speed is the same at every frequency. A bulk wave in a uniform solid is not dispersive.</p>
+<h3 id="s25">Step 5. Try a wave that moves sideways</h3>
+<p>Now let the only motion be along y, still depending only on x and time. The only strain is the shear <i>γ</i><sub>xy</sub> = ∂<i>u</i><sub>y</sub>/∂<i>x</i>, the only stress is <i>c</i><sub>44</sub> times it, and the second equation of motion gives the same form with <i>c</i><sub>44</sub> in place of <i>c</i><sub>11</sub>.</p>
+<div class="eq"><i>v</i><sub>T</sub> = √( <span class="fr"><span><i>c</i><sub>44</sub></span><span><i>ρ</i></span></span> )</div>
+
+<p>The same holds for motion along z. So an isotropic solid carries one longitudinal wave and two shear waves of equal speed, which is the result station 5 generalises to crystals.</p>
+<h3 id="s26">Step 6. The same material, three different speeds</h3>
+<p>How fast a compression travels depends on whether the material can escape sideways. The three standard cases differ only in what the sides are allowed to do.</p>
+<div class="tbl"><table>
+<tr><th>Geometry</th><th>What the sides do</th><th>Stiffness that counts</th><th class="num">Speed in aluminium</th></tr>
+<tr><td>Thin rod</td><td>Free to shrink in both sideways directions</td><td>Young’s modulus E</td><td class="num">5,238 m/s</td></tr>
+<tr><td>Thin plate (plane stress)</td><td>Free to shrink through the thickness only</td><td>E / (1 − ν²)</td><td class="num">5,534 m/s</td></tr>
+<tr><td>Wide solid (plane strain or bulk)</td><td>Held: no sideways strain</td><td>c₁₁</td><td class="num">6,295 m/s</td></tr>
+</table></div>
+<p>The more the material is held, the stiffer it acts and the faster the wave. A surface wave under a wide electrode comb is a plane-strain problem: nothing changes along the fingers, so one coordinate drops out and the problem becomes two-dimensional. That simplification is used in every surface-wave calculation in this course.</p>
+<h3 id="s27">Step 7. Add the piezoelectric effect</h3>
+<p>Keep the one-dimensional wave, and let stress and electric displacement each depend on both strain <i>S</i> and electric field <i>E</i>.</p>
+<div class="eq"><i>T</i> = <i>c</i><i>S</i> − <i>e</i><i>E</i> &nbsp;&nbsp;&nbsp; <i>D</i> = <i>e</i><i>S</i> + <i>ε</i><i>E</i></div>
+
+<p>The crystal is an insulator with no free charge inside, so the electric displacement cannot change along the path, and for a wave that means <i>D</i> = 0. The second equation then gives the field that the strain creates, <i>E</i> = −(<i>e</i>/<i>ε</i>)<i>S</i>. Put that into the first equation:</p>
+<div class="eq"><i>T</i> = ( <i>c</i> + <span class="fr"><span><i>e</i>²</span><span><i>ε</i></span></span> ) <i>S</i> &nbsp;&nbsp;&nbsp; <i>v</i> = √( <span class="fr"><span><i>c</i> + <i>e</i>²/<i>ε</i></span><span><i>ρ</i></span></span> ) &nbsp;&nbsp;&nbsp; <i>K</i>² = <span class="fr"><span><i>e</i>²</span><span><i>ε</i> ( <i>c</i> + <i>e</i>²/<i>ε</i> )</span></span></div>
+
+<p>The strain creates a field, and the field pushes back on the strain. The material behaves as if its stiffness were larger by <i>e</i>²/<i>ε</i>. That extra term is piezoelectric stiffening, and K² is the share of the total stiffness that comes from it.</p>
+<h2 id="s28">Questions people ask at this point</h2>
+<h3 id="s29">Why six stresses and not nine?</h3>
+<p>A small cube has three faces and three force directions on each, which makes nine. But if the two shear stresses of a pair were unequal the cube would start to spin faster and faster, which does not happen. So the pairs are equal and six independent numbers remain. The same argument applies to strain.</p>
+<h3 id="s30">Why does the stiffness table have at most 21 independent entries and not 36?</h3>
+<p>Because the energy stored in a deformed solid cannot depend on the order in which the strains were applied. That forces the 6×6 table to be symmetric about its diagonal: 6 entries on the diagonal plus 15 above it. Crystal symmetry then removes more, as station 4 shows.</p>
+<h3 id="s31">Stiffness or compliance: which one should I use?</h3>
+<p>Stiffness [c] gives stress from strain and is the natural choice for waves, because the wave equation is written in displacements. Compliance [s] gives strain from stress and is the natural choice for static loading and for strain sensors. One is the matrix inverse of the other; never invert entry by entry.</p>
+<h3 id="s32">Does the electric field in the crystal travel at the speed of light?</h3>
+<p>The field is tied to the mechanical wave and moves with it at a few kilometres per second. Since that is a hundred thousand times slower than light, the electric part can be treated as static at each instant. This “quasi-static” assumption is why one electric potential is enough and no magnetic field appears in the equations.</p>
+<h2 id="s33">Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A force of 10 N pulls on a bar with a cross-section of 2 mm × 0.5 mm. The bar has a Young’s modulus of 70 GPa and is 5 mm long. Find the stress, the strain and the extension.</summary><p>Area = 1×10⁻⁶ m², so stress = 10 / 10⁻⁶ = 10 MPa. Strain = stress / E = 10⁷ / 7×10¹⁰ = 143 microstrain. Extension = strain × length = 0.71 µm.</p></details>
+<details class="q"><summary>Problem 2. An isotropic solid has c₁₁ = 10.7 and c₄₄ = 2.8 (×10¹⁰ N/m²). Find c₁₂, Young’s modulus and Poisson’s ratio.</summary><p>Isotropy ties the three constants together: c₁₂ = c₁₁ − 2c₄₄ = 5.1×10¹⁰ N/m². Young’s modulus E = c₄₄(3c₁₁ − 4c₄₄)/(c₁₁ − c₄₄) = 74.1 GPa. Poisson’s ratio ν = (c₁₁ − 2c₄₄)/(2(c₁₁ − c₄₄)) = 0.323. Two numbers describe an isotropic solid; any pair can be converted to any other pair.</p></details>
+<details class="q"><summary>Problem 3. The 3×3 strain matrix of a point has a shear entry ε_xy = 0.0004. What goes in the six-entry strain column, and what shear stress results if c₆₆ = 2.8×10¹⁰ N/m²?</summary><p>The column stores the engineering shear, which is twice the matrix entry: 0.0008. Stress = 2.8×10¹⁰ × 0.0008 = 22.4 MPa. Forgetting the factor of two is the most common numerical slip in this subject.</p></details>
+<details class="q"><summary>Problem 4. A piezoelectric constant is e = 3.7 C/m². A strain of 10⁻⁵ is applied with the electrodes shorted. What charge appears on an electrode of 1 mm²?</summary><p>Electric displacement D = e × strain = 3.7×10⁻⁵ C/m². Charge = D × area = 3.7×10⁻⁵ × 10⁻⁶ = 37 pC. Small, but easy to measure, which is why piezoelectric sensors work.</p></details>
+<details class="q"><summary>Problem 5. A shear wave sees c = 7.5×10¹⁰ N/m², e = 3.7 C/m² and ε = 3.9×10⁻¹⁰ F/m. Find the stiffened constant, the speed-up of the wave and K².</summary><p>e²/ε = 3.51×10¹⁰ N/m². Stiffened constant = c + e²/ε = 11.01×10¹⁰ N/m². The speed rises by √(1.468) = 1.212, so about 21 percent. K² = (e²/ε) / stiffened constant = 0.319. That is a very strongly coupled wave.</p></details>
+<div class="quiz" data-quiz="ch2"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch2">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="ch1.html">← Chapter 1</a><a class="btn primary" href="ch3.html">Next: rotations and Euler angles →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

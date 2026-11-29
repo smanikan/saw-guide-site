@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary and symbols | Acoustic waves course</title>
+<meta name="description" content="Every term used in the course, in one or two sentences, and every symbol with its unit.">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch11.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch11">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch11">
+<p class="eyebrow">Reference</p>
+<h1>Glossary and symbols</h1>
+<p class="lead">Every term used in the course, in one or two sentences, and every symbol with its unit.</p>
+<h2 id="s1">Symbols</h2>
+<div class="tbl"><table>
+<tr><th>Symbol</th><th>Name</th><th>Unit</th><th>First used</th></tr>
+<tr><td>f, ω</td><td>frequency, angular frequency ω = 2πf</td><td>Hz, rad/s</td><td>0</td></tr>
+<tr><td>λ</td><td>wavelength</td><td>m</td><td>0</td></tr>
+<tr><td>k</td><td>wavenumber, 2π/λ</td><td>rad/m</td><td>0</td></tr>
+<tr><td>v</td><td>phase velocity</td><td>m/s</td><td>0</td></tr>
+<tr><td>u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub></td><td>particle displacement components</td><td>m</td><td>2</td></tr>
+<tr><td>{T}, σ, τ</td><td>stress column; normal and shear stress</td><td>N/m²</td><td>2</td></tr>
+<tr><td>{S}, ϵ, γ</td><td>strain column; normal and shear strain</td><td>none</td><td>2</td></tr>
+<tr><td>[c], [s]</td><td>stiffness and compliance matrices</td><td>N/m², m²/N</td><td>2</td></tr>
+<tr><td>ρ</td><td>density</td><td>kg/m³</td><td>2</td></tr>
+<tr><td>λ<sub>L</sub>, μ<sub>L</sub>, E, ν</td><td>Lamé constants, Young’s modulus, Poisson’s ratio</td><td>N/m², N/m², N/m², none</td><td>2</td></tr>
+<tr><td>{E}, {D}, φ</td><td>electric field, electric displacement, potential</td><td>V/m, C/m², V</td><td>2</td></tr>
+<tr><td>[e], [d]</td><td>piezoelectric stress and strain matrices</td><td>C/m², C/N</td><td>2</td></tr>
+<tr><td>[ϵ]</td><td>permittivity matrix</td><td>F/m</td><td>2</td></tr>
+<tr><td>[a], [M], [N]</td><td>rotation matrix for vectors; for stress columns; for strain columns</td><td>none</td><td>3</td></tr>
+<tr><td>(φ, θ, ψ)</td><td>Euler angles</td><td>degrees</td><td>3</td></tr>
+<tr><td>X, Y, Z / x, y, z</td><td>crystal axes / device axes</td><td></td><td>3</td></tr>
+<tr><td>[Γ]</td><td>Christoffel matrix</td><td>N/m²</td><td>5</td></tr>
+<tr><td>K², k²<sub>eff</sub></td><td>electromechanical coupling coefficient</td><td>none or %</td><td>5, 6, 10</td></tr>
+<tr><td>b</td><td>depth parameter of a partial wave</td><td>none</td><td>6</td></tr>
+<tr><td>α</td><td>thermal expansion coefficient</td><td>1/°C</td><td>7</td></tr>
+<tr><td>TCD, TCV</td><td>temperature coefficients of delay and velocity</td><td>ppm/°C</td><td>7</td></tr>
+<tr><td>h</td><td>layer thickness (Love), half plate thickness (Lamb)</td><td>m</td><td>8</td></tr>
+<tr><td>W<sub>e</sub>, N</td><td>finger width, number of finger pairs</td><td>m, none</td><td>1, 9</td></tr>
+<tr><td>Q</td><td>quality factor</td><td>none</td><td>10</td></tr>
+<tr><td>Z</td><td>acoustic impedance, ρv</td><td>rayl = kg/m²s</td><td>5</td></tr>
+<tr><td>v<sub>g</sub></td><td>group velocity, dω/dk</td><td>m/s</td><td>0</td></tr>
+<tr><td>δ</td><td>viscous penetration depth</td><td>m</td><td>8</td></tr>
+<tr><td>G</td><td>gauge factor of a strain sensor</td><td>none</td><td>10</td></tr>
+<tr><td>S₁₁, S₂₁</td><td>reflection and transmission scattering parameters</td><td>none or dB</td><td>10</td></tr>
+</table></div>
+<h2 id="s2">Glossary</h2>
+<dl class="gl">
+<dt id="s3">Acoustic impedance</dt><dd>Density times wave speed. The mismatch of impedance between two materials sets how much of a wave reflects at their boundary.</dd>
+<dt id="s4">Acoustoelectric effect</dt><dd>Slowing and damping of a surface wave by mobile charge in a film on a piezoelectric surface.</dd>
+<dt id="s5">Anisotropic</dt><dd>Having properties that depend on direction. Single crystals are anisotropic.</dd>
+<dt id="s6">Anti-resonance (f<sub>a</sub>)</dt><dd>The frequency just above resonance where a resonator draws the least current.</dd>
+<dt id="s7">Aperture</dt><dd>The overlap length of IDT fingers; the width of the launched beam.</dd>
+<dt id="s8">Apodisation</dt><dd>Varying the finger overlap along an IDT to shape its frequency response and lower sidelobes.</dd>
+<dt id="s9">AT, BT, ST cut</dt><dd>Named rotated Y cuts of quartz, chosen for their temperature behaviour.</dd>
+<dt id="s10">BAW</dt><dd>Bulk acoustic wave: a wave travelling through the interior of a solid.</dd>
+<dt id="s11">Bleustein–Gulyaev wave</dt><dd>A shear-horizontal surface wave that exists only in piezoelectric crystals.</dd>
+<dt id="s12">Christoffel equation</dt><dd>The 3×3 eigenvalue problem that gives the three bulk wave speeds and polarizations for a chosen direction.</dd>
+<dt id="s13">Class (point group)</dt><dd>The complete set of symmetry operations of a crystal. There are 32.</dd>
+<dt id="s14">Compliance</dt><dd>The inverse of stiffness: strain produced per unit stress.</dd>
+<dt id="s15">Coupling coefficient (K²)</dt><dd>A measure of how effectively electrical and mechanical energy convert into each other.</dd>
+<dt id="s16">Coupling-of-modes (COM)</dt><dd>The standard design model: two counter-travelling waves coupled by distributed reflection and transduction.</dd>
+<dt id="s17">Crystal system</dt><dd>One of seven families of unit-cell shape: triclinic, monoclinic, orthorhombic, tetragonal, trigonal, hexagonal, cubic.</dd>
+<dt id="s18">Curie temperature</dt><dd>The temperature above which a ferroelectric loses its spontaneous polarization.</dd>
+<dt id="s19">Cut</dt><dd>The orientation of a wafer’s surface, and of the wave on it, relative to the crystal axes.</dd>
+<dt id="s20">Decibel (dB)</dt><dd>A logarithmic measure of a ratio: 20 log₁₀ of an amplitude ratio.</dd>
+<dt id="s21">Delay line</dt><dd>Two transducers separated by a path; the output is a delayed copy of the input.</dd>
+<dt id="s22">Diffraction</dt><dd>Spreading of a beam of finite width as it travels.</dd>
+<dt id="s23">Direct piezoelectric effect</dt><dd>Strain produces electric polarization and surface charge.</dd>
+<dt id="s24">Dispersion</dt><dd>Wave speed depending on frequency, or equivalently on thickness measured in wavelengths.</dd>
+<dt id="s25">Eigenvalue, eigenvector</dt><dd>A direction a matrix does not turn, and the factor by which it stretches that direction.</dd>
+<dt id="s26">Euler angles</dt><dd>Three successive rotation angles that define any orientation.</dd>
+<dt id="s27">FBAR, SMR</dt><dd>Thin-film bulk resonators: on a free membrane (FBAR) or solidly mounted on an acoustic mirror (SMR).</dd>
+<dt id="s28">Ferroelectric</dt><dd>A polar crystal whose polarization can be reversed by an electric field.</dd>
+<dt id="s29">Free surface</dt><dd>A boundary carrying no stress. Electrically free: not shorted by metal.</dd>
+<dt id="s30">Gauge factor</dt><dd>Fractional frequency change per unit strain of a strain sensor.</dd>
+<dt id="s31">Group velocity</dt><dd>The speed of a wave packet and of the energy it carries, dω/dk.</dd>
+<dt id="s32">IDT (IDE)</dt><dd>Interdigital transducer: two interleaved comb electrodes that launch and detect surface waves.</dd>
+<dt id="s33">Insertion loss</dt><dd>Signal lost between input and output at the passband peak, in dB.</dd>
+<dt id="s34">Inversion centre</dt><dd>A point through which every atom has an identical partner on the opposite side. Its presence forbids piezoelectricity.</dd>
+<dt id="s35">Isotropic</dt><dd>The same in all directions. Glasses and fine-grained polycrystals are isotropic on average.</dd>
+<dt id="s36">Lamb wave</dt><dd>A guided wave in a plate, either flexure (A) or dilation (S) type.</dd>
+<dt id="s37">Lattice</dt><dd>The regular grid of points on which a crystal’s pattern repeats.</dd>
+<dt id="s38">Leaky SAW</dt><dd>A surface wave that also radiates part of its energy into the bulk.</dd>
+<dt id="s39">Longitudinal (L) wave</dt><dd>Particle motion along the direction of travel.</dd>
+<dt id="s40">Love wave</dt><dd>A shear-horizontal wave guided in a slow layer on a faster substrate.</dd>
+<dt id="s41">Metallised surface</dt><dd>A surface covered by a thin conductor that forces the potential to zero.</dd>
+<dt id="s42">Mode</dt><dd>One of the distinct wave patterns a structure supports, each with its own speed.</dd>
+<dt id="s43">Partial wave</dt><dd>One of the decaying components that are added together to form a surface wave.</dd>
+<dt id="s44">Permittivity</dt><dd>How much electric displacement an electric field produces in a material.</dd>
+<dt id="s45">Phase velocity</dt><dd>The speed at which a crest of the wave moves.</dd>
+<dt id="s46">Piezoelectric</dt><dd>Converting between mechanical and electrical energy through the crystal structure.</dd>
+<dt id="s47">Plane strain, plane stress</dt><dd>Two-dimensional simplifications: no strain along the third axis, or no stress on the faces normal to it.</dd>
+<dt id="s48">Polar axis</dt><dd>A direction in a crystal that no symmetry operation reverses.</dd>
+<dt id="s49">Polarization (of a wave)</dt><dd>The direction in which particles move.</dd>
+<dt id="s50">Poling</dt><dd>Aligning the polarization of the grains of a ferroelectric ceramic with a strong field so that it becomes piezoelectric.</dd>
+<dt id="s51">Poynting angle</dt><dd>The angle between the direction of energy flow and the direction of the wave vector.</dd>
+<dt id="s52">Q (quality factor)</dt><dd>Centre frequency divided by resonance width; a measure of low loss.</dd>
+<dt id="s53">QCM</dt><dd>Quartz crystal microbalance: a thickness-shear resonator used to weigh thin films.</dd>
+<dt id="s54">Quasi-longitudinal, quasi-transverse</dt><dd>Bulk waves in a crystal whose polarization is close to, but not exactly, along or across the direction of travel.</dd>
+<dt id="s55">Rayleigh wave</dt><dd>The surface wave with elliptical particle motion in the vertical plane.</dd>
+<dt id="s56">Resonance (f<sub>s</sub>)</dt><dd>The frequency at which a resonator responds most strongly.</dd>
+<dt id="s57">Reverse piezoelectric effect</dt><dd>An electric field produces strain.</dd>
+<dt id="s58">Sagittal plane</dt><dd>The plane containing the surface normal and the direction of travel.</dd>
+<dt id="s59">SAW</dt><dd>Surface acoustic wave: a wave bound to the surface of a solid.</dd>
+<dt id="s60">Sezawa wave</dt><dd>The second Rayleigh-type mode of a slow film on a faster substrate.</dd>
+<dt id="s61">Shear</dt><dd>Deformation that changes angles without changing volume.</dd>
+<dt id="s62">Shear-horizontal (SH, TH) wave</dt><dd>A transverse wave whose particle motion is parallel to the surface.</dd>
+<dt id="s63">Slowness</dt><dd>The inverse of phase velocity, 1/v.</dd>
+<dt id="s64">Smith chart</dt><dd>A circular plot of the reflection coefficient with grid lines of constant resistance and reactance.</dd>
+<dt id="s65">SPUDT</dt><dd>Single-phase unidirectional transducer: an IDT with built-in reflectors that radiates mainly one way.</dd>
+<dt id="s66">Standing wave</dt><dd>The stationary pattern formed by two equal waves travelling in opposite directions.</dd>
+<dt id="s67">Stiffening (piezoelectric)</dt><dd>The increase in effective stiffness, and so in wave speed, caused by the electric field a wave generates.</dd>
+<dt id="s68">Stiffness</dt><dd>Stress produced per unit strain.</dd>
+<dt id="s69">Stopband</dt><dd>The band of frequencies in which a periodic grating or layer stack reflects strongly.</dd>
+<dt id="s70">Strain</dt><dd>Change of length per unit length, or change of angle.</dd>
+<dt id="s71">Stress</dt><dd>Force per unit area inside a material.</dd>
+<dt id="s72">Symmetry operation</dt><dd>A rotation, reflection or inversion that leaves a crystal looking unchanged.</dd>
+<dt id="s73">TCD</dt><dd>Temperature coefficient of delay: fractional change of delay per degree.</dd>
+<dt id="s74">Transverse (T) wave</dt><dd>Particle motion at right angles to the direction of travel.</dd>
+<dt id="s75">Triple transit</dt><dd>An echo that crosses a delay line three times before being detected.</dd>
+<dt id="s76">Unit cell</dt><dd>The smallest box that builds the whole crystal when repeated.</dd>
+<dt id="s77">Viscous penetration depth</dt><dd>The thickness of liquid dragged along by a surface oscillating in its own plane.</dd>
+<dt id="s78">Voigt notation</dt><dd>The convention of numbering the six stress or strain components 1 to 6 so that matrices can be used.</dd>
+</dl>
+<div class="pager"><a class="btn" href="ch10.html">← Chapter 10</a><a class="btn" href="ch0.html">Back to the start</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

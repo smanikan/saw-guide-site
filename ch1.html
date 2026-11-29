@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 1: Introduction | Acoustic waves course</title>
+<meta name="description" content="An acoustic wave in a solid is a pattern of tiny particle movements that travels through the material. Everything else in this guide is detail about two qu">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch1.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch1">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch1">
+<p class="eyebrow">Chapter 1 · Introduction</p>
+<h1>What acoustic waves are, and why devices use them</h1>
+<p class="lead">An acoustic wave in a solid is a pattern of tiny particle movements that travels through the material. Everything else in this guide is detail about two questions: which way do the particles move, and how fast does the pattern travel.</p>
+<div class="plain"><h3 id="s1">In plain words</h3>
+<p>Tap one end of a long steel rail and someone at the other end hears it almost at once: a disturbance ran through the metal while the rail itself went nowhere. Drop a stone in a pond and ripples spread over the surface while the water below stays calm. Those are the two kinds of wave in this course, scaled down to a chip a few millimetres long and sped up to hundreds of millions of cycles per second.</p></div>
+
+<h2 id="s2">Sound, ultrasound and “acoustic” in this guide</h2>
+<p>Sound is a mechanical wave: it needs a medium, as Boyle showed by pumping the air out from around a sound source. What we hear spans roughly 20 Hz to 20 kHz. Anything above 20 kHz is ultrasound. Here, acoustic wave means a mechanical wave of particle displacements in a solid, usually far into the ultrasound range, from megahertz to gigahertz.</p>
+<div class="tbl"><table>
+<tr><th>When</th><th>Who</th><th>What</th></tr>
+<tr><td>about 1600</td><td>Galileo</td><td>pitch is set by frequency</td></tr>
+<tr><td>1640</td><td>Mersenne</td><td>first experiments on the speed of sound in air</td></tr>
+<tr><td>about 1660</td><td>Boyle</td><td>sound needs a medium</td></tr>
+<tr><td>1738</td><td>Academy of Sciences, Paris</td><td>332 m/s in air, close to today’s 331.29 m/s at 0 °C</td></tr>
+<tr><td>1801</td><td>Fourier</td><td>a vibrating string’s sound is a sum of simple periodic waves</td></tr>
+<tr><td>late 1700s</td><td>Spallanzani</td><td>bats navigate by reflected high-frequency sound</td></tr>
+<tr><td>1880</td><td>Pierre and Jacques Curie</td><td>direct and reverse piezoelectric effects: the way to make and detect ultrasound electrically</td></tr>
+<tr><td>1912 to 1930s</td><td></td><td>the Titanic and the First World War push underwater detection; SONAR follows</td></tr>
+</table></div>
+
+<h2 id="s3">Anatomy of a wave</h2>
+<p>Four quantities describe any travelling wave, and only two of them are independent.</p>
+<ul>
+<li><b>Frequency f</b>: how many cycles a particle completes per second. The period is T = 1/f.</li>
+<li><b>Wavelength λ</b>: the distance over which the pattern repeats.</li>
+<li><b>Phase velocity v</b>: how fast the pattern moves. It is fixed by the material (Chapter 2).</li>
+<li><b>Wavenumber k = 2π/λ</b>: every wave is written as e<sup>ik(vt − x)</sup>, a pattern moving along +x at speed v.</li>
+</ul>
+<div class="eq"><i>v</i> = <i>f</i> <i>λ</i> &nbsp;&nbsp;&nbsp; <i>λ</i> = <span class="fr"><span><i>v</i></span><span><i>f</i></span></span></div>
+<figure class="fig" data-scene="waveanat">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Frequency <input type="range" min="50" max="1000" step="10" data-k="f" id="wa-f"><output data-for="f" data-unit=" MHz"></output></label>
+    <label>Phase velocity <input type="range" min="1500" max="7000" step="50" data-k="v" id="wa-v"><output data-for="v" data-unit=" m/s"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Wavelength</small><span data-o="lam"></span></div><div class="cell"><small>Period</small><span data-o="T"></span></div><div class="cell"><small>Wavelengths per millimetre</small><span data-o="n"></span></div><div class="cell"><small>Peak particle speed at 1 nm amplitude</small><span data-o="pv"></span></div></div>
+  <figcaption>Two different speeds are in play. The pattern moves at the phase velocity, thousands of metres per second. A particle only oscillates about its rest position, and for a nanometre of amplitude its speed is around a metre per second. Nothing is transported except energy.</figcaption>
+</figure>
+
+<h2 id="s4">Two families: bulk waves and surface waves</h2>
+<p>Seismology supplies the vocabulary. Body (bulk) waves travel through the interior; surface waves travel along a boundary. For any direction of travel a solid supports three bulk waves, one longitudinal (L, also P or compressional) and two transverse (T, also S or shear). Waves can be named by two letters: a “YX-transverse wave” polarizes along Y and travels along X. A transverse wave with horizontal polarization is TH; with vertical polarization, TV.</p>
+<p>A free surface acts as a guide, and so do layers and plates. That gives the guided waves: Rayleigh, Love, Lamb and Bleustein–Gulyaev.</p>
+<figure class="fig" data-scene="wavetypes">
+  <canvas></canvas>
+  <div class="ctl"><label>Wave type <select data-k="type"><option value="L">Longitudinal (L)</option><option value="TV">Transverse vertical (TV)</option><option value="TH">Transverse horizontal (TH)</option><option value="R">Rayleigh surface wave</option><option value="Love">Love wave</option><option value="BG">Bleustein–Gulyaev wave</option><option value="Lamb">Lamb wave in a plate</option></select></label></div>
+  <div class="ro"><div class="wide" data-o="desc"></div></div>
+  <figcaption>Side view of a solid. Each dot is a small piece of material; the wave moves to the right while every dot only wobbles about its own rest position. Polarization is the direction of the wobble; propagation is the direction the pattern travels.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>Wave</th><th>Particle motion</th><th>Needs</th><th>Typical speed</th></tr>
+<tr><td>L (P wave)</td><td>along the direction of travel</td><td>any solid</td><td>fastest</td></tr>
+<tr><td>T (S wave), two of them</td><td>across the direction of travel</td><td>any solid</td><td>slower than L</td></tr>
+<tr><td>Rayleigh</td><td>ellipse in the vertical plane</td><td>one free surface</td><td>a little below the slowest T wave</td></tr>
+<tr><td>Bleustein–Gulyaev</td><td>sideways, parallel to the surface</td><td>free surface and piezoelectricity</td><td>just below a T wave</td></tr>
+<tr><td>Love</td><td>sideways, parallel to the surface</td><td>slow layer on a faster substrate</td><td>between the T speeds of layer and substrate</td></tr>
+<tr><td>Lamb</td><td>ellipse in the vertical plane</td><td>plate with two free surfaces</td><td>depends strongly on thickness</td></tr>
+</table></div>
+
+<h2 id="s5">How the wave theory arrived</h2>
+<ul>
+<li><b>1831, Poisson.</b> An unbounded elastic solid carries two kinds of wave with different speeds.</li>
+<li><b>1849, Stokes.</b> The fast one is a compression wave with speed <span class="m">√((<i>λ</i><sub>L</sub>+2<i>μ</i><sub>L</sub>)/<i>ρ</i>)</span>; the slow one is a shear wave with speed <span class="m">√(<i>μ</i><sub>L</sub>/<i>ρ</i>)</span>. λ<sub>L</sub> and μ<sub>L</sub> are the Lamé constants (Chapter 2).</li>
+<li><b>1887, Rayleigh.</b> Near a stress-free surface the two wave types lock together, and neither reaches far below the surface.</li>
+<li><b>1889 onwards.</b> Seismographs record a preliminary tremor followed by a main shock. In 1900 Oldham assigned the two phases of the tremor to the L and T waves and the main shock to Rayleigh waves. The objection: much of the main shock is horizontal motion across the direction of travel, which a Rayleigh wave does not have.</li>
+<li><b>1903 to 1904, Lamb.</b> Theory for a sudden disturbance at a point on the surface, explaining most features of the records except that horizontal motion.</li>
+<li><b>1911, Love.</b> A transverse surface wave polarized in the horizontal plane exists in a layered solid. That was the missing piece.</li>
+<li><b>1950s to 1960s.</b> High-Q quartz bulk resonators; then planar interdigitated electrodes (IDE, also written IDT) make surface waves easy to launch and detect.</li>
+</ul>
+
+<h2 id="s6">Why acoustic devices are small</h2>
+<p>Bulk waves in solids travel at 10³ to 10⁴ m/s; light travels at 3 × 10⁸ m/s. At 100 MHz that means a 3 m electromagnetic wavelength against 30 µm for a 3000 m/s acoustic wave, a factor of 10⁵. A component that has to be about a wavelength long therefore shrinks from metres to tens of micrometres.</p>
+<p>For an electrode pattern with equal finger width and gap, one wavelength spans two fingers and two gaps:</p>
+<div class="eq"><i>λ</i> = 2 × (width + spacing) = 4 <i>W</i><sub>e</sub> &nbsp;&nbsp;&nbsp; <i>f</i> = <span class="fr"><span><i>v</i></span><span><i>λ</i></span></span></div>
+<figure class="fig" data-scene="scale">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Finger width <input type="range" min="0.5" max="20" step="0.5" data-k="we" id="sc-we"><output data-for="we" data-unit=" µm"></output></label>
+    <label>Substrate <select data-k="v" data-num id="sc-v"><option value="3995">128° Rt.-YX LiNbO₃, 3995 m/s</option><option value="3487.76">YZ LiNbO₃, 3488 m/s</option><option value="3329">X-cut 112° LiTaO₃, 3329 m/s</option><option value="2608.68">YX ZnO, 2609 m/s</option></select></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Centre frequency</small><span data-o="f"></span></div><div class="cell"><small>Acoustic wavelength</small><span data-o="lam"></span></div><div class="cell"><small>Radio wavelength, same frequency</small><span data-o="em"></span></div><div class="cell"><small>Size advantage</small><span data-o="ratio"></span></div></div>
+  <figcaption>The default case: 5 µm fingers on 128° rotated Y-cut, X-propagating lithium niobate give λ = 20 µm and a centre frequency of 199.75 MHz. Speeds are the values derived in Chapter 6.</figcaption>
+</figure>
+
+<h2 id="s7">The reference device: a two-port delay line</h2>
+<p>Two IDTs sit on a piezoelectric slab. The first converts an electrical signal into strain through the reverse piezoelectric effect and launches a surface wave. The wave crosses the gap. The second IDT converts the passing strain back into a voltage through the direct effect. Because the wave is slow, the output is a delayed copy of the input, and because each IDT responds best when the wavelength matches its finger period, the device is also a band-pass filter.</p>
+<figure class="fig" data-scene="delayline">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Path between the IDTs <input type="range" min="40" max="400" step="10" data-k="L" id="dl-l"><output data-for="L" data-unit=" µm"></output></label>
+    <label>Substrate <select data-k="v" data-num id="dl-v"><option value="3995">128° Rt.-YX LiNbO₃, 3995 m/s</option><option value="3487.76">YZ LiNbO₃, 3488 m/s</option><option value="2608.68">YX ZnO, 2609 m/s</option></select></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Acoustic delay</small><span data-o="tau"></span></div><div class="cell"><small>A radio wave would need</small><span data-o="em"></span></div></div>
+  <figcaption>A short impulse is applied at time zero. On a 128° LiNbO₃ filter of this size, a ±0.5 V, 1 ns pulse produces an output burst some tens of nanoseconds later. The burst shape here is schematic; the delay is path length divided by wave speed.</figcaption>
+</figure>
+<p><b>What you read off such a device.</b> From the output signal and its Fourier transform: centre frequency, bandwidth, cut-off frequencies, attenuation and insertion loss. <b>As a sensor.</b> Coat the gap with a layer that binds a target molecule. Bound mass disturbs the wave, and because a surface wave keeps its energy within a few wavelengths of the surface, the centre frequency and the loss respond strongly. Chapter 9 runs this case.</p>
+
+<h2 id="s8">Road map</h2>
+<div class="tbl"><table>
+<tr><th>Chapters</th><th>Question answered</th><th>Tool you gain</th></tr>
+<tr><td>2</td><td>How does a solid respond to force and to electric field?</td><td>[c], [e], [ϵ] and the wave equation</td></tr>
+<tr><td>3</td><td>How do those numbers change when the crystal is cut at an angle?</td><td>rotation matrix [a], Euler angles</td></tr>
+<tr><td>4</td><td>Why do the matrices of each crystal have their particular pattern?</td><td>the 32 symmetry classes</td></tr>
+<tr><td>5</td><td>Which waves travel through the bulk, and how fast?</td><td>Christoffel equation, slowness curves, K²</td></tr>
+<tr><td>6</td><td>Which waves travel along a surface?</td><td>partial waves, crystal cuts, K²<sub>SAW</sub></td></tr>
+<tr><td>7</td><td>What does temperature do?</td><td>TCD and TCV</td></tr>
+<tr><td>8</td><td>What changes in thin layers and plates?</td><td>Love and Lamb modes</td></tr>
+<tr><td>9</td><td>Do real device shapes behave as the theory says?</td><td>resonators, filters, sensors</td></tr>
+</table></div>
+<p>Everything here is done with matrices and linear algebra instead of tensor index notation, so that every step can be typed into MATLAB or Octave.</p>
+
+<div class="ex"><h3 id="s9">Worked example: sizing a 433.92 MHz transducer</h3>
+<p>Substrate: 128° rotated Y-cut, X-propagating lithium niobate, surface-wave speed 3995 m/s.</p>
+<p class="calc">λ = v / f = 3995 / (433.92 × 10⁶) = 9.21 × 10⁻⁶ m = 9.21 µm<br>finger width = gap = λ / 4 = 2.30 µm<br>delay over a 2 mm path = 2 × 10⁻³ / 3995 = 0.50 µs<br>the same 0.50 µs as a radio signal in a cable would need about 100 m of cable</p>
+<p>Half a microsecond of delay in two millimetres: that compression of time into space is what a delay line sells.</p></div>
+<div class="warn"><h3 id="s10">Common mistakes</h3><ul>
+<li>Saying “the wave moves the material along”. Particles move nanometres; the pattern moves millimetres.</li>
+<li>Assuming the frequency is a property of the crystal. The crystal fixes the speed; your electrode period fixes the wavelength; the frequency is their ratio.</li>
+<li>Calling every surface wave a Rayleigh wave. Love, Bleustein–Gulyaev and leaky waves have different motion and different uses.</li>
+<li>Forgetting that λ is two fingers plus two gaps, so the finger is a quarter wavelength, not a half.</li>
+</ul></div>
+<div class="key"><h3 id="s11">Keep from this chapter</h3><ul>
+<li>Polarization is how particles move; propagation is where the pattern goes.</li>
+<li>v = fλ. The material sets v, the electrode pattern sets λ, and f follows.</li>
+<li>Three bulk waves exist for every direction: one L, two T.</li>
+<li>Surface waves are guided by a boundary and stay near it, which makes them very sensitive to anything placed on the surface.</li>
+<li>Slow wave speed means short wavelength, which means small devices and long delays.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: you need a 30 µm wavelength. How wide are the fingers and gaps?</summary><p>λ = 4W<sub>e</sub>, so finger width and gap are both 7.5 µm.</p></details>
+<details class="q"><summary>Check yourself: why can a Rayleigh wave not be much slower than the bulk shear wave?</summary><p>It is built from an L part and a TV part that both have to decay with depth. That is only possible when the pattern moves slightly slower than the slowest bulk shear wave; in ordinary solids the Rayleigh speed is roughly 87 to 96 percent of the shear speed.</p></details>
+<details class="q"><summary>Check yourself: the main shock of an earthquake shakes the ground sideways. Which wave is that?</summary><p>A Love wave: transverse, polarized in the horizontal plane, guided by the layering of the crust. Rayleigh waves contribute the vertical and along-path motion.</p></details>
+<h2 id="s12">Questions people ask at this point</h2>
+<h3 id="s13">If the wave carries no material with it, what actually travels?</h3>
+<p>Energy and information. Each small volume moves by less than a nanometre around its rest position and passes that motion on to its neighbour. It is the same as a stadium wave: every person only stands up and sits down, yet the pattern runs around the ground.</p>
+<h3 id="s14">Why can electrodes on the surface drive a surface wave but not easily a bulk wave?</h3>
+<p>Fingers on one surface create an electric field that reaches about one finger period into the crystal. A surface wave has its energy in exactly that region, so the overlap is good. A bulk wave fills the whole thickness, so it is normally driven by electrodes on two opposite faces of a thin plate.</p>
+<h3 id="s15">Why are there no surface waves in a liquid of this kind?</h3>
+<p>A Rayleigh wave needs shear stiffness: the material must resist sliding. A liquid does not, so it only carries longitudinal sound. Ripples on water are a different thing, held by gravity and surface tension, and they are millions of times slower.</p>
+<h2 id="s16">Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. Compare the wavelength of a 1 GHz radio wave in air with a 1 GHz acoustic wave travelling at 4000 m/s.</summary><p>Radio: 3×10⁸ / 10⁹ = 0.3 m. Acoustic: 4000 / 10⁹ = 4 µm. The ratio is 75,000. Any structure that must be about a wavelength long shrinks by that factor.</p></details>
+<details class="q"><summary>Problem 2. A quartz delay line has 5 mm between its transducers and a wave speed of 3158 m/s. What is the delay? How long a cable would give the same delay to a signal moving at the speed of light?</summary><p>Delay = 0.005 / 3158 = 1.583 µs. A signal at 3×10⁸ m/s covers 475 m in that time. A 5 mm chip replaces nearly half a kilometre of cable.</p></details>
+<details class="q"><summary>Problem 3. Aluminium has c₁₁ = 10.7×10¹⁰ N/m², c₄₄ = 2.8×10¹⁰ N/m² and ρ = 2700 kg/m³. Find the longitudinal and shear bulk speeds.</summary><p>v_L = √(c₁₁/ρ) = 6,295.2 m/s. v_T = √(c₄₄/ρ) = 3,220.3 m/s. The longitudinal wave is 1.95 times faster. In every solid the longitudinal wave is the faster one, because compressing a material is always resisted more than shearing it.</p></details>
+<details class="q"><summary>Problem 4. An electrode comb has a period of 20 µm on a substrate with a surface wave speed of 3990 m/s. What frequency does it work at, and how many wavelengths thick is a 500 µm wafer?</summary><p>f = v / period = 3990 / 20×10⁻⁶ = 199.5 MHz. The wavelength is the period, 20 µm, so the wafer is 25 wavelengths thick. The wave lives in the top one or two wavelengths; the other 480 µm is only a carrier.</p></details>
+<div class="quiz" data-quiz="ch1"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch1">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="ch0.html">← Foundations</a><a class="btn primary" href="ch2.html">Next: elasticity and piezoelectricity →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

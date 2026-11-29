@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 6: Surface acoustic waves | Acoustic waves course</title>
+<meta name="description" content="A free surface cannot carry stress. A bulk wave alone cannot satisfy that, but a carefully weighted mix of decaying partial waves can. The mix only works a">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch6.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch6">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch6">
+<p class="eyebrow">Chapter 6 · Surface acoustic waves</p>
+<h1>Waves that live at the surface</h1>
+<p class="lead">A free surface cannot carry stress. A bulk wave alone cannot satisfy that, but a carefully weighted mix of decaying partial waves can. The mix only works at one particular speed, and that speed is the SAW velocity for the chosen cut.</p>
+<div class="plain"><h3 id="s1">In plain words</h3>
+<p>Ocean waves are tall at the surface and gone a few metres down; a diver feels almost nothing. A surface acoustic wave is the solid version: strong at the surface, negligible two wavelengths below it. That makes it easy to reach, since electrodes on top can launch it and anything placed on top disturbs it, and it is why the half-millimetre wafer underneath might as well be infinitely thick.</p></div>
+
+<h2 id="s2">The recipe the whole chapter follows</h2>
+<ol class="steps">
+<li><b>Set up device axes.</b> x is the direction of travel, z points into the depth, the surface is z = 0. Rotate the material constants into these axes (Chapter 3).</li>
+<li><b>Assume partial waves.</b> Every field is proportional to e<sup>−ikbz</sup> e<sup>ik(vt − x)</sup>. The number b sets how the partial wave behaves with depth.</li>
+<li><b>Solve for b at a trial speed v.</b> Keep only the roots whose imaginary part is negative, because those die away with depth.</li>
+<li><b>Add the partial waves</b> with unknown weights α.</li>
+<li><b>Apply the surface conditions</b>: zero stress on the surface, plus an electrical condition for piezoelectric crystals.</li>
+<li><b>Search for the v that makes the determinant of those conditions zero.</b> That v is the SAW phase velocity; the weights then give the displacement, potential and stress profiles.</li>
+</ol>
+
+<h3 id="s3">See the search for the speed</h3>
+<p>This figure does steps 3 to 6 for the isotropic example. At each trial speed there are two partial waves, each with its own decay rate. The curve on the right shows how much surface stress the best possible mix of the two still leaves. Only one speed makes it zero.</p>
+<figure class="fig" data-scene="partial">
+  <canvas></canvas>
+  <div class="ctl">
+    <label><span>Trial speed v / v<sub>T</sub></span> <input type="range" min="0.5" max="1.1" step="0.001" data-k="xi" data-fmt="3" id="pw-x"><output data-for="xi"></output></label>
+    <button class="btn" type="button" data-act="root">Jump to the root</button>
+  </div>
+  <div class="ro"><div class="cell"><small>Trial speed</small><span data-o="v"></span></div><div class="cell"><small>L-type partial wave, 1/e depth</small><span data-o="dq"></span></div><div class="cell"><small>T-type partial wave, 1/e depth</small><span data-o="ds"></span></div><div class="cell"><small>Boundary determinant</small><span data-o="F"></span></div><div class="wide" data-o="st"></div></div>
+  <figcaption>Slide the trial speed past v<sub>T</sub> and the T-type partial wave stops decaying. Its b value has become real. This is the same mechanism that Chapter 9 calls a leaky wave. The determinant here is the classical Rayleigh condition for the example solid (c₁₁ = 10.7, c₄₄ = 2.8 ×10¹⁰ N/m², ρ = 2700 kg/m³).</figcaption>
+</figure>
+
+<h2 id="s4">Rayleigh waves in an isotropic solid</h2>
+<p>In an isotropic solid the equations split in two. Motion in the vertical plane (u<sub>x</sub> and u<sub>z</sub>) forms the Rayleigh wave. Sideways motion (u<sub>y</sub>) is a plain transverse wave that is not bound to the surface. For the example solid (c₁₁ = 10.7, c₄₄ = 2.8 ×10¹⁰ N/m², ρ = 2700 kg/m³) the bulk speeds are 6295.2 and 3220.3 m/s and the Rayleigh speed comes out at 2997.8 m/s.</p>
+<figure class="fig" data-scene="rayleigh">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Poisson’s ratio <input type="range" min="0.0528" max="0.4528" step="0.01" data-k="nu" data-fmt="3" id="ry-n"><output data-for="nu"></output></label>
+    <label>Drawn amplitude <input type="range" min="0.3" max="2" step="0.1" data-k="amp" data-fmt="1" id="ry-a"><output data-for="amp" data-unit="×"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Rayleigh speed</small><span data-o="vr"></span></div><div class="cell"><small>Bulk T speed</small><span data-o="vt"></span></div><div class="cell"><small>Bulk L speed</small><span data-o="vl"></span></div><div class="cell"><small>Rayleigh / T</small><span data-o="ratio"></span></div><div class="cell"><small>u<sub>x</sub> reverses at depth</small><span data-o="zc"></span></div><div class="cell"><small>Surface ellipse, height / width</small><span data-o="ell"></span></div></div>
+  <figcaption>Left: the deformed solid, with the paths of four particles in red. At the surface a particle circles backwards relative to the direction of travel; below the depth where u<sub>x</sub> changes sign it circles forwards. By two wavelengths down almost nothing moves. Right: the two displacement amplitudes against depth. Shear stiffness and density are fixed at the example values; Poisson’s ratio 0.323 reproduces the example solid.</figcaption>
+</figure>
+
+<h3 id="s5">What to read off the solution</h3>
+<ul>
+<li><b>Displacements.</b> u<sub>z</sub> is the larger component and falls away smoothly. u<sub>x</sub> drops quickly, passes through zero at a depth a little under 0.2 λ and continues with opposite sign. Both are negligible by z = 2λ.</li>
+<li><b>Phase.</b> u<sub>x</sub> and u<sub>z</sub> are a quarter cycle apart, which is what makes the path an ellipse.</li>
+<li><b>Stresses.</b> σ<sub>z</sub> and τ<sub>xz</sub> are exactly zero at the surface (that was the condition) and grow to a maximum a fraction of a wavelength down before fading; the in-plane stress σ<sub>x</sub> is largest at the surface.</li>
+<li><b>The other wave.</b> The sideways component u<sub>y</sub> obeys its own equation and travels at √(c₄₄/ρ) = 3220.3 m/s. It is an ordinary bulk transverse wave skimming along; it is not bound to the surface in an isotropic solid.</li>
+</ul>
+
+<h2 id="s6">Piezoelectric crystals: four fields, two kinds of surface</h2>
+<p>In a piezoelectric crystal the unknowns are u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub> and the potential φ. There are now four decaying partial waves and four surface conditions: three stress components vanish, and one electrical condition holds. Two electrical cases matter.</p>
+<ul>
+<li><b>Free (electrically floating) surface.</b> The field continues into the space above, so the normal electric displacement must be continuous across the surface.</li>
+<li><b>Metallised surface.</b> A thin, massless metal film shorts the surface: φ = 0 at z = 0.</li>
+</ul>
+<p>Shorting the surface removes part of the piezoelectric stiffening, so the wave slows down. The size of that drop is how the coupling coefficient of a SAW is defined:</p>
+<div class="eq"><i>K</i>²<sub>SAW</sub> = 2 ( 1 − <span class="fr"><span><i>v</i><sub>metallised</sub></span><span><i>v</i><sub>free</sub></span></span> )</div>
+<figure class="fig" data-scene="metal">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Worked case <select data-k="preset"><option value="3487.76,3403.75">YZ LiNbO₃, stiffened Rayleigh wave</option><option value="2821.73,2816.67">YX ZnO, Bleustein–Gulyaev wave</option><option value="1789.72,1788.59">YX CdS, Bleustein–Gulyaev wave</option><option value="3272.9,3254.5">LiTaO₃ example</option></select></label>
+    <label>v free <input type="number" step="0.01" data-k="vf" id="mt-f"></label>
+    <label>v metallised <input type="number" step="0.01" data-k="vm" id="mt-m"></label>
+  </div>
+  <div class="ro"><div class="cell"><small>K²<sub>SAW</sub></small><span data-o="k2"></span></div><div class="cell"><small>K<sub>SAW</sub></small><span data-o="k"></span></div><div class="cell"><small>Speed drop</small><span data-o="dv"></span></div></div>
+  <figcaption>Colour shows the electric potential carried by the wave, red positive and blue negative. On the free surface it extends into the air. Under metal it is pinned to zero at the surface and the dashed crest marker falls behind. Type your own measured or simulated speeds into the two boxes.</figcaption>
+</figure>
+
+<h3 id="s7">The two decoupled cases in numbers</h3>
+<div class="tbl"><table>
+<tr><th>Case</th><th>Free surface</th><th>Metallised</th><th>What to notice</th></tr>
+<tr><td>YX ZnO, Bleustein–Gulyaev wave</td><td class="num">2821.73 m/s</td><td class="num">2816.67 m/s</td><td>bulk TH speed here is only slightly higher, so the wave is weakly bound and reaches about 6 λ deep; metal pulls the potential to zero at the surface and tightens it</td></tr>
+<tr><td>YX CdS, Bleustein–Gulyaev wave</td><td class="num">1789.72 m/s</td><td class="num">1788.59 m/s</td><td>same behaviour, weaker coupling</td></tr>
+<tr><td>YZ LiNbO₃, stiffened Rayleigh wave</td><td class="num">3487.76 m/s</td><td class="num">3403.75 m/s</td><td>the potential is zero at a metallised surface and floats high on a free one; u<sub>z</sub> decays slightly faster under metal</td></tr>
+<tr><td>YZ LiNbO₃, the leftover TH wave</td><td class="num" colspan="2">√(c₄₄/ρ) = 3572.95 m/s</td><td>not piezoelectric in this cut and not bound to the surface: a bulk wave travelling parallel to it. Chapter 9 sees it in the simulations</td></tr>
+</table></div>
+
+<h2 id="s8">Naming crystal cuts</h2>
+<p>A cut is named by the crystal axis along the surface normal, followed by the axis along the direction of travel: “YZ” is Y-cut, Z-propagating. Rotated cuts tilt the surface normal away from Y by a stated angle about X; “Rt.-YX(∥)” means the wave runs parallel to X, “Rt.-YX(⊥)” perpendicular to it.</p>
+<figure class="fig" data-scene="euler">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Named cut <select data-k="preset"><option value="0,38,0">128° Rt.-YX(∥), common for LiNbO₃ (0°, 38°, 0°)</option><option value="0,0,0">ZX: Z-cut, X-propagating (0°, 0°, 0°)</option><option value="0,0,90">ZY: Z-cut, Y-propagating (0°, 0°, 90°)</option><option value="0,-90,0">YX: Y-cut, X-propagating (0°, −90°, 0°)</option><option value="0,-90,-90">YZ: Y-cut, Z-propagating (0°, −90°, −90°)</option><option value="90,90,0">XY: X-cut, Y-propagating (90°, 90°, 0°)</option><option value="0,-47.25,0">ST quartz, 42.75° Rt.-YX(∥) (0°, −47.25°, 0°)</option><option value="0,-54.75,0">AT quartz, 35.25° Rt.-YX(∥) (0°, −54.75°, 0°)</option><option value="0,-26,0">64° Rt.-YX(∥) LiNbO₃ (0°, −26°, 0°)</option><option value="0,-49,0">41° Rt.-YX(∥) LiNbO₃ (0°, −49°, 0°)</option><option value="90,90,112">X-cut 112° LiTaO₃ (90°, 90°, 112°)</option></select></label>
+    <button class="btn" type="button" data-act="play">Play the three steps</button>
+  </div>
+  <div class="ctl">
+    <label>φ <input type="range" min="-180" max="180" step="0.25" data-k="phi" id="e6-a"><output data-for="phi" data-unit="°"></output></label>
+    <label>θ <input type="range" min="-180" max="180" step="0.25" data-k="theta" id="e6-b"><output data-for="theta" data-unit="°"></output></label>
+    <label>ψ <input type="range" min="-180" max="180" step="0.25" data-k="psi" id="e6-c"><output data-for="psi" data-unit="°"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Propagation x, in crystal axes</small><span data-o="x"></span></div><div class="cell"><small>Surface normal z, in crystal axes</small><span data-o="z"></span></div></div>
+  <figcaption>The six families analysed here are X, Y and Z cuts (turning the propagation direction on a fixed surface), Rt.-YX(∥) and Rt.-YX(⊥) cuts (tilting the surface with propagation fixed), and 45° rotated Y cuts.</figcaption>
+</figure>
+
+<div class="tbl"><table>
+<tr><th>Cut family</th><th>Euler angles</th><th>What turns</th><th>Named members</th></tr>
+<tr><td>Z cuts</td><td>(ϕ, 0°, 0°)</td><td>propagation direction in the XY plane</td><td>ZX (ϕ = 0°), ZY (ϕ = 90°)</td></tr>
+<tr><td>Y cuts</td><td>(0°, −90°, ψ)</td><td>propagation direction in the XZ plane</td><td>YX (ψ = 0°), YZ (ψ = −90°)</td></tr>
+<tr><td>X cuts</td><td>(90°, 90°, ψ)</td><td>propagation direction in the YZ plane</td><td>XY (ψ = 0°), X-112° LiTaO₃</td></tr>
+<tr><td>Rt.-YX(∥)</td><td>(0°, −90° + θ, 0°)</td><td>the surface tilts about X; wave stays along X</td><td>128° LiNbO₃ (θ = 128°), AT 35.25°, CT 38°, ST 42.75° quartz</td></tr>
+<tr><td>Rt.-YX(⊥)</td><td>(0°, −90° + θ, −90°)</td><td>the surface tilts about X; wave runs perpendicular to X</td><td>36° quartz of Chapter 9</td></tr>
+<tr><td>45° Rt.-Y</td><td>(0°, −45°, ψ)</td><td>propagation direction on a fixed 45° surface</td><td></td></tr>
+</table></div>
+<p>The same physical plate can appear in two families. A Rt.-YX(∥) cut at 0° is the YX cut and at 90° it is the ZX cut. Velocity curves for different families must agree at exactly such shared orientations, which makes a useful check.</p>
+
+<h2 id="s9">When the surface wave splits into two independent waves</h2>
+<p>The vertical plane containing the direction of travel, the xz plane, is called the sagittal plane. For special orientations the four coupled fields separate into two smaller problems.</p>
+<div class="tbl"><table>
+<tr><th>Orientation of the sagittal plane</th><th>Wave 1</th><th>Wave 2</th><th>Example</th></tr>
+<tr><td>Perpendicular to an axis of even-fold symmetry</td><td>Rayleigh wave (u<sub>x</sub>, u<sub>z</sub>) with no piezoelectric coupling</td><td>Bleustein–Gulyaev wave (u<sub>y</sub>, φ), piezoelectrically stiffened</td><td>YX-cut ZnO and CdS</td></tr>
+<tr><td>Parallel to a mirror plane</td><td>Piezoelectrically stiffened Rayleigh wave (u<sub>x</sub>, u<sub>z</sub>, φ)</td><td>Plain transverse horizontal wave (u<sub>y</sub>), not bound to the surface</td><td>YZ-cut and ZY-cut LiNbO₃</td></tr>
+<tr><td>Anything else</td><td colspan="2">All four fields stay coupled; the velocity is found numerically</td><td>most rotated cuts</td></tr>
+</table></div>
+<figure class="fig" data-scene="wavetypes" data-opts='{"type":"BG"}'>
+  <canvas></canvas>
+  <div class="ctl"><label>Wave <select data-k="type"><option value="BG">Bleustein–Gulyaev (sideways motion)</option><option value="R">Rayleigh (motion in the vertical plane)</option></select></label></div>
+  <div class="ro"><div class="wide" data-o="desc"></div></div>
+  <figcaption>A Rayleigh wave is gone two wavelengths down. A Bleustein–Gulyaev wave is held to the surface only by the weak electrical boundary condition, so it reaches several wavelengths deep, and metallising the surface pulls it in closer.</figcaption>
+</figure>
+
+<h2 id="s10">Reference numbers</h2>
+<div class="tbl"><table>
+<tr><th>Case</th><th>Wave</th><th class="num">v free (m/s)</th><th class="num">v metallised (m/s)</th><th class="num">K²<sub>SAW</sub></th></tr>
+<tr><td>Isotropic example solid</td><td>Rayleigh</td><td class="num">2997.8</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>YX ZnO</td><td>Rayleigh, not coupled</td><td class="num">2608.68</td><td class="num">same</td><td class="num">0</td></tr>
+<tr><td>YX ZnO</td><td>Bleustein–Gulyaev</td><td class="num">2821.73</td><td class="num">2816.67</td><td class="num">0.36 %</td></tr>
+<tr><td>YX CdS</td><td>Rayleigh, not coupled</td><td class="num">1722.29</td><td class="num">same</td><td class="num">0</td></tr>
+<tr><td>Y-cut X-propagating GaAs / Si / TiO₂</td><td>Rayleigh, not coupled</td><td class="num">2719.95 / 4916.36 / 4238.16</td><td class="num">same</td><td class="num">0</td></tr>
+<tr><td>YZ LiNbO₃</td><td>stiffened Rayleigh</td><td class="num">3487.76</td><td class="num">3403.75</td><td class="num">4.82 %</td></tr>
+<tr><td>128° Rt.-YX(∥) LiNbO₃</td><td>fully coupled</td><td class="num">3995</td><td class="num"></td><td class="num">about 5.6 % at the 131.5° peak</td></tr>
+</table></div>
+<p>Across cuts, K²<sub>SAW</sub> peaks near 5.6 percent for LiNbO₃ (Rt.-YX(∥) at about 131.5°; devices use 128°, which is linked to suppressing an unwanted bulk L wave), near 1.4 percent for LiTaO₃, and stays below about 0.4 percent for langasite and quartz. Compare with K²<sub>BAW</sub> of up to 30 percent for LiNbO₃: the two coefficients are defined differently and should not be mixed.</p>
+<h2 id="s11">Speed and coupling against cut angle, solved live</h2>
+<p>This figure runs the full recipe of this chapter in your browser: for each orientation it rotates the material constants, finds the four decaying partial waves, applies the mechanical and electrical surface conditions, and searches for the speed that makes the boundary determinant vanish, once for a free surface and once for a metallised one.</p>
+<figure class="fig" data-scene="sawcut">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Material <select data-k="mat"><option value="LiNbO3">Lithium niobate LiNbO₃</option><option value="LiTaO3">Lithium tantalate LiTaO₃</option><option value="SiO2">Quartz SiO₂</option><option value="LGS">Langasite</option><option value="ZnO">Zinc oxide ZnO</option><option value="CdS">Cadmium sulfide CdS</option><option value="GaAs">Gallium arsenide GaAs</option><option value="BGO">Bi₁₂GeO₂₀</option><option value="Si">Silicon Si</option></select></label>
+    <label>Cut family <select data-k="fam"><option value="rtp">Rt.-YX(∥): tilt the surface, wave along X</option><option value="rtn">Rt.-YX(⊥): tilt the surface, wave across X</option><option value="z">Z cut: turn the wave direction</option><option value="y">Y cut: turn the wave direction</option><option value="x">X cut: turn the wave direction</option></select></label>
+    <label>Angle <input type="range" min="0" max="180" step="1" data-k="ang" id="sc-a"><output data-for="ang" data-unit="°"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Euler angles</small><span data-o="eul"></span></div><div class="cell"><small>Speed, free surface</small><span data-o="vf"></span></div><div class="cell"><small>Speed, metallised</small><span data-o="vm"></span></div><div class="cell"><small>K²</small><span data-o="k2"></span></div></div>
+  <figcaption>For lithium niobate in the Rt.-YX(∥) family the coupling peaks at 5.56 percent near 131.5°, and 128° gives 3994.8 m/s. YZ gives 3487.76 and 3403.75 m/s. The solver looks for waves slower than the slowest bulk wave, so gaps mark orientations with no such wave; faster shear-horizontal (Bleustein–Gulyaev) and leaky waves are not searched. Speeds follow from the constants tabulated in Chapter 4 and shift by a percent or so with other published constant sets.</figcaption>
+</figure>
+
+<h3 id="s12">Poynting angle on the surface</h3>
+<p>As for bulk waves, the energy of a SAW can drift sideways from the direction of travel within the surface. Orientations where this angle is zero keep the beam aimed at the receiving transducer. For Rt.-YX(∥) LiNbO₃ the zero crossings are at 44° and 131.5°, one more reason the 128° to 131.5° region is used.</p>
+<h2 id="s13">What the electrodes do to the wave</h2>
+<p>A real surface is not bare. Metal fingers cover part of it, and they change the wave in three ways.</p>
+<ul>
+<li><b>Electrical shorting.</b> Under metal the potential is forced to zero, which lowers the speed towards the metallised value. Averaged over an IDT the drop scales with the fraction of the surface covered.</li>
+<li><b>Mass and stiffness loading.</b> The metal has to be carried along. To first order the extra slowing grows in proportion to thickness over wavelength, h/λ, and is much larger for a dense metal such as gold than for aluminium.</li>
+<li><b>Reflection.</b> Every finger edge is a small step in wave impedance and reflects a little. With fingers a quarter wavelength wide these reflections add up at the centre frequency. That is unwanted inside a simple IDT and exactly what is wanted in a reflector grating.</li>
+</ul>
+<figure class="fig" data-scene="eload">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Substrate <select data-k="sub"><option value="ln128">128° YX LiNbO₃</option><option value="lnyz">YZ LiNbO₃</option><option value="st">ST-X quartz</option><option value="lt112">X-112°Y LiTaO₃</option></select></label>
+    <label>Metallisation ratio <input type="range" min="0" max="1" step="0.05" data-k="eta" data-fmt="2" id="el-e"><output data-for="eta"></output></label>
+    <label>Thickness h/λ <input type="range" min="0" max="4" step="0.1" data-k="hl" data-fmt="1" id="el-h"><output data-for="hl" data-unit=" %"></output></label>
+    <label>Mass-loading coefficient <input type="range" min="0" max="1.5" step="0.05" data-k="F" data-fmt="2" id="el-f"><output data-for="F"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Free-surface speed (solved)</small><span data-o="vf"></span></div><div class="cell"><small>Change from shorting</small><span data-o="de"></span></div><div class="cell"><small>Change from mass</small><span data-o="dm"></span></div><div class="cell"><small>Effective speed</small><span data-o="v"></span></div><div class="cell"><small>Shift of a 433.92 MHz design</small><span data-o="df"></span></div></div>
+  <figcaption>The shorting term is computed from the free and metallised speeds of the solver above, scaled by the covered fraction. The mass term is a first-order model, Δv/v = −F·(h/λ); the coefficient F depends on the metal and substrate pair and has to come from measurement or a full simulation, so the slider is there to show its consequence, not to predict it.</figcaption>
+</figure>
+<h2 id="s14">Diffraction: the beam does not stay parallel for ever</h2>
+<p>An IDT of aperture W launches a beam W wide. Like light through a slit, the beam stays roughly parallel for a distance of about W²/λ and then fans out at an angle of about λ/W. A receiver of the same width then catches only part of it. In an anisotropic crystal the spreading is multiplied by a factor set by how fast the Poynting angle changes with direction: some cuts spread faster than an isotropic solid, and a few, YZ lithium niobate being the classic case, hold the beam almost parallel.</p>
+<figure class="fig" data-scene="diffr">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Aperture <input type="range" min="5" max="100" step="1" data-k="W" id="df-w"><output data-for="W" data-unit=" λ"></output></label>
+    <label>Distance to the receiver (log scale) <input type="range" min="1" max="4" step="0.05" data-k="zl" id="df-z"></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Parallel-beam distance W²/λ</small><span data-o="zf"></span></div><div class="cell"><small>Distance chosen</small><span data-o="z"></span></div><div class="cell"><small>Beam width there</small><span data-o="bw"></span></div><div class="cell"><small>Fraction caught</small><span data-o="cap"></span></div><div class="cell"><small>Diffraction loss, rough</small><span data-o="db"></span></div></div>
+  <figcaption>An isotropic rule-of-thumb estimate. Use it to choose an aperture: 30 wavelengths keeps the beam parallel for 900 wavelengths, 10 wavelengths only for 100.</figcaption>
+</figure>
+
+<div class="ex"><h3 id="s15">Worked example: depth and coupling at 200 MHz</h3>
+<p class="calc">128° YX LiNbO₃ at λ = 20 µm (5 µm fingers): f = 3995 / 20×10⁻⁶ = 199.75 MHz<br>the wave is confined within about 2λ = 40 µm; a standard 500 µm wafer is 25 wavelengths thick<br>YZ LiNbO₃: v<sub>free</sub> = 3487.76 m/s, v<sub>metal</sub> = 3403.75 m/s<br>K² = 2 × (1 − 3403.75 / 3487.76) = 2 × 0.02410 = 4.82 %</p>
+<p>Covering the path with a thin metal film slows this wave by 2.4 percent. A 2 mm metallised path therefore adds 2 mm × (1/3403.75 − 1/3487.76) = 14 ns to the delay.</p></div>
+<div class="warn"><h3 id="s16">Common mistakes</h3><ul>
+<li>Believing a surface wave exists at any speed. For a given cut there is one speed at which the surface can be stress-free.</li>
+<li>Forgetting that the motion at the surface is backwards: the particle moves against the direction of travel at the top of its loop.</li>
+<li>Expecting electrodes to excite any surface wave. They drive only waves that carry an electric potential on that cut.</li>
+<li>Ignoring the metal. Electrodes short the surface and add mass, so the speed under an IDT differs from the free-surface value.</li>
+</ul></div>
+<div class="key"><h3 id="s17">Keep from this chapter</h3><ul>
+<li>A SAW is a sum of decaying partial waves tuned to cancel the stress at the surface.</li>
+<li>Rayleigh waves: elliptical motion, backwards at the surface, confined to about two wavelengths.</li>
+<li>Free versus metallised speed gives K²<sub>SAW</sub>.</li>
+<li>Crystal symmetry and cut decide whether you get a Rayleigh wave, a Bleustein–Gulyaev wave, or a fully coupled wave.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: on which of these would an IDT fail to excite the Rayleigh wave, YX ZnO or YZ LiNbO₃?</summary><p>YX ZnO. There the Rayleigh wave carries no potential, so electrodes on the surface cannot drive it; they drive the Bleustein–Gulyaev wave instead. On YZ LiNbO₃ it is the Rayleigh wave that is piezoelectrically coupled.</p></details>
+<h2 id="s18">Questions people ask at this point</h2>
+<h3 id="s19">Why is the Rayleigh wave slower than every bulk wave?</h3>
+<p>A wave that is faster than a bulk wave would shed energy into the depth as that bulk wave, so it could not stay at the surface. Only a wave slower than all bulk waves in that direction is fully trapped. Waves that break this rule do exist; they leak slowly and are called leaky or pseudo surface waves.</p>
+<h3 id="s20">Why does a metal film slow the wave?</h3>
+<p>A perfect conductor forces the electric potential at the surface to zero. That removes part of the electric restoring force, so the crystal acts a little softer and the wave runs slower. A thin ideal film does this without adding mass; real electrodes add a mass effect on top.</p>
+<h3 id="s21">Rayleigh or Bleustein–Gulyaev: what is the difference?</h3>
+<p>A Rayleigh wave moves the material in the plane that contains the surface normal and the travel direction: up, down, forward, back. A Bleustein–Gulyaev wave moves it sideways, parallel to the surface, and exists only because of piezoelectricity. It reaches many wavelengths deep and hardly disturbs a liquid on top.</p>
+<h3 id="s22">Why are only a handful of cuts used in practice?</h3>
+<p>Out of all possible orientations, a useful one must offer several things at once: reasonable coupling, a beam that goes straight, low loss, no nearby unwanted waves, and acceptable temperature behaviour. Very few orientations pass all tests, and wafers are only stocked for those.</p>
+<h2 id="s23">Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. Estimate the Rayleigh speed in aluminium from v_T = 3220.3 m/s and ν = 0.323, using v_R ≈ v_T(0.87 + 1.12ν)/(1 + ν).</summary><p>(0.87 + 1.12 × 0.323)/(1.323) = 0.9310, so v_R ≈ 2,998 m/s. The exact search in this station gives 2997.9 m/s. The Rayleigh wave is always a few percent slower than the shear wave.</p></details>
+<details class="q"><summary>Problem 2. On YZ lithium niobate the surface wave speed is 3487.76 m/s on a free surface and 3403.75 m/s on a metallised one. Find K².</summary><p>K² = 2(v_free − v_metal)/v_free = 2 × 84.01 / 3487.76 = 4.82 percent.</p></details>
+<details class="q"><summary>Problem 3. What electrode period and finger width are needed for 868 MHz on ST-X quartz, taking 3158 m/s?</summary><p>Period = wavelength = 3158 / 868×10⁶ = 3.638 µm. Finger width = a quarter of that = 0.910 µm. Below one micrometre, ordinary contact lithography is at its limit.</p></details>
+<details class="q"><summary>Problem 4. At 433.92 MHz on 128° YX lithium niobate (3994.8 m/s), roughly how deep does the wave reach, and how does that compare with a 100 nm aluminium electrode?</summary><p>λ = 9.21 µm, and the wave lives within about one wavelength of the surface. The electrode is 100 nm, about 1.1 percent of a wavelength. Thin, but not negligible: electrode thickness of one or two percent of the wavelength already shifts the speed and reflects the wave measurably.</p></details>
+<div class="quiz" data-quiz="ch6"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch6">Review this station as flashcards</button></p>
+<div class="pager"><a class="btn" href="ch5.html">← Chapter 5</a><a class="btn primary" href="ch7.html">Next: temperature effects →</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>
