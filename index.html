@@ -41,7 +41,7 @@ nav.rail{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;paddi
 .brand{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.2;margin:0 0 4px}
 .brand-sub{color:var(--mute);font-size:12.5px;line-height:1.4;margin:0 0 16px}
 .rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.rail a{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:7px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+.rail a{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:7px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
 .rail a .n{font-family:var(--f-mono);font-size:12px;color:var(--mute);padding-top:1px}
 .rail a:hover{background:var(--acc-soft)}
 .rail a[aria-current="true"]{background:var(--acc);color:var(--panel)}
@@ -104,6 +104,16 @@ details.q p{color:var(--mute)}
 .map .box b{display:block;font-family:var(--f-mono);font-size:12px;color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
 .map .bridge{display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:var(--f-math);font-size:18px;color:var(--acc);padding:0 4px;text-align:center}
 .map .bridge small{font-family:var(--f-body);font-size:11.5px;color:var(--mute)}
+.plain{border:1px solid var(--line);border-left:3px solid var(--wTp);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 16px;margin:16px 0;max-width:72ch}
+.plain h3,.ex h3,.warn h3{margin:0 0 4px;font-size:13px;font-family:var(--f-mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.plain h3{color:var(--wTp)}
+.ex{border:1px solid var(--line);border-left:3px solid var(--wTs);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 16px;margin:16px 0;max-width:72ch}
+.ex h3{color:var(--wTs)}
+.ex .calc{font-family:var(--f-mono);font-size:13.5px;line-height:1.7;overflow-x:auto;white-space:nowrap;margin:6px 0}
+.warn{border:1px solid var(--line);border-left:3px solid var(--wL);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 16px;margin:16px 0;max-width:72ch}
+.warn h3{color:var(--wL)}
+.plain p,.ex p,.warn p{margin:6px 0}.warn ul,.plain ul,.ex ul{margin:4px 0}
+dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.gl dd{margin:2px 0 0 0;color:var(--mute)}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}
 .note{font-size:13px;color:var(--mute);max-width:72ch}
 .ov{text-decoration:overline}
@@ -130,6 +140,7 @@ details.q p{color:var(--mute)}
   <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
   <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
   <ol id="toc">
+    <li><a href="#ch0"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
     <li><a href="#ch1"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
     <li><a href="#ch2"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
     <li><a href="#ch3"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
@@ -139,6 +150,8 @@ details.q p{color:var(--mute)}
     <li><a href="#ch7"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
     <li><a href="#ch8"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
     <li><a href="#ch9"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="#ch10"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="#ch11"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
   </ol>
   <div class="tools"><button class="btn" id="playBtn" type="button">Pause animations</button></div>
   <div class="legend">
@@ -150,10 +163,124 @@ details.q p{color:var(--mute)}
   <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
 </nav>
 <main>
+<section class="ch" id="ch0">
+<p class="eyebrow">Chapter 0 · Foundations</p>
+<h1>The few tools everything else is built from</h1>
+<p class="lead">You do not need a physics degree to follow this course. You need six ideas: what a wave is, how to write one with a rotating arrow, how waves add, how a wave can fade with depth, what a matrix does to a direction, and how engineers quote ratios. This chapter gives you each one with a picture.</p>
+
+<div class="plain"><h3>How to use this course</h3>
+<p>Every chapter has the same parts. A <b>plain-words</b> box says what the chapter is about with an everyday comparison. <b>Live figures</b> let you change a number and see what happens: use them, they do the real calculation. <b>Worked examples</b> go through one case with numbers. <b>Common mistakes</b> lists what people usually get wrong. <b>Check yourself</b> questions open when clicked. Any unfamiliar word is in the glossary at the end.</p>
+<p>If you already know complex exponentials, eigenvalues and decibels, skip to Chapter 1.</p></div>
+
+<h2>1. Units and sizes you will meet</h2>
+<div class="tbl"><table>
+<tr><th>Quantity</th><th>Typical size in this field</th><th>Feel for it</th></tr>
+<tr><td>Frequency</td><td>1 MHz to a few GHz (10⁶ to 10⁹ cycles per second)</td><td>FM radio is 100 MHz; Wi-Fi is 2.4 GHz</td></tr>
+<tr><td>Wave speed in a solid</td><td>2000 to 10 000 m/s</td><td>ten to thirty times faster than sound in air, 100 000 times slower than light</td></tr>
+<tr><td>Wavelength</td><td>1 µm to 1 mm</td><td>a human hair is about 70 µm thick</td></tr>
+<tr><td>Particle displacement</td><td>0.01 to 10 nm</td><td>smaller than the spacing between a few atoms</td></tr>
+<tr><td>Stiffness</td><td>10¹⁰ to 10¹¹ N/m² (10 to 100 GPa)</td><td>steel is about 200 GPa, rubber about 0.01 GPa</td></tr>
+<tr><td>Density</td><td>2000 to 9000 kg/m³</td><td>water is 1000 kg/m³</td></tr>
+</table></div>
+<p>Prefixes: n = 10⁻⁹, µ = 10⁻⁶, m = 10⁻³, k = 10³, M = 10⁶, G = 10⁹. “ppm” means parts per million, 10⁻⁶.</p>
+
+<h2>2. A wave written as a rotating arrow</h2>
+<p>Something that oscillates smoothly, such as a particle in a sound wave, follows a sine curve. A sine curve is the shadow of an arrow turning at steady speed. The arrow’s length is the <b>amplitude</b>. The angle it starts from is the <b>phase</b>. How many turns it makes per second is the <b>frequency</b> f; the angle swept per second is ω = 2πf.</p>
+<p>Mathematicians write the turning arrow as a complex number, A·e<sup>iθ</sup> = A(cos θ + i sin θ). The symbol i just labels the vertical direction of the arrow’s plane. The physical quantity is always the horizontal shadow, the real part. The reason for the trick: taking a derivative of e<sup>iθ</sup> only multiplies it by a constant, so differential equations turn into ordinary algebra.</p>
+<figure class="fig" data-scene="phasor">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Amplitude <input type="range" min="0.2" max="1" step="0.05" data-k="A" data-fmt="2" id="ph-a"><output data-for="A"></output></label>
+    <label>Starting phase <input type="range" min="-180" max="180" step="5" data-k="ph" id="ph-p"><output data-for="ph" data-unit="°"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Real part now</small><span data-o="re"></span></div><div class="cell"><small>Imaginary part now</small><span data-o="im"></span></div><div class="cell"><small>Arrow angle</small><span data-o="ang"></span></div></div>
+  <figcaption>Changing the starting phase slides the sine curve sideways without changing its shape. Two signals “90° apart” means one arrow is a quarter turn ahead of the other.</figcaption>
+</figure>
+<div class="eq"><i>u</i>(<i>x</i>, <i>t</i>) = <i>A</i> e<sup>i<i>k</i>(<i>vt</i> − <i>x</i>)</sup> <small>a wave moving along +x at speed v; k = 2π/λ counts radians of phase per metre</small></div>
+<p>Read this formula as: at every position x there is a turning arrow; arrows further along x are a little behind in angle. Stand at a point where k(vt − x) stays fixed and you ride along with a crest, at speed v.</p>
+
+<h2>3. Waves add</h2>
+<p>When two waves pass through the same place, the displacements simply add. This single fact explains why an electrode pattern selects one frequency, why filters have nulls, and how a resonator stores energy.</p>
+<figure class="fig" data-scene="superpose">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Second wave travels <select data-k="mode"><option value="same">the same way</option><option value="opp">the opposite way</option></select></label>
+    <label>Phase shift of the second wave <input type="range" min="0" max="360" step="5" data-k="dph" id="sp-d"><output data-for="dph" data-unit="°"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Size of the sum</small><span data-o="amp"></span></div><div class="wide" data-o="kind"></div></div>
+  <figcaption>Same direction: set the shift to 0° (double size) and to 180° (nothing left). Opposite directions: the sum stops travelling and stands still, with fixed points of no motion called nodes, half a wavelength apart.</figcaption>
+</figure>
+
+<h2>4. A wave that fades with depth</h2>
+<p>Surface waves are built from pieces whose strength dies away below the surface. Chapter 6 writes each piece as e<sup>−ikbz</sup>, where z is depth and b is a number that may be complex. Its two parts do two different jobs.</p>
+<ul>
+<li>The <b>imaginary part</b> of b controls decay. Negative imaginary part: the piece shrinks with depth, and stays attached to the surface. Zero: it never shrinks.</li>
+<li>The <b>real part</b> of b tilts the wavefronts, so the piece also advances downward (or upward) as it travels.</li>
+</ul>
+<figure class="fig" data-scene="decay">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Imaginary part of b <input type="range" min="-1.5" max="0" step="0.02" data-k="bi" data-fmt="2" id="dc-i"><output data-for="bi"></output></label>
+    <label>Real part of b <input type="range" min="-1.5" max="1.5" step="0.05" data-k="br" data-fmt="2" id="dc-r"><output data-for="br"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Depth where it has fallen to 37 %</small><span data-o="d"></span></div><div class="wide" data-o="kind"></div></div>
+  <figcaption>Side view of a solid: red and blue are the positive and negative halves of the wave. Put the imaginary part at zero with a non-zero real part and you have made a bulk wave heading into the depth. That is the “leaky” case of Chapter 9.</figcaption>
+</figure>
+
+<h2>5. Vectors, matrices and special directions</h2>
+<p>A <b>vector</b> is a list of numbers with a direction, such as a displacement (u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub>). A <b>matrix</b> is a table of numbers that turns one vector into another: each output entry is a weighted sum of the inputs. In this course matrices play two roles. Some describe a material (stiffness links strain to stress). Others describe a change of viewpoint (rotation of axes).</p>
+<p>For most input directions a matrix both stretches and turns the vector. For a few special directions it only stretches. Those directions are the <b>eigenvectors</b>, and the stretch factors are the <b>eigenvalues</b>. In Chapter 5 the matrix is built from the stiffness and the direction of travel; its eigenvectors are the directions in which particles can vibrate, and its eigenvalues give the wave speeds.</p>
+<figure class="fig" data-scene="eigen">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>M₁₁ <input type="range" min="0.5" max="4" step="0.1" data-k="a" data-fmt="1" id="eg-a"><output data-for="a"></output></label>
+    <label>M₂₂ <input type="range" min="0.5" max="4" step="0.1" data-k="d" data-fmt="1" id="eg-d"><output data-for="d"></output></label>
+    <label>M₁₂ = M₂₁ <input type="range" min="-1.5" max="1.5" step="0.1" data-k="c" data-fmt="1" id="eg-c"><output data-for="c"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Larger eigenvalue</small><span data-o="l1"></span></div><div class="cell"><small>Smaller eigenvalue</small><span data-o="l2"></span></div><div class="cell"><small>Eigenvector directions</small><span data-o="ang"></span></div></div>
+  <figcaption>The black arrow sweeps through all directions; the red arrow is what the matrix makes of it. They line up only along the two dashed directions. For a symmetric matrix those directions are always at right angles, which is why the three acoustic polarizations are mutually perpendicular. Set M₁₂ to zero: the special directions are then simply the axes.</figcaption>
+</figure>
+<div class="ex"><h3>Worked example: a 2×2 eigenproblem by hand</h3>
+<p>Matrix M = [[3, 1], [1, 3]]. Try the direction (1, 1): M gives (3+1, 1+3) = (4, 4) = 4 × (1, 1). So (1, 1) is an eigenvector with eigenvalue 4. Try (1, −1): M gives (2, −2) = 2 × (1, −1). Eigenvalue 2. Any other direction, such as (1, 0), comes out turned: (3, 1).</p>
+<p>The general recipe: solve det(M − λI) = 0 for λ, here (3 − λ)² − 1 = 0, so λ = 4 or 2. The wave chapters do the same with 3×3 matrices, where λ stands for ρv².</p></div>
+
+<h2>6. Derivatives, in one paragraph</h2>
+<p>∂u/∂x means “how fast u changes as you move along x, holding everything else still”. It is a slope. Strain is such a slope: how fast displacement changes with position. ∂²u/∂t² is acceleration: how fast the velocity changes in time. For a wave written as e<sup>ik(vt − x)</sup> these slopes are trivial: each ∂/∂x multiplies by −ik and each ∂/∂t by ikv. That is the whole reason the complex notation is used.</p>
+
+<h2>7. Decibels</h2>
+<p>Device responses span huge ranges, so they are quoted on a logarithmic scale. A decibel value is a ratio, never an absolute quantity.</p>
+<div class="eq">dB = 20 log<sub>10</sub>(amplitude ratio) = 10 log<sub>10</sub>(power ratio)</div>
+<figure class="fig" data-scene="dbscale">
+  <canvas></canvas>
+  <div class="ctl"><label>Level <input type="range" min="-60" max="0" step="1" data-k="db" id="db-d"><output data-for="db" data-unit=" dB"></output></label></div>
+  <div class="ro"><div class="cell"><small>Amplitude ratio</small><span data-o="a"></span></div><div class="cell"><small>Power ratio</small><span data-o="p"></span></div><div class="cell"><small>Power getting through</small><span data-o="pc"></span></div></div>
+  <figcaption>Numbers worth memorising: −3 dB is half the power, −6 dB is half the amplitude, −20 dB is one tenth of the amplitude, −40 dB one hundredth. “Insertion loss 12 dB” means about 6 percent of the input power reaches the output.</figcaption>
+</figure>
+
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Thinking the material travels with the wave. Only the pattern and its energy travel; each particle stays near home.</li>
+<li>Mixing up frequency (cycles per second, set by the source) and wave speed (metres per second, set by the material). The wavelength is whatever makes v = fλ true.</li>
+<li>Treating the imaginary unit as something mysterious. It is bookkeeping for a quarter-turn of phase.</li>
+<li>Reading −3 dB as “3 percent less”. It is half the power.</li>
+</ul></div>
+<div class="key"><h3>Keep from this chapter</h3><ul>
+<li>A wave is a row of turning arrows, each a little behind its neighbour: A·e<sup>ik(vt − x)</sup>.</li>
+<li>Waves add. In step they reinforce; half a cycle apart they cancel; head-on they form a standing wave.</li>
+<li>A complex depth factor describes fading (imaginary part) and tilt (real part).</li>
+<li>Eigenvectors are the directions a matrix does not turn. Polarizations are eigenvectors.</li>
+<li>Decibels are ratios on a logarithmic scale.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: a wave has frequency 100 MHz and speed 4000 m/s. What is its wavelength, and what is k?</summary><p>λ = v/f = 4000 / 10⁸ = 40 µm. k = 2π/λ ≈ 157 000 rad/m, or 0.157 rad per micrometre.</p></details>
+<details class="q"><summary>Check yourself: two equal waves travelling the same way are 120° apart. How big is the sum?</summary><p>2·cos(60°) = 1 times a single wave. The same size as one alone. Set the figure to 120° to see it.</p></details>
+<details class="q"><summary>Check yourself: a filter passes 1 percent of the power. What is that in decibels?</summary><p>10·log₁₀(0.01) = −20 dB.</p></details>
+<div class="pager"><span></span><a class="btn primary" href="#ch1">Next: what acoustic waves are →</a></div>
+</section>
 <section class="ch" id="ch1">
 <p class="eyebrow">Chapter 1 · Introduction</p>
 <h1>What acoustic waves are, and why devices use them</h1>
 <p class="lead">An acoustic wave in a solid is a pattern of tiny particle movements that travels through the material. Everything else in this guide is detail about two questions: which way do the particles move, and how fast does the pattern travel.</p>
+<div class="plain"><h3>In plain words</h3>
+<p>Tap one end of a long steel rail and someone at the other end hears it almost at once: a disturbance ran through the metal while the rail itself went nowhere. Drop a stone in a pond and ripples spread over the surface while the water below stays calm. Those are the two kinds of wave in this course, scaled down to a chip a few millimetres long and sped up to hundreds of millions of cycles per second.</p></div>
 
 <h2>Sound, ultrasound and “acoustic” in this guide</h2>
 <p>Sound is a mechanical wave: it needs a medium, as Boyle showed by pumping the air out from around a sound source. What we hear spans roughly 20 Hz to 20 kHz. Anything above 20 kHz is ultrasound. Here, acoustic wave means a mechanical wave of particle displacements in a solid, usually far into the ultrasound range, from megahertz to gigahertz.</p>
@@ -259,6 +386,16 @@ details.q p{color:var(--mute)}
 </table></div>
 <p>Everything here is done with matrices and linear algebra instead of tensor index notation, so that every step can be typed into MATLAB or Octave.</p>
 
+<div class="ex"><h3>Worked example: sizing a 433.92 MHz transducer</h3>
+<p>Substrate: 128° rotated Y-cut, X-propagating lithium niobate, surface-wave speed 3995 m/s.</p>
+<p class="calc">λ = v / f = 3995 / (433.92 × 10⁶) = 9.21 × 10⁻⁶ m = 9.21 µm<br>finger width = gap = λ / 4 = 2.30 µm<br>delay over a 2 mm path = 2 × 10⁻³ / 3995 = 0.50 µs<br>the same 0.50 µs as a radio signal in a cable would need about 100 m of cable</p>
+<p>Half a microsecond of delay in two millimetres: that compression of time into space is what a delay line sells.</p></div>
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Saying “the wave moves the material along”. Particles move nanometres; the pattern moves millimetres.</li>
+<li>Assuming the frequency is a property of the crystal. The crystal fixes the speed; your electrode period fixes the wavelength; the frequency is their ratio.</li>
+<li>Calling every surface wave a Rayleigh wave. Love, Bleustein–Gulyaev and leaky waves have different motion and different uses.</li>
+<li>Forgetting that λ is two fingers plus two gaps, so the finger is a quarter wavelength, not a half.</li>
+</ul></div>
 <div class="key"><h3>Keep from this chapter</h3><ul>
 <li>Polarization is how particles move; propagation is where the pattern goes.</li>
 <li>v = fλ. The material sets v, the electrode pattern sets λ, and f follows.</li>
@@ -269,12 +406,14 @@ details.q p{color:var(--mute)}
 <details class="q"><summary>Check yourself: you need a 30 µm wavelength. How wide are the fingers and gaps?</summary><p>λ = 4W<sub>e</sub>, so finger width and gap are both 7.5 µm.</p></details>
 <details class="q"><summary>Check yourself: why can a Rayleigh wave not be much slower than the bulk shear wave?</summary><p>It is built from an L part and a TV part that both have to decay with depth. That is only possible when the pattern moves slightly slower than the slowest bulk shear wave; in ordinary solids the Rayleigh speed is roughly 87 to 96 percent of the shear speed.</p></details>
 <details class="q"><summary>Check yourself: the main shock of an earthquake shakes the ground sideways. Which wave is that?</summary><p>A Love wave: transverse, polarized in the horizontal plane, guided by the layering of the crust. Rayleigh waves contribute the vertical and along-path motion.</p></details>
-<div class="pager"><span></span><a class="btn primary" href="#ch2">Next: elasticity and piezoelectricity →</a></div>
+<div class="pager"><a class="btn" href="#ch0">← Foundations</a><a class="btn primary" href="#ch2">Next: elasticity and piezoelectricity →</a></div>
 </section>
 <section class="ch" id="ch2">
 <p class="eyebrow">Chapter 2 · Elasticity and piezoelectricity</p>
 <h1>The rules the material obeys</h1>
 <p class="lead">A wave equation needs two ingredients: Newton’s law for a small piece of material, and a statement of how the material pushes back when deformed. For a piezoelectric crystal the second ingredient also ties the mechanics to the electric field.</p>
+<div class="plain"><h3>In plain words</h3>
+<p>Think of a block of firm jelly. Press on it and it squashes; let go and it springs back. How hard it pushes back per unit of squash is its stiffness. A wave is that squash-and-recover handed from each bit of jelly to the next, and it travels faster if the jelly is stiffer and slower if it is heavier. A piezoelectric crystal is jelly with one extra trick: squashing it makes a voltage, and a voltage squashes it.</p></div>
 
 <h2>Elastic is not the same as linear</h2>
 <p><b>Elastic</b> means the material returns to its original shape when the load is removed. <b>Linear</b> means the response is a straight line. Two examples: pinch an aluminium can gently, or watch a diving board. Both spring back, so both are elastic, but the load against deflection curve is bent because the geometry changes. To describe the material itself and not the shape of the part, we work with stress and strain instead of force and deflection.</p>
@@ -406,6 +545,19 @@ details.q p{color:var(--mute)}
 <tr><td>Permittivity</td><td>[ϵ]</td><td>F/m</td></tr>
 </table></div>
 <p>The conversions that make every term agree: N = kg·m/s², C = F·V, and N = C·V/m. For example [e]<sup>T</sup>{E} is C/m² × V/m = N/m², a stress, as it must be.</p>
+<div class="ex"><h3>Worked example: stress, strain and speed with real numbers</h3>
+<p>The isotropic example solid: c₁₁ = 107 GPa, c₄₄ = 28 GPa, ρ = 2700 kg/m³ (close to aluminium).</p>
+<p class="calc">Stretch a 1 mm length by 1 µm: strain ϵ = 10⁻⁶ / 10⁻³ = 0.001<br>with the sides held: stress σ = c₁₁ ϵ = 107 × 10⁹ × 0.001 = 107 MPa<br>L-wave speed = √(c₁₁/ρ) = √(107×10⁹ / 2700) = 6295 m/s<br>T-wave speed = √(c₄₄/ρ) = √(28×10⁹ / 2700) = 3220 m/s<br>in everyday constants: E = 74.1 GPa, ν = 0.323</p>
+<p>Shear is always the softer deformation, so the transverse wave is always the slower one.</p></div>
+<div class="ex"><h3>Worked example: how big is the piezoelectric effect?</h3>
+<p class="calc">Quartz, d₁₁ = 2.3 pC/N: a 1 N force on the X faces gives 2.3 pC of charge<br>ZnO film, d₃₃ = 11.7 pm/V: 1 V across the film changes its thickness by 11.7 pm<br>LiNbO₃, d₁₅ = 68 pm/V: 1 V across a 100 µm plate (field 10⁴ V/m) gives a shear strain of 6.8 × 10⁻⁷</p>
+<p>These are tiny numbers. Piezoelectric devices work because they are driven at resonance or over many wavelengths, where small effects add up in step.</p></div>
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Using Young’s modulus E to get the bulk L-wave speed. In an extended solid the sides cannot move in, so the relevant stiffness is c₁₁, which is larger than E.</li>
+<li>Losing the factor of 2 between shear strain in the 3×3 matrix (½γ) and in the six-entry column (γ).</li>
+<li>Mixing [e] and [d]. They describe the same effect in different units and are related through the stiffness.</li>
+<li>Mixing units: stiffness tables are in 10¹⁰ N/m², permittivity in 10⁻¹¹ F/m. Convert before multiplying.</li>
+</ul></div>
 <div class="key"><h3>Keep from this chapter</h3><ul>
 <li>Six stresses, six strains, in the fixed order xx, yy, zz, yz, xz, xy.</li>
 <li>Strain is the spatial rate of change of displacement; rigid motion produces none.</li>
@@ -422,6 +574,8 @@ details.q p{color:var(--mute)}
 <p class="eyebrow">Chapter 3 · Coordinate rotation</p>
 <h1>Rotations and Euler angles</h1>
 <p class="lead">Material constants are tabulated along the crystal’s own axes X, Y, Z. A device is a slab cut at some angle, with the wave running in some direction on it. This chapter is the bookkeeping that carries the constants from crystal axes to device axes x, y, z.</p>
+<div class="plain"><h3>In plain words</h3>
+<p>A plank of wood is strong along the grain and weak across it. Saw it at an angle and the plank’s length no longer follows the grain, so its “lengthwise strength” becomes a mixture of the two. The wood has not changed; your choice of direction has. A crystal wafer is the same, with stiffness and piezoelectricity in place of strength, and this chapter is the arithmetic of that mixing.</p></div>
 
 <h2>The idea in two dimensions</h2>
 <p>Nothing physical changes when you turn your coordinate axes. A force, a displacement, a state of stress stays what it is. Only the numbers you use to describe it change. The transformation matrix [a] holds the cosines of the angles between each new axis and each old axis; row 1 is the new x axis written in old coordinates, and so on.</p>
@@ -515,6 +669,16 @@ details.q p{color:var(--mute)}
   <div class="ro"><div class="cell"><small>Crystal</small><span data-o="cls"></span></div><div class="cell"><small>Non-zero stiffness entries</small><span data-o="nz"></span></div><div class="cell"><small>Compared with θ = φ = ψ = 0</small><span data-o="same"></span></div></div>
   <figcaption>Material constants expressed in the rotated device axes, computed live from the constants tabulated in Chapter 4. Teal cells are positive, red cells negative, blank cells zero. Set all three angles to 0 to see the tabulated matrices.</figcaption>
 </figure>
+<div class="ex"><h3>Worked example: where does the 128° cut point?</h3>
+<p>Euler angles (0°, 38°, 0°). Only the middle rotation is active: a tilt of θ = 38° about X.</p>
+<p class="calc">x stays (1, 0, 0): the wave still travels along crystal X<br>y becomes (0, cos 38°, sin 38°) = (0, 0.788, 0.616)<br>z becomes (0, −sin 38°, cos 38°) = (0, −0.616, 0.788): the wafer normal</p>
+<p>The normal is tilted 38° from Z, which is the same as 128° from +Y. Hence the name. Set the figure to this preset and compare the matrix.</p></div>
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Rotating the wrong way. Positive angles follow the right-hand rule about the stated axis.</li>
+<li>Applying the three rotations about the fixed crystal axes. The second and third are about the axes as already rotated.</li>
+<li>Using one rotation matrix for everything. Vectors take [a]; six-entry stress and strain columns take [M] and [N].</li>
+<li>Confusing a cut name with its Euler angle: a Y cut has θ = −90°, so “128° rotated Y” is θ = +38°.</li>
+</ul></div>
 <div class="key"><h3>Keep from this chapter</h3><ul>
 <li>[a] is a table of direction cosines; its rows are the new axes.</li>
 <li>One-direction quantities take one [a]; two-direction quantities take two; the 6×6 matrices [M] and [N] do the same job on six-entry columns.</li>
@@ -529,6 +693,8 @@ details.q p{color:var(--mute)}
 <p class="eyebrow">Chapter 4 · Classes of crystal symmetry</p>
 <h1>Crystals, from the ground up</h1>
 <p class="lead">This chapter answers one question: why do the property matrices of quartz, lithium niobate or zinc oxide have exactly the zeros and repeated entries they have? The answer is symmetry. This page starts from what a crystal is.</p>
+<div class="plain"><h3>In plain words</h3>
+<p>A square tile looks the same after a quarter turn; a brick-shaped tile only after a half turn; a random pebble never. The more ways an object can be moved and still look identical, the fewer independent facts are needed to describe it. Crystals are the same: each has a list of moves that leave it unchanged, and that list dictates which material constants can exist and which must be zero.</p></div>
 
 <h2>1. What a crystal is</h2>
 <p>A crystal is a solid in which the same small group of atoms repeats over and over in three directions, like wallpaper in 3D. Two ideas describe it.</p>
@@ -691,6 +857,17 @@ details.q p{color:var(--mute)}
 <tr><td>Si</td><td>m3m</td><td class="num">2329</td><td class="num">16.56</td><td class="num">6.39</td><td class="num">6.39</td><td class="num">0</td><td class="num">16.56</td><td class="num">7.59</td><td>none</td><td class="num">11.7</td><td class="num">11.7</td></tr>
 </table></div>
 <p class="note">Stiffness in units of 10¹⁰ N/m², permittivity in 10⁻¹¹ F/m, The electrical index of [e] is written as a letter: e<sub>x5</sub> is row x, column 5, the same entry other texts call e₁₅. These are the numbers behind every live calculation on this page.</p>
+<div class="ex"><h3>Worked example: class 2mm by counting letters</h3>
+<p>Operations: a 2-fold axis along Z (x → −x, y → −y) and a mirror in the XZ plane (y → −y). Together they also imply a mirror in the YZ plane (x → −x). So x and y can each be flipped on their own.</p>
+<p class="calc">An entry survives only if x appears an even number of times and y appears an even number of times.<br>Mechanical entries: 1 xx, 2 yy, 3 zz → no odd letters; 4 yz → odd in y; 5 xz → odd in x; 6 xy → odd in both<br>[c]: entries must pair like with like → c₁₁ c₁₂ c₁₃ c₂₂ c₂₃ c₃₃ c₄₄ c₅₅ c₆₆ = 9 constants<br>[e]: electrical x needs a mechanical “odd in x” → e<sub>x5</sub>; y needs “odd in y” → e<sub>y4</sub>; z needs “no odd letters” → e<sub>z1</sub>, e<sub>z2</sub>, e<sub>z3</sub> = 5 constants<br>[ϵ]: only the diagonal → 3 constants</p>
+<p>Choose 2mm in the sieve: 9, 5 and 3, in exactly those positions.</p></div>
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Thinking cubic means isotropic. Cubic crystals have three stiffness constants, an isotropic solid two.</li>
+<li>Assuming every crystal without a centre of symmetry is piezoelectric. Class 432 is the exception.</li>
+<li>Reading a table of constants without checking how X, Y, Z were attached to the crystal. A different convention permutes and re-signs the entries.</li>
+<li>Calling quartz “polar”. It is piezoelectric but has no polar axis; its Z row of [e] is empty.</li>
+<li>Confusing trigonal and hexagonal. Both are drawn on a hexagonal cell, but the main axis is 3-fold in one and 6-fold in the other, and their [c] matrices differ (c₁₄).</li>
+</ul></div>
 <div class="key"><h3>Keep from this chapter</h3><ul>
 <li>A crystal is a repeating arrangement; its symmetry operations are the movements that leave it looking the same.</li>
 <li>The full set of operations is the class. There are 32, in 7 systems.</li>
@@ -708,6 +885,8 @@ details.q p{color:var(--mute)}
 <p class="eyebrow">Chapter 5 · Bulk acoustic waves</p>
 <h1>Three waves for every direction</h1>
 <p class="lead">Choose a direction inside a crystal. The wave equation then becomes a 3×3 eigenvalue problem, the Christoffel equation. Its three eigenvalues give three wave speeds; its three eigenvectors give three mutually perpendicular polarizations.</p>
+<div class="plain"><h3>In plain words</h3>
+<p>Knock on a table and three separate disturbances set off through the wood in every direction: one where the material is pushed and pulled along its path, and two where it is shaken sideways. In glass all directions are alike. In a crystal the speed and the direction of shaking depend on which way the wave is heading, a little like wood carrying sound differently along and across the grain. This chapter is the map of that dependence.</p></div>
 
 <h2>The Christoffel equation</h2>
 <p>Assume a plane wave with every displacement proportional to e<sup>ik(vt − l·r)</sup>, where l = (l<sub>x</sub>, l<sub>y</sub>, l<sub>z</sub>) is the unit vector along the direction of travel. Each spatial derivative turns into a multiplication by a direction cosine, and the equation of motion collapses to</p>
@@ -802,6 +981,16 @@ details.q p{color:var(--mute)}
 <h3>Largest K²<sub>BAW</sub> in each section, computed from the constants of Chapter 4</h3>
 <div class="tbl" id="k2Table"></div>
 <p class="note">Maximum over direction and over the three waves, pairing the waves by speed order.</p>
+<div class="ex"><h3>Worked example: silicon by hand</h3>
+<p>Cubic silicon: c₁₁ = 16.56, c₁₂ = 6.39, c₄₄ = 7.59 (×10¹⁰ N/m²), ρ = 2329 kg/m³.</p>
+<p class="calc">Along [100]: v<sub>L</sub> = √(c₁₁/ρ) = 8432 m/s; both T waves √(c₄₄/ρ) = 5709 m/s<br>Along [110]: v<sub>L</sub> = √((c₁₁+c₁₂+2c₄₄)/2ρ) = 9048 m/s<br>&nbsp;&nbsp;T polarized along Z: √(c₄₄/ρ) = 5709 m/s<br>&nbsp;&nbsp;T polarized in the XY plane: √((c₁₁−c₁₂)/2ρ) = 4673 m/s</p>
+<p>The same crystal, two directions 45° apart: the L wave is 7 percent faster and one T wave 18 percent slower. Select silicon, XY section, 0° and 45° in the figure to confirm all five numbers.</p></div>
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Expecting particle motion to be exactly along or across the direction of travel. In crystals that holds only along special directions.</li>
+<li>Assuming energy travels along the wave vector. It follows the normal to the slowness curve.</li>
+<li>Comparing K² values across definitions. The bulk-wave K² here is not the surface-wave K² of the next chapter.</li>
+<li>Reading a slowness curve as a speed curve: the outermost curve is the slowest wave.</li>
+</ul></div>
 <div class="key"><h3>Keep from this chapter</h3><ul>
 <li>Direction in, three speeds and three polarizations out.</li>
 <li>Read slowness curves for speed (radius), anisotropy (shape) and energy direction (normal).</li>
@@ -815,6 +1004,8 @@ details.q p{color:var(--mute)}
 <p class="eyebrow">Chapter 6 · Surface acoustic waves</p>
 <h1>Waves that live at the surface</h1>
 <p class="lead">A free surface cannot carry stress. A bulk wave alone cannot satisfy that, but a carefully weighted mix of decaying partial waves can. The mix only works at one particular speed, and that speed is the SAW velocity for the chosen cut.</p>
+<div class="plain"><h3>In plain words</h3>
+<p>Ocean waves are tall at the surface and gone a few metres down; a diver feels almost nothing. A surface acoustic wave is the solid version: strong at the surface, negligible two wavelengths below it. That makes it easy to reach, since electrodes on top can launch it and anything placed on top disturbs it, and it is why the half-millimetre wafer underneath might as well be infinitely thick.</p></div>
 
 <h2>The recipe the whole chapter follows</h2>
 <ol class="steps">
@@ -831,7 +1022,7 @@ details.q p{color:var(--mute)}
 <figure class="fig" data-scene="partial">
   <canvas></canvas>
   <div class="ctl">
-    <label>Trial speed v / v<sub>T</sub> <input type="range" min="0.5" max="1.1" step="0.001" data-k="xi" data-fmt="3" id="pw-x"><output data-for="xi"></output></label>
+    <label><span>Trial speed v / v<sub>T</sub></span> <input type="range" min="0.5" max="1.1" step="0.001" data-k="xi" data-fmt="3" id="pw-x"><output data-for="xi"></output></label>
     <button class="btn" type="button" data-act="root">Jump to the root</button>
   </div>
   <div class="ro"><div class="cell"><small>Trial speed</small><span data-o="v"></span></div><div class="cell"><small>L-type partial wave, 1/e depth</small><span data-o="dq"></span></div><div class="cell"><small>T-type partial wave, 1/e depth</small><span data-o="ds"></span></div><div class="cell"><small>Boundary determinant</small><span data-o="F"></span></div><div class="wide" data-o="st"></div></div>
@@ -943,6 +1134,15 @@ details.q p{color:var(--mute)}
 <p>Across cuts, K²<sub>SAW</sub> peaks near 5.6 percent for LiNbO₃ (Rt.-YX(∥) at about 131.5°; devices use 128°, which is linked to suppressing an unwanted bulk L wave), near 1.4 percent for LiTaO₃, and stays below about 0.4 percent for langasite and quartz. Compare with K²<sub>BAW</sub> of up to 30 percent for LiNbO₃: the two coefficients are defined differently and should not be mixed.</p>
 <h3>Poynting angle on the surface</h3>
 <p>As for bulk waves, the energy of a SAW can drift sideways from the direction of travel within the surface. Orientations where this angle is zero keep the beam aimed at the receiving transducer. For Rt.-YX(∥) LiNbO₃ the zero crossings are at 44° and 131.5°, one more reason the 128° to 131.5° region is used.</p>
+<div class="ex"><h3>Worked example: depth and coupling at 200 MHz</h3>
+<p class="calc">128° YX LiNbO₃ at λ = 20 µm (5 µm fingers): f = 3995 / 20×10⁻⁶ = 199.75 MHz<br>the wave is confined within about 2λ = 40 µm; a standard 500 µm wafer is 25 wavelengths thick<br>YZ LiNbO₃: v<sub>free</sub> = 3487.76 m/s, v<sub>metal</sub> = 3403.72 m/s<br>K² = 2 × (1 − 3403.72 / 3487.76) = 2 × 0.02410 = 4.82 %</p>
+<p>Covering the path with a thin metal film slows this wave by 2.4 percent. A 2 mm metallised path therefore adds 2 mm × (1/3403.72 − 1/3487.76) = 14 ns to the delay.</p></div>
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Believing a surface wave exists at any speed. For a given cut there is one speed at which the surface can be stress-free.</li>
+<li>Forgetting that the motion at the surface is backwards: the particle moves against the direction of travel at the top of its loop.</li>
+<li>Expecting electrodes to excite any surface wave. They drive only waves that carry an electric potential on that cut.</li>
+<li>Ignoring the metal. Electrodes short the surface and add mass, so the speed under an IDT differs from the free-surface value.</li>
+</ul></div>
 <div class="key"><h3>Keep from this chapter</h3><ul>
 <li>A SAW is a sum of decaying partial waves tuned to cancel the stress at the surface.</li>
 <li>Rayleigh waves: elliptical motion, backwards at the surface, confined to about two wavelengths.</li>
@@ -956,6 +1156,8 @@ details.q p{color:var(--mute)}
 <p class="eyebrow">Chapter 7 · Temperature effects</p>
 <h1>Why frequency drifts with temperature</h1>
 <p class="lead">Heat a SAW device and two things change at once: the substrate expands, so the path gets longer, and the material constants shift, so the wave speed changes. The delay between two transducers follows both.</p>
+<div class="plain"><h3>In plain words</h3>
+<p>A pendulum clock runs slow in summer because the rod grows longer. A SAW device has the same problem twice over: the path gets longer and the wave changes speed. In some crystal cuts the two effects push in opposite directions and cancel, like a clockmaker’s compensated pendulum. Finding those cuts is the business of this chapter.</p></div>
 
 <h2>TCD and TCV</h2>
 <p>The delay is τ = l / v<sub>s</sub>. Differentiating with respect to temperature gives the relation the chapter is built on:</p>
@@ -998,6 +1200,15 @@ details.q p{color:var(--mute)}
 <tr><td>Quartz, X and Y cuts</td><td>several zero-TCD propagation directions</td></tr>
 <tr><td>LiNbO₃, X, Rt.-YX(∥) and Rt.-YX(⊥) cuts</td><td>TCD stays between about 70 and 96 ppm/°C, never near zero</td></tr>
 </table></div>
+<div class="ex"><h3>Worked example: drift of two devices</h3>
+<p class="calc">LiNbO₃ device: α = 15.4 ppm/°C, TCV = −59.6 ppm/°C<br>TCD = α − TCV = 15.4 − (−59.6) = 75 ppm/°C<br>from 25 °C to 65 °C: Δτ/τ = 75 × 40 = +3000 ppm, so Δf/f = −3000 ppm<br>at 200 MHz: Δf = −0.003 × 200 MHz = −600 kHz<br><br>Compensated quartz cut: α = 13.7, TCV = +13.7 → TCD = 0 at 25 °C<br>second-order term 0.032 ppm/°C²: at 65 °C, Δτ/τ = 0.032 × 40² = 51 ppm → Δf = −10 kHz</p>
+<p>Sixty times less drift, at the price of a coupling coefficient about fifty times smaller.</p></div>
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Forgetting the sign: frequency moves opposite to delay.</li>
+<li>Treating “zero TCD” as “no temperature dependence”. It is zero slope at one temperature; the curve still bends.</li>
+<li>Using the bulk thermal expansion coefficient without rotating it into the direction of travel.</li>
+<li>Comparing the temperature behaviour of a bare substrate with a finished device. Electrodes, films and packaging all shift it.</li>
+</ul></div>
 <div class="key"><h3>Keep from this chapter</h3><ul>
 <li>TCD = α − TCV. Stable devices need the two to cancel.</li>
 <li>Strong coupling and temperature stability pull in opposite directions: LiNbO₃ couples well and drifts; quartz and langasite couple weakly and can be made stable.</li>
@@ -1010,6 +1221,8 @@ details.q p{color:var(--mute)}
 <p class="eyebrow">Chapter 8 · Acoustic waves in thin layers</p>
 <h1>Love waves and Lamb waves</h1>
 <p class="lead">Add a second boundary and a new length enters the problem: the thickness. The wave speed now depends on thickness measured in wavelengths, so these waves are dispersive, and each structure supports a whole series of modes.</p>
+<div class="plain"><h3>In plain words</h3>
+<p>Light stays inside an optical fibre because the glass core is “slower” than its cladding. A Love wave is sound doing the same thing: it stays in a slow coating on a faster substrate. A Lamb wave is what happens when the solid is so thin that both faces matter, like the ripple that runs along a shaken ruler or a sheet of metal.</p></div>
 
 <h2>Love waves: a sideways wave trapped in a slow layer</h2>
 <p>Bond a thin layer to a thick substrate. If the bulk TH wave is slower in the layer than in the substrate, a sideways-polarized wave can bounce inside the layer and only leak an exponentially decaying tail into the substrate. The displacement is a cosine through the layer, with its maximum at the free surface, and it must join smoothly, in displacement and in shear stress, to the decaying tail at the interface. No piezoelectricity is required, which is the difference from a Bleustein–Gulyaev wave.</p>
@@ -1071,6 +1284,15 @@ details.q p{color:var(--mute)}
 <p class="note">The live figure gives the same values. Like the Rayleigh wave, every Lamb mode has its u<sub>x</sub> and u<sub>z</sub> a quarter cycle apart, so particles move on ellipses.</p>
 <h3>Rayleigh waves in a layer on a substrate</h3>
 <p>The chapter closes by combining the two ideas: a Rayleigh-type wave in a thin layer bonded to a substrate, solved with continuity imposed at the interface. One worked example travels at 3408.8 m/s, and its displacement profiles show a kink at the interface: the displacement is continuous but its slope changes where the material changes. When the layer is thin compared with the wavelength the wave mostly feels the substrate; as it thickens the wave takes on the layer’s properties.</p>
+<div class="ex"><h3>Worked example: is my film thick enough to guide a Love wave?</h3>
+<p class="calc">Device at 433 MHz on a substrate with wave speed about 5000 m/s: λ ≈ 11.5 µm<br>a 200 nm film is h/λ = 0.2 / 11.5 = 0.017<br>a 2 µm film is h/λ = 0.17</p>
+<p>Set the Love-wave figure to its smallest thickness and watch the mode speed: for h/λ well below 0.1 the wave travels at almost the substrate’s speed and most of its energy is in the substrate, so the film only perturbs it. Guiding becomes effective when the layer is a sizeable fraction of a wavelength, which at this frequency means micrometres of film.</p></div>
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Putting a fast layer on a slow substrate and expecting a Love wave. The layer must be the slow medium.</li>
+<li>Quoting one speed for a Lamb or Love wave. The speed depends on thickness over wavelength, so it changes with frequency.</li>
+<li>Mixing up the half-thickness h used for plates with the full layer thickness h used for Love waves.</li>
+<li>Forgetting higher modes. A thick layer or plate supports several at once, and a transducer can excite more than one.</li>
+</ul></div>
 <div class="key"><h3>Keep from this chapter</h3><ul>
 <li>Thickness over wavelength is the control knob; speed depends on it (dispersion).</li>
 <li>Love wave: needs a slow layer, sideways motion, speed bounded by the two bulk TH speeds.</li>
@@ -1084,6 +1306,8 @@ details.q p{color:var(--mute)}
 <p class="eyebrow">Chapter 9 · Applications and devices</p>
 <h1>From wave theory to working devices</h1>
 <p class="lead">This chapter looks at finite element models of real device shapes and reads the results with the theory of Chapters 5 to 8. The observed frequencies land where the wave speeds say they should.</p>
+<div class="plain"><h3>In plain words</h3>
+<p>A wine glass rings at one clear note when tapped, and the note drops if you put a drop of water on the rim. A quartz resonator is that glass made electrical: it rings at a frequency fixed by its thickness, and the frequency drops when something lands on it. A SAW filter is a row of tiny tuning forks along a surface that only respond when the incoming wave matches their spacing.</p></div>
 
 <h2>BAW device 1: the quartz disc resonator</h2>
 <p>A quartz disc with an electrode on each face. The voltage drives a transverse bulk wave across the thickness; it reflects from both faces and resonates when half a wavelength fits in the thickness. The frequency is therefore set by a bulk shear speed from Chapter 5 and by how thick the disc is.</p>
@@ -1156,6 +1380,15 @@ details.q p{color:var(--mute)}
   <figcaption>Illustration of the trapping mechanism, assuming each strip reflects 1.5 percent of the wave amplitude. Few strips let the wave escape past the ends; many strips hold it in and the standing wave grows.</figcaption>
 </figure>
 
+<div class="ex"><h3>Worked example: one frequency, three checks</h3>
+<p class="calc">Quartz disc, AT cut, 330 µm thick, shear speed 3360 m/s:<br>f₀ ≈ v / (2t) = 3360 / (2 × 330×10⁻⁶) = 5.09 MHz &nbsp;(detailed model: 5.0757 MHz)<br><br>SAW filter, 5 µm fingers on 128° YX LiNbO₃:<br>λ = 4 × 5 = 20 µm, f₀ = 3995 / 20×10⁻⁶ = 199.75 MHz &nbsp;(detailed model: 199.59 MHz)<br><br>Same filter with 20 finger pairs: null-to-null width = 2 f₀ / N = 20 MHz</p>
+<p>A one-line formula lands within half a percent of a full finite element model in both cases. That is the practical value of knowing the wave speeds.</p></div>
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Expecting the simple plate formula to be exact. Electrodes, finite diameter and mounting shift the real frequency slightly.</li>
+<li>Reading a higher centre frequency on another cut as “a better SAW”. It may be a leaky wave that is losing energy to the bulk.</li>
+<li>Using the Sauerbrey relation for thick, soft or liquid layers. It assumes a thin, rigid film.</li>
+<li>Judging a filter by its centre frequency alone. Insertion loss, bandwidth, ripple and temperature drift matter as much.</li>
+</ul></div>
 <div class="key"><h3>Keep from this chapter</h3><ul>
 <li>BAW resonator: frequency = bulk shear speed over twice the thickness. Cut selects the speed and the temperature behaviour.</li>
 <li>SAW device: frequency = SAW speed over electrode period. Cut selects speed, coupling, temperature drift and whether the wave leaks.</li>
@@ -1164,7 +1397,250 @@ details.q p{color:var(--mute)}
 </ul></div>
 <h2>Where to go after the last page</h2>
 <p>The fastest way to make this stick is to reproduce one number per chapter yourself, in MATLAB or Octave: the LiNbO₃ bulk speeds of Chapter 5, the isotropic Rayleigh speed 2997.8 m/s, and the Love and Lamb speeds of Chapter 8. The live figures on this page do exactly those calculations, so you can check your code against them.</p>
-<div class="pager"><a class="btn" href="#ch8">← Chapter 8</a><a class="btn" href="#ch1">Back to Chapter 1</a></div>
+<div class="pager"><a class="btn" href="#ch8">← Chapter 8</a><a class="btn primary" href="#ch10">Next: design and measurement →</a></div>
+</section>
+<section class="ch" id="ch10">
+<p class="eyebrow">Chapter 10 · Design and measurement</p>
+<h1>From understanding waves to building and reading a device</h1>
+<p class="lead">The earlier chapters explain what waves a crystal supports. This one turns that into engineering: how the two device families set their frequency, how a resonator looks to an electrical instrument, how to size a SAW delay line, and how a wave becomes a sensor.</p>
+<div class="plain"><h3>In plain words</h3>
+<p>A guitar string and an organ pipe both make a note, but one is tuned by its length and tension and the other by the length of an air column. BAW and SAW devices differ in the same way: a BAW device is tuned by how <em>thick</em> the piezoelectric plate is, a SAW device by how <em>far apart</em> the electrode fingers are.</p></div>
+
+<h2>1. The two families at a glance</h2>
+<div class="tbl"><table>
+<tr><th></th><th>Bulk acoustic wave (BAW)</th><th>Surface acoustic wave (SAW)</th></tr>
+<tr><td>Wave travels</td><td>through the thickness of a plate or film</td><td>along the surface</td></tr>
+<tr><td>Electrodes</td><td>one on each face</td><td>interdigitated fingers on one face</td></tr>
+<tr><td>Frequency set by</td><td>thickness: f ≈ v / (2t)</td><td>finger period: f = v / λ, λ = 4 × finger width</td></tr>
+<tr><td>Made by</td><td>thinning a plate or depositing a film</td><td>one lithography step on a wafer</td></tr>
+<tr><td>Typical forms</td><td>quartz crystal (MHz), thin-film resonators on a membrane or on an acoustic mirror (GHz)</td><td>delay line, one-port and two-port resonators, filters</td></tr>
+<tr><td>Energy sits</td><td>in the whole thickness</td><td>within about one wavelength of the surface</td></tr>
+<tr><td>Good at</td><td>very high Q, high frequency, power handling</td><td>easy fabrication, access to the wave path for sensing and signal processing</td></tr>
+</table></div>
+<div class="ex"><h3>Worked example: the same frequency, two ways</h3>
+<p>Target: 433.92 MHz.</p>
+<p class="calc">SAW on 128° YX LiNbO₃: λ = v/f = 3995 / 433.92×10⁶ = 9.21 µm → finger width λ/4 = 2.30 µm<br>BAW in AT quartz (shear speed 3360 m/s): t = v/(2f) = 3360 / (2 × 433.92×10⁶) = 3.87 µm</p>
+<p>The SAW version needs 2.3 µm lines, routine lithography. The BAW version needs a free-standing quartz plate under 4 µm thick, which is impractical; at this frequency a BAW device would use a deposited thin film instead. Below about 50 MHz the balance reverses: SAW fingers become wide and the device long, while a quartz plate tens of micrometres thick is easy.</p></div>
+
+<h2>2. A resonator seen from its terminals</h2>
+<p>Whatever happens mechanically, an instrument only sees current and voltage. Near one resonance every piezoelectric resonator, BAW or SAW, behaves like a small circuit with two branches. One branch is the plain capacitance of the electrodes, C₀. The other, the motional branch, stands for the vibration: an inductor L₁ for the moving mass, a capacitor C₁ for the elastic spring, a resistor R₁ for the losses.</p>
+<figure class="fig" data-scene="bvd">
+  <canvas></canvas>
+  <div class="ctl">
+    <label><span>Resonance f<sub>s</sub></span> <input type="range" min="50" max="2500" step="1" data-k="fs" id="bv-f"><output data-for="fs" data-unit=" MHz"></output></label>
+    <label><span>Coupling k²<sub>eff</sub></span> <input type="range" min="0.02" max="8" step="0.02" data-k="k2" data-fmt="2" id="bv-k"><output data-for="k2" data-unit=" %"></output></label>
+    <label>Quality factor Q <input type="range" min="100" max="20000" step="100" data-k="Q" id="bv-q"><output data-for="Q"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Anti-resonance f<sub>a</sub></small><span data-o="fa"></span></div><div class="cell"><small>Spacing f<sub>a</sub> − f<sub>s</sub></small><span data-o="df"></span></div><div class="cell"><small>Capacitance ratio C₀/C₁</small><span data-o="r"></span></div><div class="cell"><small>Width of the resonance, f<sub>s</sub>/Q</small><span data-o="bw"></span></div><div class="cell"><small>Motional resistance (for C₀ = 1 pF)</small><span data-o="R"></span></div></div>
+  <figcaption>At f<sub>s</sub> the motional branch conducts freely: the admittance peaks. Slightly higher, at f<sub>a</sub>, the two branches cancel and almost no current flows. The gap between the two is a direct measure of coupling; the sharpness of the peaks measures Q.</figcaption>
+</figure>
+<div class="eq"><i>f</i><sub>s</sub> = 1 / (2π√(<i>L</i><sub>1</sub><i>C</i><sub>1</sub>)) &nbsp;&nbsp; <i>f</i><sub>a</sub> = <i>f</i><sub>s</sub> √(1 + <i>C</i><sub>1</sub>/<i>C</i><sub>0</sub>) &nbsp;&nbsp; <i>k</i>²<sub>eff</sub> = (<i>f</i><sub>a</sub>² − <i>f</i><sub>s</sub>²) / <i>f</i><sub>a</sub>² &nbsp;&nbsp; <i>Q</i> = 2π<i>f</i><sub>s</sub><i>L</i><sub>1</sub> / <i>R</i><sub>1</sub></div>
+<ul>
+<li><b>Strong coupling</b> (lithium niobate) pushes f<sub>a</sub> far from f<sub>s</sub>: wide filters are possible.</li>
+<li><b>Weak coupling</b> (quartz) keeps them close: narrow, very stable resonators.</li>
+<li><b>Q</b> is 2π times the energy stored divided by the energy lost per cycle. Left alone, a resonator rings for roughly Q/π cycles before its amplitude falls to 37 percent. Q also equals the centre frequency divided by the width of the resonance.</li>
+<li>The product k²·Q is the usual figure of merit: you want a resonator that both couples well and rings long.</li>
+</ul>
+
+<h2>3. Reading a measurement</h2>
+<p>Radio-frequency devices are measured with a network analyser, which sends a wave down a cable and compares what comes back and what gets through. The results are the scattering parameters.</p>
+<div class="tbl"><table>
+<tr><th>Quantity</th><th>Meaning</th><th>What you read from it</th></tr>
+<tr><td>S₁₁</td><td>fraction of the signal reflected at port 1</td><td>a dip marks a resonance or a matched passband</td></tr>
+<tr><td>S₂₁</td><td>fraction transmitted from port 1 to port 2</td><td>passband shape of a filter or delay line</td></tr>
+<tr><td>Insertion loss</td><td>−20 log₁₀|S₂₁| at the peak</td><td>how much signal the device costs</td></tr>
+<tr><td>Bandwidth</td><td>width where S₂₁ is within 3 dB of its peak</td><td>how selective the device is</td></tr>
+<tr><td>Phase of S₂₁</td><td>how many cycles fit in the path</td><td>its slope against frequency gives the delay</td></tr>
+<tr><td>Q</td><td>f₀ divided by the 3 dB width of a resonance</td><td>how low the losses are</td></tr>
+</table></div>
+<h3>The same data seen in time</h3>
+<p>Transform S₂₁ of a delay line to the time domain and the separate paths line up in order of arrival:</p>
+<ul>
+<li><b>At essentially zero delay:</b> electromagnetic feedthrough, the signal that jumps directly from input to output electrodes.</li>
+<li><b>At τ = path / v:</b> the acoustic signal you want.</li>
+<li><b>At 3τ:</b> the triple-transit echo, the wave that bounced off the output IDT, back off the input IDT, and arrived again.</li>
+</ul>
+<p>Because the three arrive at different times, they produce ripple in the frequency response: feedthrough and the main signal beat with a period of 1/τ, and the triple-transit echo adds ripple with a period of 1/(2τ). Seeing that ripple and knowing its period tells you which unwanted path is responsible.</p>
+
+<h2>4. Sizing a SAW delay line</h2>
+<ol class="steps">
+<li><b>Choose the substrate</b> from what you need most: coupling, temperature stability, or wave type.</li>
+<li><b>Wavelength:</b> λ = v / f₀. Finger width and gap are λ/4 each.</li>
+<li><b>Finger pairs N:</b> bandwidth falls as 1/N. More pairs transduce more strongly but narrow the band.</li>
+<li><b>Path length:</b> sets the delay τ and, for a sensor, how much surface the wave samples.</li>
+<li><b>Aperture</b> (finger overlap): tens of wavelengths, so the beam stays collimated and the impedance is practical.</li>
+<li><b>Check temperature drift</b> with the TCD of Chapter 7.</li>
+</ol>
+<figure class="fig" data-scene="designer">
+  <canvas></canvas>
+  <div class="ctl">
+    <label>Centre frequency <input type="number" min="20" max="3000" step="0.01" data-k="f" id="ds-f"> MHz</label>
+    <label>Substrate <select data-k="sub"><option value="st">ST-X quartz</option><option value="ln128">128° YX LiNbO₃</option><option value="lnyz">YZ LiNbO₃</option><option value="lt112">X-112°Y LiTaO₃</option><option value="lt36">36° YX LiTaO₃</option></select></label>
+    <label>Finger pairs per IDT <input type="range" min="3" max="150" step="1" data-k="N" id="ds-n"><output data-for="N"></output></label>
+  </div>
+  <div class="ctl">
+    <label>Gap between IDTs <input type="range" min="10" max="600" step="5" data-k="Lg" id="ds-g"><output data-for="Lg" data-unit=" λ"></output></label>
+    <label>Aperture <input type="range" min="15" max="200" step="5" data-k="W" id="ds-w"><output data-for="W" data-unit=" λ"></output></label>
+    <label>Temperature swing <input type="range" min="10" max="150" step="5" data-k="dT" id="ds-t"><output data-for="dT" data-unit=" °C"></output></label>
+  </div>
+  <div class="ro"><div class="cell"><small>Wavelength</small><span data-o="lam"></span></div><div class="cell"><small>Finger width and gap</small><span data-o="we"></span></div><div class="cell"><small>Length of one IDT</small><span data-o="li"></span></div><div class="cell"><small>Centre-to-centre delay</small><span data-o="tau"></span></div><div class="cell"><small>3 dB bandwidth, two IDTs</small><span data-o="bw"></span></div><div class="cell"><small>Coupling K² of this substrate</small><span data-o="k2"></span></div><div class="cell"><small>Finger pairs that suit this K²</small><span data-o="nopt"></span></div><div class="cell"><small>Drift over the temperature swing</small><span data-o="drift"></span></div><div class="wide" data-o="note"></div></div>
+  <figcaption>A first-pass sizing tool. Substrate figures are typical published values (speed, K², first-order TCD) and vary with source and metallisation. Bandwidth uses the response of two identical uniform IDTs, 0.64·f₀/N. The suitable finger count is the standard estimate √(π / 4K²). It does not model electrode reflections, diffraction or matching networks.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>Substrate</th><th class="num">Speed (m/s)</th><th class="num">K² (%)</th><th class="num">TCD (ppm/°C)</th><th>Choose it when</th></tr>
+<tr><td>ST-X quartz</td><td class="num">3158</td><td class="num">0.11</td><td class="num">about 0</td><td>frequency must not drift: oscillators, resonant sensors</td></tr>
+<tr><td>128° YX LiNbO₃</td><td class="num">3992</td><td class="num">5.3</td><td class="num">75</td><td>strong signal, wide band, little bulk-wave interference</td></tr>
+<tr><td>YZ LiNbO₃</td><td class="num">3488</td><td class="num">4.8</td><td class="num">94</td><td>delay lines and signal processing where the beam must not spread</td></tr>
+<tr><td>X-112°Y LiTaO₃</td><td class="num">3290</td><td class="num">0.75</td><td class="num">18</td><td>a compromise between coupling and stability</td></tr>
+<tr><td>36° YX LiTaO₃</td><td class="num">4160</td><td class="num">about 5</td><td class="num">about 32</td><td>shear-horizontal (leaky) wave: filters, and sensing in liquids</td></tr>
+</table></div>
+<p class="note">Typical literature values for a free surface; treat them as starting points and confirm against your own substrate data.</p>
+<h3>Where the loss goes</h3>
+<ul>
+<li><b>Bidirectionality.</b> A plain IDT launches half its power each way. Two of them cost at least 6 dB.</li>
+<li><b>Mismatch.</b> If the IDT’s impedance is far from the 50 Ω of the instrument, power is reflected before it becomes a wave.</li>
+<li><b>Weak coupling.</b> Low K² needs many finger pairs to transduce efficiently.</li>
+<li><b>Propagation.</b> Scattering, air loading and, for leaky waves, radiation into the bulk.</li>
+<li><b>Diffraction and beam steering.</b> A narrow aperture spreads; a non-zero Poynting angle walks the beam off the receiver.</li>
+</ul>
+
+<h2>5. How a wave becomes a sensor</h2>
+<p>Anything that changes the wave’s speed or path length shifts the frequency or the delay. Each effect below is a perturbation of something from an earlier chapter.</p>
+<div class="tbl"><table>
+<tr><th>Stimulus</th><th>What it changes</th><th>Sign</th><th>Chapter</th></tr>
+<tr><td>Added mass on the surface</td><td>more inertia for the same stiffness</td><td>speed and frequency fall</td><td>2, 9</td></tr>
+<tr><td>Stiff film</td><td>extra restoring force</td><td>speed can rise</td><td>8</td></tr>
+<tr><td>Conductive film or liquid</td><td>shorts the wave’s electric field, as metallising does</td><td>speed falls by up to K²/2</td><td>6</td></tr>
+<tr><td>Temperature</td><td>expansion and stiffness</td><td>given by TCD</td><td>7</td></tr>
+<tr><td>Strain of the substrate</td><td>path length and, through the stiffness, speed</td><td>frequency usually falls as the path is stretched; size and sign depend on the cut</td><td>2, 7</td></tr>
+<tr><td>Viscous liquid</td><td>drags on the surface and adds loss</td><td>speed falls, loss rises</td><td>8</td></tr>
+</table></div>
+<div class="ex"><h3>Worked example: how sensitive is a quartz microbalance?</h3>
+<p>The Sauerbrey relation for a thin rigid film on a thickness-shear resonator:</p>
+<p class="calc">Δf = −2 f₀² Δm / (A ρ v)<br>AT quartz: ρ = 2648 kg/m³, v = 3360 m/s, f₀ = 5 MHz<br>2 f₀² / (ρ v) = 2 × (5×10⁶)² / (2648 × 3360) = 5.62×10⁶ Hz per kg/m²<br>1 µg/cm² = 10⁻⁵ kg/m² → Δf ≈ −56 Hz</p>
+<p>A 5 MHz crystal shifts by about 56 Hz for one microgram per square centimetre, about the mass of a few molecular layers of a protein. Because the shift grows with f₀², higher-frequency devices are far more sensitive, which is the argument for SAW and thin-film sensors.</p></div>
+<h3>Which wave for which environment</h3>
+<ul>
+<li><b>In air or vacuum:</b> a Rayleigh wave works well. Its vertical motion couples strongly to anything on the surface.</li>
+<li><b>In a liquid:</b> a Rayleigh wave’s vertical motion launches sound into the liquid and the wave is quickly lost. Waves that move sideways, shear-horizontal waves and Love waves, push no liquid ahead of them and survive. This is the main practical reason Love-wave sensors exist.</li>
+<li><b>On a membrane:</b> the flexure Lamb mode can be slower than sound in the liquid, so it cannot radiate into it either.</li>
+</ul>
+
+<div class="warn"><h3>Common mistakes</h3><ul>
+<li>Quoting K² without saying which definition. Bulk K², surface K² and the k²<sub>eff</sub> of a finished resonator are three different numbers for the same crystal.</li>
+<li>Forgetting that a sensor on a high-TCD substrate measures temperature first and everything else second. Use a reference path or a compensated cut.</li>
+<li>Expecting less than 6 dB loss from two plain IDTs. Lower loss needs unidirectional transducers or a resonator layout.</li>
+<li>Reading ripple in the passband as noise. It is usually feedthrough or triple transit, and its period tells you which.</li>
+<li>Scaling a design in frequency without rescaling the metal thickness. What matters is thickness as a fraction of the wavelength.</li>
+</ul></div>
+<div class="key"><h3>Keep from this chapter</h3><ul>
+<li>BAW: frequency from thickness. SAW: frequency from finger period.</li>
+<li>Near resonance a device is a capacitor in parallel with a series R–L–C branch. f<sub>s</sub>, f<sub>a</sub> and Q describe it completely.</li>
+<li>Design is a chain of small formulas: λ = v/f, bandwidth ∝ 1/N, delay = path/v, drift = TCD × ΔT × f.</li>
+<li>A sensor is a device in which something you care about perturbs the wave speed.</li>
+</ul></div>
+<details class="q"><summary>Check yourself: a resonator shows f<sub>s</sub> = 433.0 MHz and f<sub>a</sub> = 433.4 MHz. What is k²<sub>eff</sub>?</summary><p>(f<sub>a</sub>² − f<sub>s</sub>²)/f<sub>a</sub>² ≈ 2 × 0.4/433.4 = 0.18 percent. A weak coupler, as expected for quartz. Set the figure to 433 MHz and 0.18 % to see the same spacing.</p></details>
+<details class="q"><summary>Check yourself: the passband ripple of a delay line repeats every 1 MHz. Which path causes it if the acoustic delay is 0.5 µs?</summary><p>Triple transit gives a period of 1/(2τ) = 1 MHz; feedthrough would give 1/τ = 2 MHz. So it is the triple-transit echo.</p></details>
+<details class="q"><summary>Check yourself: you need to weigh a protein layer under water. Rayleigh or Love wave?</summary><p>Love wave. Its motion is parallel to the surface, so it does not radiate sound into the water, and its energy is concentrated in the guiding layer right where the protein binds.</p></details>
+<div class="pager"><a class="btn" href="#ch9">← Chapter 9</a><a class="btn primary" href="#ch11">Glossary and symbols →</a></div>
+</section>
+<section class="ch" id="ch11">
+<p class="eyebrow">Reference</p>
+<h1>Glossary and symbols</h1>
+<p class="lead">Every term used in the course, in one or two sentences, and every symbol with its unit.</p>
+<h2>Symbols</h2>
+<div class="tbl"><table>
+<tr><th>Symbol</th><th>Name</th><th>Unit</th><th>First used</th></tr>
+<tr><td>f, ω</td><td>frequency, angular frequency ω = 2πf</td><td>Hz, rad/s</td><td>0</td></tr>
+<tr><td>λ</td><td>wavelength</td><td>m</td><td>0</td></tr>
+<tr><td>k</td><td>wavenumber, 2π/λ</td><td>rad/m</td><td>0</td></tr>
+<tr><td>v</td><td>phase velocity</td><td>m/s</td><td>0</td></tr>
+<tr><td>u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub></td><td>particle displacement components</td><td>m</td><td>2</td></tr>
+<tr><td>{T}, σ, τ</td><td>stress column; normal and shear stress</td><td>N/m²</td><td>2</td></tr>
+<tr><td>{S}, ϵ, γ</td><td>strain column; normal and shear strain</td><td>none</td><td>2</td></tr>
+<tr><td>[c], [s]</td><td>stiffness and compliance matrices</td><td>N/m², m²/N</td><td>2</td></tr>
+<tr><td>ρ</td><td>density</td><td>kg/m³</td><td>2</td></tr>
+<tr><td>λ<sub>L</sub>, μ<sub>L</sub>, E, ν</td><td>Lamé constants, Young’s modulus, Poisson’s ratio</td><td>N/m², N/m², N/m², none</td><td>2</td></tr>
+<tr><td>{E}, {D}, φ</td><td>electric field, electric displacement, potential</td><td>V/m, C/m², V</td><td>2</td></tr>
+<tr><td>[e], [d]</td><td>piezoelectric stress and strain matrices</td><td>C/m², C/N</td><td>2</td></tr>
+<tr><td>[ϵ]</td><td>permittivity matrix</td><td>F/m</td><td>2</td></tr>
+<tr><td>[a], [M], [N]</td><td>rotation matrix for vectors; for stress columns; for strain columns</td><td>none</td><td>3</td></tr>
+<tr><td>(φ, θ, ψ)</td><td>Euler angles</td><td>degrees</td><td>3</td></tr>
+<tr><td>X, Y, Z / x, y, z</td><td>crystal axes / device axes</td><td></td><td>3</td></tr>
+<tr><td>[Γ]</td><td>Christoffel matrix</td><td>N/m²</td><td>5</td></tr>
+<tr><td>K², k²<sub>eff</sub></td><td>electromechanical coupling coefficient</td><td>none or %</td><td>5, 6, 10</td></tr>
+<tr><td>b</td><td>depth parameter of a partial wave</td><td>none</td><td>6</td></tr>
+<tr><td>α</td><td>thermal expansion coefficient</td><td>1/°C</td><td>7</td></tr>
+<tr><td>TCD, TCV</td><td>temperature coefficients of delay and velocity</td><td>ppm/°C</td><td>7</td></tr>
+<tr><td>h</td><td>layer thickness (Love), half plate thickness (Lamb)</td><td>m</td><td>8</td></tr>
+<tr><td>W<sub>e</sub>, N</td><td>finger width, number of finger pairs</td><td>m, none</td><td>1, 9</td></tr>
+<tr><td>Q</td><td>quality factor</td><td>none</td><td>10</td></tr>
+<tr><td>S₁₁, S₂₁</td><td>reflection and transmission scattering parameters</td><td>none or dB</td><td>10</td></tr>
+</table></div>
+<h2>Glossary</h2>
+<dl class="gl">
+<dt>Anisotropic</dt><dd>Having properties that depend on direction. Single crystals are anisotropic.</dd>
+<dt>Anti-resonance (f<sub>a</sub>)</dt><dd>The frequency just above resonance where a resonator draws the least current.</dd>
+<dt>Aperture</dt><dd>The overlap length of IDT fingers; the width of the launched beam.</dd>
+<dt>AT, BT, ST cut</dt><dd>Named rotated Y cuts of quartz, chosen for their temperature behaviour.</dd>
+<dt>BAW</dt><dd>Bulk acoustic wave: a wave travelling through the interior of a solid.</dd>
+<dt>Bleustein–Gulyaev wave</dt><dd>A shear-horizontal surface wave that exists only in piezoelectric crystals.</dd>
+<dt>Christoffel equation</dt><dd>The 3×3 eigenvalue problem that gives the three bulk wave speeds and polarizations for a chosen direction.</dd>
+<dt>Class (point group)</dt><dd>The complete set of symmetry operations of a crystal. There are 32.</dd>
+<dt>Compliance</dt><dd>The inverse of stiffness: strain produced per unit stress.</dd>
+<dt>Coupling coefficient (K²)</dt><dd>A measure of how effectively electrical and mechanical energy convert into each other.</dd>
+<dt>Crystal system</dt><dd>One of seven families of unit-cell shape: triclinic, monoclinic, orthorhombic, tetragonal, trigonal, hexagonal, cubic.</dd>
+<dt>Cut</dt><dd>The orientation of a wafer’s surface, and of the wave on it, relative to the crystal axes.</dd>
+<dt>Decibel (dB)</dt><dd>A logarithmic measure of a ratio: 20 log₁₀ of an amplitude ratio.</dd>
+<dt>Delay line</dt><dd>Two transducers separated by a path; the output is a delayed copy of the input.</dd>
+<dt>Direct piezoelectric effect</dt><dd>Strain produces electric polarization and surface charge.</dd>
+<dt>Dispersion</dt><dd>Wave speed depending on frequency, or equivalently on thickness measured in wavelengths.</dd>
+<dt>Eigenvalue, eigenvector</dt><dd>A direction a matrix does not turn, and the factor by which it stretches that direction.</dd>
+<dt>Euler angles</dt><dd>Three successive rotation angles that define any orientation.</dd>
+<dt>Free surface</dt><dd>A boundary carrying no stress. Electrically free: not shorted by metal.</dd>
+<dt>IDT (IDE)</dt><dd>Interdigital transducer: two interleaved comb electrodes that launch and detect surface waves.</dd>
+<dt>Insertion loss</dt><dd>Signal lost between input and output at the passband peak, in dB.</dd>
+<dt>Inversion centre</dt><dd>A point through which every atom has an identical partner on the opposite side. Its presence forbids piezoelectricity.</dd>
+<dt>Isotropic</dt><dd>The same in all directions. Glasses and fine-grained polycrystals are isotropic on average.</dd>
+<dt>Lamb wave</dt><dd>A guided wave in a plate, either flexure (A) or dilation (S) type.</dd>
+<dt>Lattice</dt><dd>The regular grid of points on which a crystal’s pattern repeats.</dd>
+<dt>Leaky SAW</dt><dd>A surface wave that also radiates part of its energy into the bulk.</dd>
+<dt>Longitudinal (L) wave</dt><dd>Particle motion along the direction of travel.</dd>
+<dt>Love wave</dt><dd>A shear-horizontal wave guided in a slow layer on a faster substrate.</dd>
+<dt>Metallised surface</dt><dd>A surface covered by a thin conductor that forces the potential to zero.</dd>
+<dt>Mode</dt><dd>One of the distinct wave patterns a structure supports, each with its own speed.</dd>
+<dt>Partial wave</dt><dd>One of the decaying components that are added together to form a surface wave.</dd>
+<dt>Permittivity</dt><dd>How much electric displacement an electric field produces in a material.</dd>
+<dt>Phase velocity</dt><dd>The speed at which a crest of the wave moves.</dd>
+<dt>Piezoelectric</dt><dd>Converting between mechanical and electrical energy through the crystal structure.</dd>
+<dt>Plane strain, plane stress</dt><dd>Two-dimensional simplifications: no strain along the third axis, or no stress on the faces normal to it.</dd>
+<dt>Polar axis</dt><dd>A direction in a crystal that no symmetry operation reverses.</dd>
+<dt>Polarization (of a wave)</dt><dd>The direction in which particles move.</dd>
+<dt>Poynting angle</dt><dd>The angle between the direction of energy flow and the direction of the wave vector.</dd>
+<dt>Q (quality factor)</dt><dd>Centre frequency divided by resonance width; a measure of low loss.</dd>
+<dt>QCM</dt><dd>Quartz crystal microbalance: a thickness-shear resonator used to weigh thin films.</dd>
+<dt>Quasi-longitudinal, quasi-transverse</dt><dd>Bulk waves in a crystal whose polarization is close to, but not exactly, along or across the direction of travel.</dd>
+<dt>Rayleigh wave</dt><dd>The surface wave with elliptical particle motion in the vertical plane.</dd>
+<dt>Resonance (f<sub>s</sub>)</dt><dd>The frequency at which a resonator responds most strongly.</dd>
+<dt>Reverse piezoelectric effect</dt><dd>An electric field produces strain.</dd>
+<dt>Sagittal plane</dt><dd>The plane containing the surface normal and the direction of travel.</dd>
+<dt>SAW</dt><dd>Surface acoustic wave: a wave bound to the surface of a solid.</dd>
+<dt>Shear</dt><dd>Deformation that changes angles without changing volume.</dd>
+<dt>Shear-horizontal (SH, TH) wave</dt><dd>A transverse wave whose particle motion is parallel to the surface.</dd>
+<dt>Slowness</dt><dd>The inverse of phase velocity, 1/v.</dd>
+<dt>Standing wave</dt><dd>The stationary pattern formed by two equal waves travelling in opposite directions.</dd>
+<dt>Stiffening (piezoelectric)</dt><dd>The increase in effective stiffness, and so in wave speed, caused by the electric field a wave generates.</dd>
+<dt>Stiffness</dt><dd>Stress produced per unit strain.</dd>
+<dt>Strain</dt><dd>Change of length per unit length, or change of angle.</dd>
+<dt>Stress</dt><dd>Force per unit area inside a material.</dd>
+<dt>Symmetry operation</dt><dd>A rotation, reflection or inversion that leaves a crystal looking unchanged.</dd>
+<dt>TCD</dt><dd>Temperature coefficient of delay: fractional change of delay per degree.</dd>
+<dt>Transverse (T) wave</dt><dd>Particle motion at right angles to the direction of travel.</dd>
+<dt>Triple transit</dt><dd>An echo that crosses a delay line three times before being detected.</dd>
+<dt>Unit cell</dt><dd>The smallest box that builds the whole crystal when repeated.</dd>
+<dt>Voigt notation</dt><dd>The convention of numbering the six stress or strain components 1 to 6 so that matrices can be used.</dd>
+</dl>
+<div class="pager"><a class="btn" href="#ch10">← Chapter 10</a><a class="btn" href="#ch0">Back to the start</a></div>
 </section>
 </main>
 </div>
@@ -1502,7 +1978,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 function route() {
-  let id = (location.hash || '#ch1').slice(1); if (!document.getElementById(id) || !/^ch\d$/.test(id)) id = 'ch1';
+  let id = (location.hash || '#ch0').slice(1); if (!document.getElementById(id) || !/^ch\d+$/.test(id)) id = 'ch0';
   document.querySelectorAll('section.ch').forEach(s => s.classList.toggle('on', s.id === id));
   document.querySelectorAll('#toc a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'));
   window.scrollTo(0, 0);
@@ -2341,6 +2817,117 @@ function classTable() { const el = document.getElementById('classTable'); if (!e
   let hs = '<table><tr><th class="num">No.</th><th>System</th><th>Class</th><th>Defining operations</th><th class="num">Equivalent positions</th><th class="num">[c]</th><th class="num">[e]</th><th class="num">[ϵ]</th><th>Piezoelectric</th><th>Example</th></tr>';
   P.CLASSES.forEach((c, i) => { const r = P.invariant(c[2]); hs += `<tr><td class="num">${i + 1}</td><td>${c[1]}</td><td><b>${ov(c[0])}</b></td><td>${c[2].length ? ov(c[2].map(n => P.OPS[n].t).join('; ')) : 'none'}</td><td class="num">${r.order}</td><td class="num">${r.nc}</td><td class="num">${r.ne}</td><td class="num">${r.np}</td><td>${r.ne ? 'yes' : 'no'}</td><td>${ex[c[0]] || ''}</td></tr>`; });
   el.innerHTML = hs + '</table>'; }
+/* ================= Chapter 0: foundations ================= */
+scene('phasor', {
+  ar: 0.36, arN: 0.8,
+  state: () => ({ A: 1, ph: 0 }),
+  draw(g, S, t, inst) {
+    const { w, h } = g, R = Math.min(h * 0.34, w * 0.14), cx = g.narrow ? w / 2 : R + 50, cy = g.narrow ? R + 34 : h / 2, th = t * 1.6 + P.rad(S.ph), A = S.A;
+    g.ctx.strokeStyle = C.line; g.ctx.lineWidth = 1; g.ctx.beginPath(); g.ctx.arc(cx, cy, R, 0, TAU); g.ctx.stroke();
+    g.line(cx - R - 12, cy, cx + R + 12, cy, C.mute); g.line(cx, cy - R - 12, cx, cy + R + 12, C.mute); g.text('real', cx + R + 14, cy + 4, C.mute, 11); g.text('imaginary', cx + 4, cy - R - 14, C.mute, 11);
+    const px = cx + A * R * Math.cos(th), py = cy - A * R * Math.sin(th);
+    g.arrow(cx, cy, px, py, C.acc, 2.6, 9); g.line(px, py, px, cy, C.L, 1.2, [3, 3]); g.line(cx, cy, px, cy, C.L, 4);
+    const B = g.narrow ? { x: 30, y: cy + R + 40, w: w - 60, h: h - (cy + R + 40) - 30 } : { x: cx + R + 80, y: 30, w: w - (cx + R + 80) - 30, h: h - 70 }, ym = B.y + B.h / 2, sc = Math.min(B.h / 2 - 6, R);
+    g.line(B.x, ym, B.x + B.w, ym, C.line); const pts = []; for (let x = 0; x <= B.w; x += 2) pts.push([B.x + x, ym - A * sc * Math.cos(th - x / B.w * TAU * 2)]);
+    g.path(pts, C.L, 2); g.dot(B.x, ym - A * sc * Math.cos(th), 5, C.L); g.text('the real part, drawn against time', B.x, B.y + B.h + 18, C.mute, 11.5); g.text('red bar = real part = what you measure', g.narrow ? 30 : cx - R - 20, g.narrow ? cy + R + 26 : h - 12, C.L, 11.5);
+    inst.out('re', (A * Math.cos(th)).toFixed(2)); inst.out('im', (A * Math.sin(th)).toFixed(2)); inst.out('ang', fmt(((th * 180 / Math.PI) % 360 + 360) % 360, 0) + '°');
+  }
+});
+scene('superpose', {
+  ar: 0.4, arN: 0.85,
+  state: () => ({ mode: 'same', dph: 60 }),
+  draw(g, S, t, inst) {
+    const { w, h } = g, x0 = 24, W = w - 48, k = TAU / (W / 4), om = 2.4, d = P.rad(S.dph), A = h * 0.085, rows = [h * 0.2, h * 0.44, h * 0.76], opp = S.mode === 'opp';
+    const y1 = x => Math.sin(k * x - om * t), y2 = x => opp ? Math.sin(-k * x - om * t + d) : Math.sin(k * x - om * t + d);
+    [[y1, C.L, 'wave 1 →'], [y2, C.Ts, opp ? '← wave 2' : 'wave 2 →, shifted by ' + S.dph + '°']].forEach(([f, col, lab], i) => { g.line(x0, rows[i], x0 + W, rows[i], C.line); const p = []; for (let x = 0; x <= W; x += 2) p.push([x0 + x, rows[i] - A * f(x)]); g.path(p, col, 1.8); g.text(lab, x0, rows[i] - A - 8, col, 12); });
+    g.line(x0, rows[2], x0 + W, rows[2], C.line); const p = []; for (let x = 0; x <= W; x += 2) p.push([x0 + x, rows[2] - A * (y1(x) + y2(x))]); g.path(p, C.ink, 2.4); g.text('sum: what the material actually does', x0, rows[2] - 2 * A - 10, C.ink, 12);
+    if (opp) { const e1 = [], e2 = []; for (let x = 0; x <= W; x += 2) { const e = 2 * Math.abs(Math.cos(k * x - d / 2)); e1.push([x0 + x, rows[2] - A * e]); e2.push([x0 + x, rows[2] + A * e]); } g.path(e1, C.mute, 1, [3, 3]); g.path(e2, C.mute, 1, [3, 3]); }
+    const amp = 2 * Math.abs(Math.cos(d / 2));
+    inst.out('amp', opp ? 'between 0 and 2, fixed in place' : amp.toFixed(2) + ' × one wave'); inst.out('kind', opp ? 'Standing wave. Nodes never move, antinodes swing the most; no energy is carried either way. This is what sits between the reflectors of a resonator.' : amp > 1.9 ? 'In step: fully constructive. This is the condition an IDT meets at its centre frequency.' : amp < 0.1 ? 'Half a cycle apart: the two cancel. This is a null of the frequency response.' : 'Partly in step: a travelling wave of intermediate size.');
+  }
+});
+scene('decay', {
+  ar: 0.42, arN: 0.9,
+  state: () => ({ br: 0, bi: -0.3 }),
+  draw(g, S, t, inst) {
+    const { w, h } = g, x0 = 54, y0 = 40, W = (g.narrow ? w - 74 : w * 0.56), H = h - 86, lam = W / 3.2, k = TAU / lam, cell = 6, depth = 3 * lam * (H / (3 * lam));
+    for (let y = 0; y < H; y += cell) for (let x = 0; x < W; x += cell) { const z = y / H * 3 * lam * (H / H), v = Math.exp(k * S.bi * (y / H * 2.2 * lam)) * Math.cos(k * (x + S.br * (y / H * 2.2 * lam)) - t * 3); g.ctx.globalAlpha = Math.min(1, Math.abs(v)) * 0.85; g.rect(x0 + x, y0 + y, cell, cell, v > 0 ? C.L : C.Ts); }
+    g.ctx.globalAlpha = 1; g.line(x0, y0, x0 + W, y0, C.ink, 2); g.text('surface', x0, y0 - 8, C.ink, 12); g.arrow(x0 + W - 100, y0 - 14, x0 + W - 20, y0 - 14, C.ink, 1.4); g.text('x', x0 + W - 12, y0 - 10, C.ink, 12, 'left', FM);
+    [0, 1, 2].forEach(n => g.text(n ? n + 'λ' : '0', x0 - 8, y0 + n / 2.2 * H + 4, C.mute, 11, 'right', FM)); g.text('depth z', x0 - 8, y0 + H + 16, C.mute, 11, 'right');
+    if (!g.narrow) { const B = { x: w * 0.72, y: y0, w: w * 0.22, h: H }, F = g.frame(B, { x0: -1.1, x1: 1.1, y0: 2.2, y1: 0, xt: [-1, 0, 1], yt: [0, 1, 2], yf: v => v ? v + 'λ' : '0', xl: 'amplitude', title: 'Profile down one column' }), p = [], e = []; for (let z = 0; z <= 2.2; z += 0.02) { const a = Math.exp(TAU * S.bi * z); p.push([F.X(a * Math.cos(TAU * S.br * z - t * 3)), F.Y(z)]); e.push([F.X(a), F.Y(z)]); } g.path(e, C.mute, 1, [3, 3]); g.path(p, C.acc, 2); }
+    const bound = S.bi < -0.02;
+    inst.out('d', bound ? fmt(1 / (TAU * Math.abs(S.bi)), 2) + ' λ' : 'never'); inst.out('kind', bound ? (Math.abs(S.br) < 0.02 ? 'Pure decay: the field simply fades with depth.' : 'Decays while its wavefronts are tilted: typical of partial waves in crystals.') : (Math.abs(S.br) < 0.02 ? 'No change with depth: a plane wave running parallel to the surface.' : 'No decay: a bulk wave travelling obliquely into the solid. Energy leaves the surface.'));
+  }
+});
+scene('eigen', {
+  ar: 0.42, arN: 0.9,
+  state: () => ({ a: 3, d: 1.5, c: 0.8 }),
+  draw(g, S, t, inst) {
+    const { w, h } = g, cx = g.narrow ? w / 2 : w * 0.34, cy = h * 0.52, sc = Math.min(w * 0.075, h * 0.105), M = [[S.a, S.c], [S.c, S.d]];
+    const P2 = (x, y) => [cx + x * sc, cy - y * sc], th = t * 0.7, u = [Math.cos(th), Math.sin(th)], v = [M[0][0] * u[0] + M[0][1] * u[1], M[1][0] * u[0] + M[1][1] * u[1]];
+    g.line(cx - sc * 5.5, cy, cx + sc * 5.5, cy, C.line); g.line(cx, cy - sc * 5, cx, cy + sc * 5, C.line);
+    const c1 = [], c2 = []; for (let i = 0; i <= 80; i++) { const a = i / 80 * TAU, x = Math.cos(a), y = Math.sin(a); c1.push(P2(x, y)); c2.push(P2(M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y)); }
+    g.path(c1, C.mute, 1, [3, 3]); g.path(c2, C.acc, 1.4);
+    const tr = S.a + S.d, det = S.a * S.d - S.c * S.c, disc = Math.sqrt(Math.max(0, tr * tr / 4 - det)), l1 = tr / 2 + disc, l2 = tr / 2 - disc, ang = 0.5 * Math.atan2(2 * S.c, S.a - S.d), e1 = [Math.cos(ang), Math.sin(ang)], e2 = [-Math.sin(ang), Math.cos(ang)];
+    [[e1, l1], [e2, l2]].forEach(([e, l]) => { g.line(...P2(-e[0] * l, -e[1] * l), ...P2(e[0] * l, e[1] * l), C.Tp, 1.4, [6, 4]); });
+    g.arrow(...P2(0, 0), ...P2(u[0], u[1]), C.ink, 2.2, 8); g.arrow(...P2(0, 0), ...P2(v[0], v[1]), C.L, 2.6, 9);
+    const cross = Math.abs(u[0] * v[1] - u[1] * v[0]) / Math.hypot(v[0], v[1]), al = cross < 0.06;
+    const tx = g.narrow ? 20 : w * 0.64, ty = g.narrow ? 22 : h * 0.26;
+    g.text('black: input direction u', tx, ty, C.ink, 12.5); g.text('red: output [M]u', tx, ty + 18, C.L, 12.5); g.text('dashed: the two special directions', tx, ty + 36, C.Tp, 12.5);
+    if (al) g.text('aligned: output is just a stretched copy', tx, ty + 62, C.ok, 13);
+    inst.out('l1', l1.toFixed(3)); inst.out('l2', l2.toFixed(3)); inst.out('ang', fmt(ang * 180 / Math.PI, 1) + '° and ' + fmt(ang * 180 / Math.PI + 90, 1) + '°');
+  }
+});
+scene('dbscale', {
+  ar: 0.2, arN: 0.5,
+  state: () => ({ db: -12 }),
+  draw(g, S, t, inst) {
+    const { w, h } = g, x0 = 130, W = w - x0 - 30, pa = Math.pow(10, S.db / 20), pp = Math.pow(10, S.db / 10);
+    [['amplitude ratio', pa, C.acc, h * 0.3], ['power ratio', pp, C.L, h * 0.66]].forEach(([n, v, col, y]) => { g.text(n, x0 - 10, y + 4, C.mute, 12, 'right'); g.rect(x0, y - 9, W, 18, C.panel, C.line); g.rect(x0, y - 9, Math.max(1, W * v), 18, col); });
+    inst.out('a', pa >= 0.01 ? pa.toFixed(3) : pa.toExponential(1)); inst.out('p', pp >= 0.01 ? pp.toFixed(3) : pp.toExponential(1)); inst.out('pc', pp >= 0.001 ? fmt(pp * 100, 1) + ' %' : (pp * 100).toExponential(1) + ' %');
+  }
+});
+/* ================= Chapter 10: design and measurement ================= */
+scene('bvd', {
+  ar: 0.46, arN: 1.0,
+  state: () => ({ fs: 433, k2: 0.3, Q: 3000 }),
+  draw(g, S, t, inst) {
+    const { w, h } = g, k2 = S.k2 / 100, fs = S.fs * 1e6, C0 = 1e-12, C1 = C0 * k2 / (1 - k2), L1 = 1 / ((TAU * fs) ** 2 * C1), R1 = TAU * fs * L1 / S.Q, fa = fs / Math.sqrt(1 - k2);
+    const span = Math.max(2.2 * (fa - fs) / fs, 12 / S.Q), f0 = fs * (1 - span * 0.6), f1 = fs * (1 + span * 1.2);
+    const Y = f => { const om = TAU * f, xr = om * L1 - 1 / (om * C1), den = R1 * R1 + xr * xr; return [R1 / den, om * C0 - xr / den]; };
+    const A = g.narrow ? { x: 58, y: 34, w: w - 80, h: h * 0.5 } : { x: 62, y: 36, w: w * 0.56, h: h - 86 };
+    const pts = []; let mn = 1e9, mx = -1e9; const raw = []; for (let i = 0; i <= 500; i++) { const f = f0 + (f1 - f0) * i / 500, y = Y(f), d = 20 * Math.log10(Math.hypot(y[0], y[1])); raw.push([f, d]); mn = Math.min(mn, d); mx = Math.max(mx, d); }
+    const lo = Math.floor(mn / 10) * 10 - 5, hi = Math.ceil(mx / 10) * 10 + 5, F = g.frame(A, { x0: f0 / 1e6, x1: f1 / 1e6, y0: lo, y1: hi, xt: [fs / 1e6, fa / 1e6], xf: v => fmt(v, v > 300 ? 2 : 3), yt: [lo + 5, (lo + hi) / 2, hi - 5], yf: v => fmt(v, 0), xl: 'frequency (MHz)', title: 'Admittance magnitude |Y| (dB)', ylo: 40 });
+    raw.forEach(r => pts.push([F.X(r[0] / 1e6), F.Y(r[1])])); g.path(pts, C.acc, 2);
+    g.text('resonance fs', F.X(fs / 1e6) + 5, A.y + 14, C.L, 11.5); g.text('anti-resonance fa', F.X(fa / 1e6) + 5, A.y + A.h - 8, C.Ts, 11.5);
+    /* circuit sketch */
+    const bx = g.narrow ? 30 : w * 0.7, by = g.narrow ? h * 0.7 : h * 0.3, bw = g.narrow ? w - 60 : w * 0.25, lw = 1.6, yT = by, yB = by + 70;
+    g.line(bx, yT + 35, bx + 20, yT + 35, C.ink, lw); g.line(bx + 20, yT, bx + 20, yB, C.ink, lw); g.line(bx + bw - 20, yT, bx + bw - 20, yB, C.ink, lw); g.line(bx + bw - 20, yT + 35, bx + bw, yT + 35, C.ink, lw);
+    g.line(bx + 20, yB, bx + bw / 2 - 4, yB, C.ink, lw); g.line(bx + bw / 2 + 4, yB, bx + bw - 20, yB, C.ink, lw); g.line(bx + bw / 2 - 4, yB - 10, bx + bw / 2 - 4, yB + 10, C.ink, 2); g.line(bx + bw / 2 + 4, yB - 10, bx + bw / 2 + 4, yB + 10, C.ink, 2); g.text('C₀: electrode capacitance', bx + bw / 2, yB + 26, C.mute, 11.5, 'center');
+    g.line(bx + 20, yT, bx + bw - 20, yT, C.ink, lw); const seg = (bw - 40) / 3; ['R₁', 'L₁', 'C₁'].forEach((n, i) => { const xx = bx + 20 + seg * i + seg / 2; g.rect(xx - 13, yT - 8, 26, 16, C.panel, C.ink); g.text(n, xx, yT + 4, C.ink, 11, 'center', FM); });
+    g.text('motional branch', bx + bw / 2, yT - 16, C.mute, 11.5, 'center');
+    inst.out('fa', fmt(fa / 1e6, 3) + ' MHz'); inst.out('df', fmt((fa - fs) / 1e3, 1) + ' kHz'); inst.out('r', fmt(C0 / C1, 0)); inst.out('bw', fmt(fs / S.Q / 1e3, 1) + ' kHz'); inst.out('R', fmt(R1, 1) + ' Ω');
+  }
+});
+const SUBS = { st: ['ST-X quartz', 3158, 0.11, 0], ln128: ['128° YX LiNbO₃', 3992, 5.3, 75], lnyz: ['YZ LiNbO₃', 3488, 4.8, 94], lt112: ['X-112°Y LiTaO₃', 3290, 0.75, 18], lt36: ['36° YX LiTaO₃ (leaky SH wave)', 4160, 5.0, 32] };
+scene('designer', {
+  ar: 0.3, arN: 0.6,
+  state: () => ({ f: 433.92, sub: 'st', N: 30, Lg: 100, W: 60, dT: 60 }),
+  draw(g, S, t, inst) {
+    const { w, h } = g, sb = SUBS[S.sub], v = sb[1], K2 = sb[2] / 100, lam = v / (S.f * 1e6), we = lam / 4, Li = S.N * lam, Lg = S.Lg * lam, ap = S.W * lam, tot = 2 * Li + Lg;
+    const x0 = 30, Wp = w - 60, sc = Wp / (tot * 1.06), y0 = h * 0.28, hh = clamp(ap * sc, 26, h * 0.5), xa = x0 + tot * 0.03 * sc;
+    g.rect(x0, y0 - 12, Wp, hh + 24, C.panel, C.line);
+    const idt = xs => { const n = Math.min(S.N * 2, Math.floor(Li * sc / 3)), pw = Li * sc / n; g.rect(xs, y0 - 4, Li * sc, 4, C.acc); g.rect(xs, y0 + hh, Li * sc, 4, C.mute); for (let i = 0; i < n; i++) g.rect(xs + i * pw, i % 2 ? y0 + 6 : y0, Math.max(1, pw * 0.5), hh - 6, i % 2 ? C.mute : C.acc); };
+    idt(xa); idt(xa + (Li + Lg) * sc);
+    const ph = (t * 0.25) % 1, xw = xa + Li * sc + ph * Lg * sc; for (let j = 0; j < 4; j++) g.alpha(0.7 - j * 0.15, () => g.line(xw - j * 7, y0 + 4, xw - j * 7, y0 + hh - 2, C.L, 2));
+    const yb = y0 + hh + 34; g.line(xa, yb, xa + tot * sc, yb, C.ink, 1.2); g.line(xa, yb - 4, xa, yb + 4, C.ink, 1.2); g.line(xa + tot * sc, yb - 4, xa + tot * sc, yb + 4, C.ink, 1.2);
+    g.text(`active length ${fmt(tot * 1e3, 2)} mm · aperture ${fmt(ap * 1e6, 0)} µm`, xa + tot * sc / 2, yb + 16, C.ink, 12, 'center', FM);
+    const nopt = Math.sqrt(Math.PI / (4 * K2)), drift = sb[3] * S.dT * S.f * 1e6 * 1e-6;
+    inst.out('lam', fmt(lam * 1e6, 2) + ' µm'); inst.out('we', fmt(we * 1e6, 2) + ' µm' + (we < 1e-6 ? ' (below 1 µm: needs high-resolution lithography)' : '')); inst.out('li', fmt(Li * 1e6, 0) + ' µm'); inst.out('tau', fmt((Li + Lg) / v * 1e6, 3) + ' µs');
+    inst.out('bw', fmt(0.64 / S.N * S.f, 2) + ' MHz'); inst.out('nopt', fmt(nopt, 0)); inst.out('k2', fmt(sb[2], 2) + ' %'); inst.out('drift', sb[3] ? '−' + fmt(drift / 1e3, 0) + ' kHz' : 'second order only');
+    inst.out('note', S.N > nopt * 1.5 ? `More finger pairs than the ${fmt(nopt, 0)} that best match this coupling: narrower band, and the IDT starts to reflect.` : S.N < nopt * 0.6 ? `Fewer finger pairs than the ${fmt(nopt, 0)} that best match this coupling: wide band but weak transduction, so higher loss.` : 'Finger count is close to the value that balances bandwidth against coupling for this substrate.');
+  }
+});
 classTable(); k2Table();
 boot();
 </script></body></html>
