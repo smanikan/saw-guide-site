@@ -2030,5 +2030,15 @@ scene('tcdcut', { ar: 0.5, arN: 0.9,
     [44.1, 89.4].forEach(m => { g.dot(X(m), Y(0), 4.5, C.acc); }); g.text('zero at 44° and 89°', X(44.1) + 4, Y(0) + 18, C.ink, 11.5); g.dot(X(128), Y(72.2), 4.5, C.L); g.text('128° cut: 72', X(128) + 8, Y(72.2) + 16, C.ink, 11.5);
   } });
 
-classTable(); classCatalogue(); bulkAxes(); cutTable(); k2Table();
+/* ---------- station 4: the 32 classes as one map ---------- */
+function classMap() { const el = document.getElementById('classMap'); if (!el) return; let hs = '', cur = '', nP = 0, nPol = 0, nC = 0;
+  P.CLASSES.forEach((c, i) => { const r = P.invariant(c[2]), v = [0.37, 0.61, 0.83]; let s = [0, 0, 0]; r.G.forEach(g => { for (let a = 0; a < 3; a++) s[a] += g[a][0] * v[0] + g[a][1] * v[1] + g[a][2] * v[2]; }); const polar = Math.hypot(...s) / r.G.length > 1e-6, piezo = r.ne > 0;
+    if (piezo) nP++; if (polar) nPol++; if (r.centro) nC++;
+    if (c[1] !== cur) { if (cur) hs += '</div></div>'; cur = c[1]; hs += `<div class="cm-row"><b>${cur}</b><div class="cm-tiles">`; }
+    hs += `<a class="cm-t${piezo ? ' pz' : ''}${polar ? ' pol' : ''}" href="#class${i + 1}" title="Class ${i + 1}"><span class="cm-n">${ov(c[0])}</span><span class="cm-c">${r.nc} / ${r.ne}</span></a>`; });
+  el.innerHTML = hs + `</div></div><p class="cm-leg"><span class="cm-t pz pol"></span> piezoelectric with a built-in direction (${nPol}) <span class="cm-t pz"></span> piezoelectric (${nP} in total) <span class="cm-t"></span> not piezoelectric (${32 - nP}, of which ${nC} have a centre)</p>`;
+  el.addEventListener('click', e => { const a = e.target.closest('a.cm-t'); if (!a) return; const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return; e.preventDefault(); t.scrollIntoView({ block: 'start' }); t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); });
+}
+
+classTable(); classCatalogue(); classMap(); bulkAxes(); cutTable(); k2Table();
 boot();

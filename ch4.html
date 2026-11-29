@@ -259,20 +259,66 @@
 <details class="q"><summary>Check yourself: a crystal has a mirror plane perpendicular to X. Which entries of [e] survive?</summary><p>Only x flips. Mechanical entries 5 (xz) and 6 (xy) are “−”, the rest “+”. The electrical index is “−” for x and “+” for y, z. Survivors need a product of +: e<sub>x5</sub>, e<sub>x6</sub>, and e<sub>y1</sub>, e<sub>y2</sub>, e<sub>y3</sub>, e<sub>y4</sub>, e<sub>z1</sub>, e<sub>z2</sub>, e<sub>z3</sub>, e<sub>z4</sub>: 10 of 18. Pick class m in the sieve to see the same count (there the mirror is perpendicular to Y, so the letters are permuted).</p></details>
 <details class="q"><summary>Check yourself: silicon has only three stiffness constants, yet waves in it travel at different speeds in different directions. Why?</summary><p>Cubic is not isotropic. An isotropic solid needs c₄₄ = (c₁₁ − c₁₂)/2. For silicon (c₁₁ − c₁₂)/2 = 5.09 but c₄₄ = 7.59, so shear stiffness depends on direction.</p></details>
 <details class="q"><summary>Check yourself: you want to drive a thickness vibration with electrodes on the two faces of a plate. Why is a Z-cut quartz plate useless for this?</summary><p>Electrodes on a Z-cut plate make a field along Z, and the Z row of quartz’s piezoelectric matrix is entirely zero. X-cut and rotated Y-cut plates (AT, BT) put the field where the non-zero entries are.</p></details>
-<h2 id="s22">10. All 32 classes, one by one</h2>
+<h2 id="s22">10. The 32 classes on one page, and how to remember them</h2>
+<div class="plain"><h3 id="s23">In plain words</h3>
+<p>Nobody memorises 32 tables. You remember how to read a class name, seven families, and three rules. Everything else can be worked out from those in a minute.</p></div>
+<h3 id="s24">Step 1. Read the name like a short sentence</h3>
+<div class="tbl"><table>
+<tr><th>Symbol in the name</th><th>What it says</th><th>Picture to keep</th></tr>
+<tr><td>A number: 2, 3, 4, 6</td><td>The crystal looks the same after a half, a third, a quarter or a sixth of a turn about an axis</td><td>A propeller with that many blades</td></tr>
+<tr><td>m</td><td>A mirror plane</td><td>Your left and right hands</td></tr>
+<tr><td>A bar over a number</td><td>Turn, then flip every point through the centre</td><td>A propeller whose blades alternate up and down</td></tr>
+<tr><td>A slash: 2/m, 4/m, 6/m</td><td>A mirror lying across the axis, like a table top across a table leg</td><td>Top and bottom are the same</td></tr>
+<tr><td>Several symbols in a row: 3m, 422, 6mm</td><td>The first is the main axis; the others are mirrors or two-fold axes arranged around it</td><td>The main axis is the pole, the rest are the guy ropes</td></tr>
+</table></div>
+<p>Example: <b>3m</b> is a three-bladed propeller with mirrors that contain the axis. <b>32</b> is the same propeller with two-fold axes sticking out sideways and no mirror. <b>6/mmm</b> is a six-bladed propeller with every mirror it could have.</p>
+<h3 id="s25">Step 2. Seven families, sorted by their biggest axis</h3>
+<div class="tbl"><table>
+<tr><th>Family</th><th>How to recognise it</th><th>Everyday shape</th><th class="num">Classes</th><th class="num">Elastic constants</th></tr>
+<tr><td>Triclinic</td><td>No axis and no mirror at all</td><td>A squashed, leaning box</td><td class="num">2</td><td class="num">21</td></tr>
+<tr><td>Monoclinic</td><td>One two-fold axis or one mirror</td><td>A box leaning one way</td><td class="num">3</td><td class="num">13</td></tr>
+<tr><td>Orthorhombic</td><td>Three two-fold directions at right angles</td><td>A brick</td><td class="num">3</td><td class="num">9</td></tr>
+<tr><td>Tetragonal</td><td>One four-fold axis</td><td>A brick with a square base</td><td class="num">7</td><td class="num">7 or 6</td></tr>
+<tr><td>Trigonal</td><td>One three-fold axis</td><td>A cube pulled along its diagonal</td><td class="num">5</td><td class="num">7 or 6</td></tr>
+<tr><td>Hexagonal</td><td>One six-fold axis</td><td>A pencil</td><td class="num">7</td><td class="num">5</td></tr>
+<tr><td>Cubic</td><td>Four three-fold axes along the cube diagonals</td><td>A die</td><td class="num">5</td><td class="num">3</td></tr>
+</table></div>
+<p>The class counts add up: 2 + 3 + 3 + 7 + 5 + 7 + 5 = 32. The elastic constants fall as the symmetry rises: 21, 13, 9, then 7 or 6, 5, 3. Where two numbers are given, the larger one belongs to the classes whose name is the bare axis with at most a slash-m (4, 4̄, 4/m, 3, 3̄), and the smaller one to the classes with extra symbols after the main axis.</p>
+<h3 id="s26">Step 3. Three rules that replace the 32 tables</h3>
+<ol class="steps">
+<li><b>The stiffness table only cares about the family.</b> It cannot tell a crystal from its mirror image or from its inverted copy, so every class in a family shares the same pattern, with the one exception noted above. Seven patterns cover all 32 classes.</li>
+<li><b>A centre of symmetry kills piezoelectricity.</b> Eleven classes have a centre. You can spot most of them by a slash-m or a triple m in the name: 2/m, mmm, 4/m, 4/mmm, 6/m, 6/mmm, m3, m3m. The other three have a bar: 1̄, 3̄ and 3̄m. One more class, 432, has no centre and is still not piezoelectric. That leaves 32 − 11 − 1 = 20 piezoelectric classes.</li>
+<li><b>Ten classes have a built-in direction.</b> These are the classes with one axis and nothing that could turn that axis upside down: 1, 2, m, 2mm, 3, 3m, 4, 4mm, 6, 6mm. Only they respond to a simple stretch along the axis with a voltage along the same axis, and only they can be pyroelectric or ferroelectric. Poled ceramics and most piezoelectric films behave like 6mm.</li>
+</ol>
+<h3 id="s27">Step 4. The map</h3>
+<p>Every class is one tile. A filled tile is piezoelectric, a tile with a thick ring also has a built-in direction, and an empty tile has a centre of symmetry. The two small numbers are the independent elastic and piezoelectric constants. They are computed on this page, not typed in. Select a tile to jump to its full entry below.</p>
+<div id="classMap"></div>
+<h3 id="s28">Step 5. The five you will actually meet</h3>
+<div class="tbl"><table>
+<tr><th>Class</th><th>Material</th><th>One-line memory hook</th></tr>
+<tr><td><b>32</b></td><td>Quartz, langasite</td><td>Three-fold axis, no mirror. Nothing happens for a field along the axis.</td></tr>
+<tr><td><b>3m</b></td><td>Lithium niobate, lithium tantalate</td><td>Three-fold axis with mirrors. The axis has a direction, so stretching terms appear.</td></tr>
+<tr><td><b>6mm</b></td><td>Zinc oxide, aluminium nitride, poled ceramics</td><td>One special axis, everything sideways is equivalent. Three piezoelectric constants.</td></tr>
+<tr><td><b>m3m</b></td><td>Silicon</td><td>The full cube. Three elastic constants, no piezoelectricity.</td></tr>
+<tr><td><b>4̄3m</b></td><td>Gallium arsenide</td><td>Silicon with two kinds of atom. Same stiffness pattern, one shear piezoelectric constant.</td></tr>
+</table></div>
+<details class="q"><summary>Check yourself: is class 4/m piezoelectric, and how many elastic constants does it have?</summary><p>The slash-m means a mirror across the axis, which together with the four-fold axis gives a centre. So it is not piezoelectric. It is tetragonal with a bare axis, so it has seven elastic constants.</p></details>
+<details class="q"><summary>Check yourself: which family is 6̄m2, and can it be poled?</summary><p>The main axis is six-fold, so it is hexagonal with five elastic constants. It is not among the ten classes with a built-in direction, because the bar means the axis is turned upside down by one of its own operations. It is piezoelectric but cannot be pyroelectric.</p></details>
+<details class="q"><summary>Check yourself: a new film material is reported as class 4mm. What can you say before seeing any data?</summary><p>Tetragonal with extra symbols after the axis: six elastic constants. No slash and no bar: no centre, so it is piezoelectric. One axis with only mirrors containing it: it has a built-in direction, so it has stretch-type constants such as e₃₃ and may be ferroelectric. Barium titanate is the classic example.</p></details>
+<h2 id="s29">11. All 32 classes, one by one</h2>
 <p>Each entry below gives the operations that define the class, the number of independent constants, and the pattern of the three property tables. The patterns are not typed in: they are produced on this page by applying the operations to a general table and keeping what survives, the same sieve as in section 4. A dot is an entry forced to zero. Entries that share a letter are equal, and a minus sign means equal and opposite.</p>
 <p>Two points to keep in mind when reading the patterns. In the trigonal and hexagonal classes the entry c₆₆ has its own letter but is not independent: it equals (c₁₁ − c₁₂)/2. And the [e] table lists stress constants; in the strain-constant table [d] some of the same positions carry an extra factor of two.</p>
 <div id="classCatalogue"></div>
-<h2 id="s23">11. Questions people ask at this point</h2>
-<h3 id="s24">Why only 32 classes? Why no five-fold symmetry?</h3>
+<h2 id="s30">12. Questions people ask at this point</h2>
+<h3 id="s31">Why only 32 classes? Why no five-fold symmetry?</h3>
 <p>Because the pattern has to repeat and fill space without gaps. Only rotations by a half, third, quarter and sixth of a turn are compatible with a repeating lattice. You can tile a floor with rectangles, triangles, squares and hexagons, but not with regular pentagons. Combining the allowed rotations with mirrors and inversion gives exactly 32 possibilities.</p>
-<h3 id="s25">Do I have to memorise the tables?</h3>
+<h3 id="s32">Do I have to memorise the tables?</h3>
 <p>No. Remember the method and three patterns: isotropic (two constants), cubic (three), and the trigonal pattern of quartz and lithium niobate, where c₁₄ couples stretching to shear. Everything else can be looked up or regenerated with the symmetry sieve figure in this station.</p>
-<h3 id="s26">Is a piezoelectric ceramic a crystal?</h3>
+<h3 id="s33">Is a piezoelectric ceramic a crystal?</h3>
 <p>It is made of many small crystals pointing in all directions, so before poling it is isotropic on average and not piezoelectric. Poling gives it one special axis. Its tables then have the same pattern as a hexagonal 6mm crystal such as zinc oxide: five elastic, three piezoelectric and two permittivity constants.</p>
-<h3 id="s27">Why does symmetry matter for a device designer?</h3>
+<h3 id="s34">Why does symmetry matter for a device designer?</h3>
 <p>It tells you in advance which waves can be driven. A zero in the piezoelectric table means a certain strain produces no electric field, so electrodes cannot reach that wave on that cut. Whole families of cuts are ruled in or out before any calculation.</p>
-<h2 id="s28">12. Practice problems with worked solutions</h2>
+<h2 id="s35">13. Practice problems with worked solutions</h2>
 <p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
 <details class="q"><summary>Problem 1. Silicon is cubic with c₁₁ = 16.57, c₁₂ = 6.39 and c₄₄ = 7.96 (×10¹⁰ N/m²). Is it isotropic?</summary><p>An isotropic solid has c₄₄ = (c₁₁ − c₁₂)/2. Here (c₁₁ − c₁₂)/2 = 5.09, not 7.96. The anisotropy ratio 2c₄₄/(c₁₁ − c₁₂) = 1.56; it would be 1 for an isotropic solid. Cubic does not mean isotropic for elastic waves.</p></details>
 <details class="q"><summary>Problem 2. Which of these can be piezoelectric: silicon, gallium arsenide, quartz, table salt, zinc oxide, diamond?</summary><p>Gallium arsenide, quartz and zinc oxide. Silicon, salt and diamond each have a centre of symmetry, which forbids the effect. Gallium arsenide has the same atom positions as silicon but two different atoms, and that difference removes the centre.</p></details>
