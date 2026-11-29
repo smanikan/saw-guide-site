@@ -1893,7 +1893,7 @@ function spInit() {
 }
 
 /* ---------- live viewer count (Supabase Realtime presence). Stays off until both values are filled in. ---------- */
-const LIVE = { url: '', key: '', room: 'saw-course' };
+const LIVE = { url: 'https://zvuabfnqpikbyoydnohh.supabase.co', key: 'sb_publishable_g0KHWZGDwNC_tV2SJr3bbg_ORZV13VS', room: 'saw-course' };
 function liveShow(n) { document.querySelectorAll('.live').forEach(el => { el.hidden = !(n > 0); el.querySelector('span').textContent = n === 1 ? '1 person here now' : n + ' people here now'; }); }
 function liveInit() {
   if (!LIVE.url || !LIVE.key) return;
