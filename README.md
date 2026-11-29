@@ -18,4 +18,4 @@ If you prefer the "Embed code" tab, paste the contents of `google-sites-embed.ht
 after replacing `YOUR-SITE-URL`.
 
 ## Chapter links
-Each chapter has its own address: `#ch0` … `#ch11`, e.g. `.../saw-guide/#ch4`.
+Sections have their own addresses: `#start` (journey map), `#ch0` … `#ch11`, `#exam` (final test). Progress and test scores are stored in the visitor's browser only, e.g. `.../saw-guide/#ch4`.
