@@ -393,6 +393,40 @@ dl.gl dt{font-family:var(--f-display);font-weight:700}
   .rail .pill,.fc-card,.jr-card{transition:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
+
+/* narration */
+.nar{max-width:var(--cw);margin:22px 0 8px;padding:18px 22px;border:1.5px solid var(--ink);border-radius:22px 22px 22px 4px}
+.nar-hd{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.nar-min{font-family:var(--f-display);font-size:14px;color:var(--mute)}
+.nar details{margin-top:10px}.nar summary{cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:14.5px;color:var(--acc)}
+.nar-tx{margin-top:6px}.nar-tx p{font-size:17px;max-width:none}
+.nar-tx span{cursor:pointer;border-radius:4px;transition:background .2s,color .2s}
+.nar-tx span:hover{background:var(--acc-soft)}
+.nar-tx span.now{background:var(--acc);color:var(--bg);box-shadow:0 0 0 3px var(--acc)}
+.eqz{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-right:9px;vertical-align:-1px}
+.eqz i{width:3px;height:100%;background:currentColor;border-radius:1px;transform-origin:50% 100%;transform:scaleY(.35)}
+.eqz i:nth-child(2){transform:scaleY(.9)}.eqz i:nth-child(3){transform:scaleY(.55)}.eqz i:nth-child(4){transform:scaleY(.75)}
+button:hover > .eqz i{animation:eqz .7s ease-in-out infinite alternate}
+button:hover > .eqz i:nth-child(2){animation-delay:-.2s}button:hover > .eqz i:nth-child(3){animation-delay:-.45s}button:hover > .eqz i:nth-child(4){animation-delay:-.1s}
+@keyframes eqz{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.sp-sec{margin-left:14px;vertical-align:middle;border:1.5px solid var(--line);background:none;color:var(--mute);border-radius:999px;padding:3px 12px 3px 10px;font-family:var(--f-display);font-size:13px;font-weight:600;letter-spacing:0;cursor:pointer;transition:border-color .15s,color .15s}
+.sp-sec:hover{border-color:var(--acc);color:var(--acc)}
+.sp-sec .eqz{height:11px;margin-right:6px}
+.spbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;width:min(760px,calc(100vw - 24px));background:var(--ink);color:var(--bg);border-radius:22px;padding:14px 18px 14px;box-shadow:0 12px 40px rgba(16,11,31,.35);font-family:var(--f-display);animation:spin .35s cubic-bezier(.2,.9,.3,1.2)}
+.spbar[hidden]{display:none}
+@keyframes spin{from{opacity:0;transform:translateX(-50%) translateY(30px)}}
+.sp-top{display:flex;align-items:baseline;gap:12px;font-size:14px}.sp-top b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp-top span{opacity:.65;white-space:nowrap}
+.sp-x{margin-left:auto;border:0;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer;padding:0 4px}
+#spCap{font-family:var(--f-body);font-size:18px;line-height:1.45;margin:8px 0 12px;max-width:none;min-height:2.9em}
+.sp-ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:13.5px}
+.spbar .btn{border-color:var(--bg);color:var(--bg);padding:5px 14px}.spbar .btn:hover{background:var(--bg);color:var(--ink)}
+.spbar .btn.primary{background:var(--bg);color:var(--ink);border-color:var(--bg);min-width:74px}
+.spbar label{display:flex;gap:6px;align-items:center;opacity:.9}
+.spbar select{background:transparent;color:inherit;border:1.5px solid color-mix(in srgb,var(--bg) 45%,transparent);border-radius:999px;padding:4px 8px;max-width:150px;font-size:13px}
+.spbar select option{color:#111;background:#fff}
+body.sp-open main{padding-bottom:230px}
+@media (max-width:600px){#spCap{font-size:16px}.sp-sec{margin-left:8px}}
+@media (prefers-reduced-motion:reduce){.spbar,button:hover > .eqz i{animation:none}}
 </style>
 </head>
 <body>
@@ -452,6 +486,7 @@ dl.gl dt{font-family:var(--f-display);font-weight:700}
 <div class="tbl"><table>
 <tr><th>Part</th><th>What to do with it</th></tr>
 <tr><td>In plain words</td><td>Read first. It gives the idea with an everyday comparison.</td></tr>
+<tr><td>Narration</td><td>Press “Listen to the tour” at the top of a station for a spoken, plain-language walk through it. Every section also has its own Listen button.</td></tr>
 <tr><td>Live figures</td><td>Move every slider. They run the real calculation, so what you see is what the physics does.</td></tr>
 <tr><td>Worked examples</td><td>Follow the arithmetic once with a calculator.</td></tr>
 <tr><td>Common mistakes</td><td>Read before the test; most wrong answers come from this list.</td></tr>
@@ -4047,6 +4082,120 @@ scene('hero', {
     const th0 = k * (w * 0.62) - t * 2.2, px = w * 0.62 + 7 * Math.sin(th0), py = y0 - 12 * Math.cos(th0); g.dot(px, py, 5, C.L);
   }
 });
+/* ---------- narration: a spoken tour per station and a listen button per section (browser speech) ---------- */
+const NARR = {
+ch0: ["Welcome to station zero. Nothing here is about crystals yet. This is the small toolbox that every later station uses, so take it slowly.",
+"First, sizes. The waves in this course vibrate millions to billions of times per second, and they are only a few thousandths of a millimetre long. One rule links everything: speed equals frequency times wavelength. If a wave travels at four thousand metres per second and vibrates two hundred million times per second, each wave is twenty micrometres long.",
+"Second, a handy picture. Think of a wave as an arrow that spins like the hand of a clock. The length of the arrow is how strong the wave is. The angle of the arrow is where the wave is in its cycle. That angle is called the phase.",
+"Third, waves add. Two waves in step make a bigger wave. Two waves exactly out of step cancel. Two equal waves running in opposite directions make a standing wave that wobbles in place. Every filter and resonator in this course is built from that one idea.",
+"Fourth, some waves fade as you go deeper into a material. The fading follows a simple rule: every extra bit of depth removes the same fraction of what is left.",
+"Fifth, there are two speeds. Phase velocity is how fast the ripples move. Group velocity is how fast the energy and the signal move. Often they are equal, but not always.",
+"Finally, decibels. A decibel scale turns multiplying into adding. Three decibels down means half the power. Ten decibels down means one tenth. Twenty decibels down means one hundredth.",
+"Now try the live figures below, and move every slider."],
+ch1: ["Station one. What is an acoustic wave in a solid?",
+"Tap one end of a steel rail and the far end feels it a moment later. Nothing travelled along the rail except a disturbance: each small piece of steel pushed its neighbour and then sprang back. That travelling push is an acoustic wave. When it vibrates faster than we can hear, we call it ultrasound, but the physics is the same.",
+"Every wave has four numbers. Amplitude is how far the material moves. Wavelength is the length of one ripple. Frequency is how many ripples pass per second. Speed is how fast the ripples travel.",
+"There are two families. Bulk waves travel through the inside of the solid. In a longitudinal bulk wave the material moves back and forth along the direction of travel. In a shear bulk wave it moves sideways. Surface waves are different: they hug the surface, and almost all their energy stays within about one wavelength of it. That is why we can reach them with electrodes printed on top.",
+"Why are acoustic devices so small? A radio wave travels at the speed of light. An acoustic wave in a crystal travels about one hundred thousand times slower. So at the same frequency, the acoustic wavelength is one hundred thousand times shorter, and a whole filter fits on a chip a few millimetres long.",
+"The reference device of this course is the delay line. One comb of metal fingers turns an electrical signal into a surface wave. The wave crosses the chip. A second comb turns it back into a signal. The spacing of the fingers sets the wavelength, and the wavelength sets the frequency."],
+ch2: ["Station two. The rules the material obeys.",
+"Picture a block of firm jelly. Push on it and it deforms. Let go and it returns. Two words describe this. Stress is how hard the material is being pushed or pulled, per unit of area. Strain is how much it has deformed, as a fraction of its size.",
+"At any point inside a solid there are six independent stresses: three that pull or push straight on, and three that slide one layer over another. There are six matching strains.",
+"Hooke's law says stress is proportional to strain. In a simple spring that is one number. In a crystal, each of the six stresses can depend on each of the six strains, so the single number becomes a table with six rows and six columns. That table is the stiffness matrix. It is the identity card of the material.",
+"Add Newton's law, force equals mass times acceleration, and you get the wave equation. Its message is short: wave speed is the square root of stiffness divided by density. Stiffer means faster. Heavier means slower.",
+"Some crystals have one extra trick, called piezoelectricity. Squeeze them and electric charge appears on their faces. Apply a voltage and they change shape. It works in both directions, and that is how electrodes can launch and detect acoustic waves.",
+"In a piezoelectric crystal the wave carries an electric field along with it. That field pushes back a little, so the crystal behaves as if it were slightly stiffer, and the wave runs slightly faster. Remember that small speed-up. Later it becomes the measure of how strongly electricity and sound are coupled."],
+ch3: ["Station three. Rotations and Euler angles.",
+"Here is the problem this station solves. The tables of constants for a crystal are written along the crystal's own natural axes. But a device is cut from the crystal at some angle, and the wave travels along the device, not along the crystal axes. So we need to rewrite the same material as seen from a turned set of axes.",
+"Start in two dimensions. Turn your head, and an arrow that pointed straight ahead now points partly sideways. The arrow did not change. Only its description changed. For an arrow, one rotation table does the job.",
+"Stress, strain and stiffness are richer objects than arrows. Stress involves a force direction and a surface direction, so the rotation has to be applied twice. Stiffness links stress to strain, so it is applied four times. That sounds heavy, but it packs neatly into one six by six table that does the whole job in a single multiplication.",
+"The result is important. A crystal that has a simple table of constants in its own axes gets a different table, with different zeros, when seen from the device axes. The material is the same. Its behaviour along the device is what changed. This is why the cut matters so much.",
+"Finally, how do we name a cut? With three Euler angles. Turn about the vertical axis. Then tilt about the new sideways axis. Then turn again about the new vertical axis. Any orientation of a wafer and any direction of travel on it can be reached this way. A name such as one hundred and twenty eight degree Y X lithium niobate is shorthand for three such angles."],
+ch4: ["Station four. Crystal symmetry. Many people find this the hardest station, so here is the idea without any mathematics.",
+"A crystal is one small group of atoms, repeated over and over in all directions, like a wallpaper pattern in three dimensions.",
+"A symmetry operation is something you can do to the crystal that leaves it looking exactly the same. Turn it by a third of a circle. Reflect it in a mirror. Flip every point through the centre. If the atoms land on top of identical atoms, that is a symmetry of the crystal.",
+"Only thirty two different combinations of such operations are possible in a crystal. These are the thirty two crystal classes.",
+"Now the key step. If the crystal looks the same after an operation, then its properties must also be the same after that operation. So take the table of constants, apply the operation, and demand that nothing changes. Some entries can only satisfy that demand by being zero. Others are forced to be equal to each other. Symmetry is a sieve that removes numbers.",
+"That is why the tables look the way they do. The most general crystal needs twenty one elastic constants. Quartz needs six. A cubic crystal such as silicon needs three. A material with no preferred direction at all, like glass, needs only two.",
+"One rule is worth memorising. If a crystal has a centre of symmetry, it cannot be piezoelectric. Squeezing it gives no reason for charge to prefer one side over the other. Quartz and lithium niobate have no centre, so they are piezoelectric. Silicon has one, so it is not.",
+"Ceramics such as P Z T are made of many tiny crystals pointing in random directions. They only become piezoelectric after poling: a strong electric field lines up their internal polarisation."],
+ch5: ["Station five. Bulk acoustic waves.",
+"The question is simple. Pick any direction inside a crystal. What waves can travel that way, and how fast?",
+"The answer comes from the Christoffel equation. You feed in the direction and the stiffness table. It hands back a small three by three table. The special directions of that table tell you how the material moves, and the matching numbers give density times speed squared.",
+"There are always three answers. One wave moves the material mostly along the direction of travel. It is the fastest, and we call it quasi-longitudinal. The other two move the material mostly sideways. They are slower, and we call them quasi-shear. The word quasi is there because in a crystal the motion is usually not perfectly along or perfectly across.",
+"Repeat this for every direction and you can draw a slowness curve: one over the speed, plotted against direction. For glass it is a circle. For a crystal it has bumps and dents. The energy of the wave travels perpendicular to this curve, which means it can drift sideways from the direction the ripples point.",
+"In a piezoelectric crystal, the electric field carried by the wave makes the material act stiffer. The wave speeds up. Compare the speed with and without that effect, and you get the coupling coefficient. A large value means the material converts well between electrical and mechanical energy.",
+"Last idea: acoustic impedance, which is density times speed. When a wave meets a boundary between two materials, the mismatch in impedance decides how much bounces back. A solid next to air reflects almost everything. That is exactly how a resonator traps its wave."],
+ch6: ["Station six. Surface acoustic waves. This is the heart of the course.",
+"At a free surface there is nothing above the material to push back. So the surface must be free of stress. No single bulk wave can satisfy that. But a careful mixture of waves that all fade with depth can. That mixture is the Rayleigh wave.",
+"Three facts about it are worth remembering. It is a little slower than the slowest bulk shear wave, typically by about one tenth. Its motion fades away within roughly one wavelength below the surface. And a point on the surface moves in a small ellipse, like a cork on water, but turning the opposite way.",
+"The recipe is the same for any crystal. Guess a speed. Find the waves that fade with depth at that speed. Combine them so the surface conditions are met. Only one speed works, and that is the surface wave speed.",
+"In a piezoelectric crystal the surface can be in two states. Bare, or covered by a thin metal film that shorts out the electric field. The wave is a little slower under metal. That small drop in speed, doubled and divided by the speed, is the coupling coefficient K squared. It tells you how strongly electrodes grip the wave.",
+"Different cuts give very different results. Lithium niobate cuts are fast and have strong coupling, a few percent, but they drift with temperature. S T cut quartz has weak coupling, about one tenth of a percent, but its frequency barely moves with temperature. Choosing a cut is always this kind of trade.",
+"The live solver below finds the speed and the coupling for real crystals as you turn the cut angle. Finally, real electrodes are not ideal. Their weight slows the wave, each finger reflects a little of it, and a narrow beam slowly spreads out as it travels."],
+ch7: ["Station seven. Temperature effects.",
+"Warm a crystal and two things happen. It expands, so the fingers of the electrode comb move slightly apart and the path gets longer. And its stiffness changes, usually dropping, so the wave slows down. Both change the time the wave needs to cross the device, and both shift the frequency.",
+"Two numbers describe this. The temperature coefficient of velocity says how much the speed changes per degree. The temperature coefficient of delay says how much the travel time changes per degree. The delay coefficient is the expansion minus the velocity coefficient. All are counted in parts per million per degree.",
+"To compute them, you take the stiffness, density and expansion at two temperatures, solve for the wave speed twice, and compare. It is the same solver as before, run twice.",
+"The results differ enormously between materials. Lithium niobate drifts by many tens of parts per million per degree. That is a problem for a filter and a gift for a temperature sensor. In S T cut quartz, expansion and slowing almost cancel at room temperature, so the frequency stays put. That is why quartz is the choice for stable resonators.",
+"For a strain sensor this matters a lot. Temperature and strain both shift the frequency, and the device cannot tell them apart on its own. You need a stable cut, a second reference device, or a second wave mode to separate the two."],
+ch8: ["Station eight. Love waves and Lamb waves. Two more guided waves, each with its own use.",
+"A Love wave needs a slow layer on top of a faster substrate. The motion is sideways, in the plane of the surface, and the slow layer traps it the way a glass fibre traps light. A thicker layer or a higher frequency pulls the wave more into the layer and slows it down. So the speed depends on frequency. That is called dispersion. Thick layers can also carry several modes at once.",
+"Why care? Because the surface slides sideways instead of moving up and down. A liquid resting on it is hardly disturbed, so the wave does not leak its energy into the liquid. That makes Love waves the natural choice for sensors that work in water or blood.",
+"A Lamb wave lives in a thin plate with two free surfaces. There are two families. In symmetric modes the plate gets thicker and thinner like a sausage being squeezed. In antisymmetric modes it bends like a flag. Their speeds depend strongly on the plate thickness compared with the wavelength. For a very thin plate the bending mode becomes very slow.",
+"When the plate becomes many wavelengths thick, the two lowest modes merge into Rayleigh waves, one on each face. So the Rayleigh wave is simply the thick plate limit.",
+"The last part looks at a surface next to a liquid. A Rayleigh wave moves the surface up and down, so it pumps sound into the liquid and dies out quickly. A sideways wave does not. That one difference decides which wave you choose for a liquid sensor."],
+ch9: ["Station nine. Real devices, bulk and surface.",
+"Start with the quartz disc resonator. A thin disc with an electrode on each face vibrates in shear through its thickness. It resonates when the thickness equals half a wavelength, so a thinner disc gives a higher frequency. Add a tiny mass to the surface and the frequency drops by a measurable amount. That is the quartz crystal microbalance, which can weigh layers a single molecule thick.",
+"The tuning fork in every quartz watch is a second bulk device. It is cut to vibrate thirty two thousand seven hundred and sixty eight times per second. Halve that number fifteen times and you get exactly one tick per second.",
+"Now the surface wave delay line, used as a filter. Each pair of fingers launches a small wave. At the right frequency, all those small waves add up in step. Away from it, they cancel. More finger pairs means a narrower band of frequencies gets through. So the pattern of fingers is literally a drawing of the filter's response.",
+"A plain comb sends half of its power the wrong way, so a simple delay line always loses a good part of the signal. Much of the art of design is about getting that back.",
+"The one port resonator puts a comb between two long rows of metal strips. Each strip reflects only a little, but hundreds of them, spaced half a wavelength apart, act as a mirror. The wave is trapped between the two mirrors, and the response becomes a very sharp peak. Sharpness is measured by the quality factor Q.",
+"Finally, leaky waves are faster surface waves that slowly lose energy into the crystal. On the right cut the leak is tiny, and their higher speed and coupling make them useful for filters."],
+ch10: ["Station ten. Design and measurement. This is where everything becomes a device on your bench.",
+"Seen from its two terminals, a resonator behaves like a simple circuit. One branch is the plain capacitance of the electrodes. The other branch has a coil, a capacitor and a resistor in a row, and it stands for the moving mass, the springiness and the losses of the vibration. This circuit has two special frequencies, resonance and anti-resonance. The gap between them tells you the coupling. The sharpness tells you the quality factor.",
+"A network analyser measures two things. S one one is how much of your signal bounces back from the device. S two one is how much comes out of the other side. Both are given in decibels. Insertion loss is simply how far S two one sits below zero.",
+"To size a delay line, work in this order. Choose the frequency. Divide the wave speed by it to get the wavelength. Each finger and each gap is a quarter of that wavelength. Choose the number of finger pairs for the bandwidth you want. Choose the overlap of the fingers for the impedance you want. The gap between the two combs sets the delay.",
+"How does a wave become a sensor? Anything that changes the speed of the wave or the length of its path shifts the frequency or the phase. Mass, temperature, strain, a liquid, or a conducting layer on the surface all do that. The design task is to make the device respond to the one you want and ignore the others.",
+"The Smith chart is a map of impedance. The centre is a perfect match. A resonance shows up as a circle on it.",
+"Last, wireless reading. Connect the device to an antenna. A reader sends a short radio pulse. The device stores it as a slow acoustic wave and answers a moment later, after the echoes from the surroundings have died away. No battery is needed."]
+};
+const SP = { q: [], i: 0, tok: 0, on: false, spans: null, title: '' };
+function spClean(t) { const R = [[/μm|µm/g, ' micrometres'], [/m\/s/g, ' metres per second'], [/kg\/m³/g, ' kilograms per cubic metre'], [/ppm\/°C/g, ' parts per million per degree'], [/°C/g, ' degrees Celsius'], [/°/g, ' degrees '], [/K²/g, 'K squared'], [/²/g, ' squared'], [/³/g, ' cubed'], [/√/g, ' square root of '], [/λ/g, ' lambda '], [/ρ/g, ' rho '], [/σ/g, ' sigma '], [/τ/g, ' tau '], [/ε/g, ' epsilon '], [/ω/g, ' omega '], [/θ/g, ' theta '], [/φ|ϕ/g, ' phi '], [/ψ/g, ' psi '], [/γ/g, ' gamma '], [/α/g, ' alpha '], [/β/g, ' beta '], [/π/g, ' pi '], [/Δ/g, ' delta '], [/Ω/g, ' ohms '], [/≈/g, ' is about '], [/×/g, ' times '], [/−/g, ' minus '], [/≥/g, ' at least '], [/≤/g, ' at most '], [/∥/g, ' parallel '], [/⊥/g, ' perpendicular '], [/→/g, ' to '], [/[·∂]/g, ' '], [/\s+/g, ' ']]; R.forEach(([a, b]) => t = t.replace(a, b)); return t.trim(); }
+function spSplit(t) { let a; try { a = t.split(new RegExp('(?<=[.!?:])\\s+(?=[A-Z“"(0-9])')); } catch (e) { a = t.split(/\. /).map((s, i, r) => i < r.length - 1 ? s + '.' : s); } return a.map(s => s.trim()).filter(s => s.length > 1); }
+function spSectionText(h2) { const out = []; let el = h2.nextElementSibling; const take = n => { if (n.matches('figure,.eq,.tbl,details,.quiz,.pager,.map,.nar,.note,table,.calc,dl')) return; if (n.matches('p,li,h3')) { const c = n.cloneNode(true); c.querySelectorAll('.calc,button,sub,sup').forEach(x => { if (x.matches('sub,sup')) x.textContent = ' ' + x.textContent + ' '; else x.remove(); }); let t = c.textContent.trim(); if (t) out.push(/[.!?:]$/.test(t) ? t : t + '.'); } else [...n.children].forEach(take); };
+  while (el && !el.matches('h2,.quiz,.pager')) { take(el); el = el.nextElementSibling; } return out; }
+function spInit() {
+  const synth = window.speechSynthesis, ok = !!(synth && window.SpeechSynthesisUtterance);
+  const bar = document.createElement('div'); bar.className = 'spbar'; bar.hidden = true; bar.innerHTML = `<div class="sp-top"><b id="spTitle"></b><span id="spPos"></span><button class="sp-x" type="button" id="spClose" aria-label="Stop and close narration">×</button></div><p id="spCap" aria-live="off"></p><div class="sp-ctl"><button class="btn" type="button" id="spPrev" aria-label="Previous sentence">Back</button><button class="btn primary" type="button" id="spPlay">Pause</button><button class="btn" type="button" id="spNext" aria-label="Next sentence">Skip</button><label>Speed <select id="spRate"><option value="0.8">Slow</option><option value="0.95">Normal</option><option value="1.15">Fast</option><option value="1.35">Faster</option></select></label><label>Voice <select id="spVoice"></select></label></div>`;
+  document.body.appendChild(bar); const $ = id => document.getElementById(id); let voices = [];
+  const loadVoices = () => { if (!ok) return; const all = synth.getVoices().filter(v => /^en/i.test(v.lang)); if (!all.length) return; const score = v => (/natural|neural|premium|enhanced/i.test(v.name) ? 4 : 0) + (/google|samantha|daniel|karen|aria|jenny|libby|sonia/i.test(v.name) ? 2 : 0) + (/en-GB/i.test(v.lang) ? 1 : 0); voices = all.sort((a, b) => score(b) - score(a));
+    $('spVoice').innerHTML = voices.map((v, i) => `<option value="${i}">${esc(v.name.replace(/Microsoft |Google /, ''))}</option>`).join(''); const k = voices.findIndex(v => v.name === PROG.voice); if (k >= 0) $('spVoice').value = k; };
+  if (ok) { loadVoices(); synth.addEventListener && synth.addEventListener('voiceschanged', loadVoices); }
+  $('spRate').value = PROG.rate || '0.95';
+  const mark = () => { $('spCap').textContent = SP.q[SP.i] || ''; $('spPos').textContent = SP.q.length ? `${Math.min(SP.i + 1, SP.q.length)} of ${SP.q.length}` : ''; $('spPlay').textContent = SP.on ? 'Pause' : 'Play'; if (SP.spans) SP.spans.forEach((s, k) => s.classList.toggle('now', k === SP.i && !bar.hidden)); };
+  const say = () => { const tok = ++SP.tok; synth.cancel(); if (SP.i >= SP.q.length) { SP.on = false; SP.i = 0; mark(); $('spCap').textContent = 'End of the narration.'; return; } SP.on = true; mark();
+    const u = new SpeechSynthesisUtterance(spClean(SP.q[SP.i])); const v = voices[+$('spVoice').value]; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB'; u.rate = +$('spRate').value;
+    u.onend = () => { if (tok === SP.tok && SP.on) { SP.i++; say(); } }; u.onerror = e => { if (tok === SP.tok && e.error !== 'interrupted' && e.error !== 'canceled') { SP.on = false; mark(); } }; SP.u = u; setTimeout(() => { if (tok === SP.tok) synth.speak(u); }, 60); };
+  const stop = () => { SP.tok++; SP.on = false; if (ok) synth.cancel(); };
+  const start = (title, sentences, spans) => { if (SP.spans) SP.spans.forEach(s => s.classList.remove('now')); SP.q = sentences; SP.i = 0; SP.spans = spans || null; $('spTitle').textContent = title; bar.hidden = false; document.body.classList.add('sp-open');
+    if (!ok) { SP.on = false; mark(); $('spCap').textContent = 'This browser cannot speak text. Open the written narration at the top of the station instead.'; return; } say(); };
+  $('spPlay').addEventListener('click', () => { if (!ok) return; if (SP.on) { stop(); mark(); } else say(); });
+  $('spNext').addEventListener('click', () => { if (!ok) return; SP.i = Math.min(SP.i + 1, SP.q.length); say(); });
+  $('spPrev').addEventListener('click', () => { if (!ok) return; SP.i = Math.max(SP.i - 1, 0); say(); });
+  $('spClose').addEventListener('click', () => { stop(); bar.hidden = true; document.body.classList.remove('sp-open'); mark(); });
+  $('spRate').addEventListener('change', () => { PROG.rate = $('spRate').value; saveProg(); if (SP.on) say(); });
+  $('spVoice').addEventListener('change', () => { const v = voices[+$('spVoice').value]; if (v) { PROG.voice = v.name; saveProg(); } if (SP.on) say(); });
+  addEventListener('hashchange', () => { if (!bar.hidden) $('spClose').click(); }); addEventListener('pagehide', stop);
+  Object.keys(NARR).forEach(id => { const sec = document.getElementById(id); if (!sec) return; const lead = sec.querySelector(':scope > .lead') || sec.querySelector(':scope > h1'); if (!lead) return;
+    const paras = NARR[id].map(p => spSplit(p)), flat = [].concat(...paras), mins = Math.max(1, Math.round(flat.join(' ').split(/\s+/).length / 140)); let k = 0;
+    const box = document.createElement('div'); box.className = 'nar'; box.innerHTML = `<div class="nar-hd"><button class="btn primary nar-play" type="button"><span class="eqz" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Listen to the tour of this station</button><span class="nar-min">about ${mins} min, plain language</span></div><details><summary>Read the narration</summary><div class="nar-tx">${paras.map(ps => '<p>' + ps.map(s => `<span data-k="${k++}">${esc(s)}</span>`).join(' ') + '</p>').join('')}</div></details>`;
+    lead.after(box); const spans = [...box.querySelectorAll('span[data-k]')]; const title = 'Station ' + id.slice(2) + ' tour';
+    box.querySelector('.nar-play').addEventListener('click', () => start(title, flat, spans));
+    spans.forEach((s, n) => s.addEventListener('click', () => { start(title, flat, spans); if (ok) { SP.i = n; say(); } }));
+    sec.querySelectorAll(':scope > h2').forEach(h2 => { if (h2.closest('.quiz')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'sp-sec'; b.innerHTML = '<span class="eqz" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Listen'; b.setAttribute('aria-label', 'Listen to this section: ' + h2.textContent); const name = h2.textContent.trim();
+      b.addEventListener('click', () => { const t = spSectionText(h2); start(name, [].concat(...[name + '.'].concat(t).map(spSplit)), null); }); h2.appendChild(b); }); });
+}
 /* ---------- look and motion: hero lattice, page changes, station headers, scroll reveals ---------- */
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function heroInit() {
@@ -4086,7 +4235,7 @@ function navPill() {
   if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: li.offsetLeft - ol.clientWidth / 2 + li.offsetWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' });
 }
 function fxInit() {
-  heroInit(); stationHeads();
+  heroInit(); stationHeads(); if (typeof spInit === 'function') spInit();
   const rd = document.createElement('div'); rd.id = 'rd'; document.body.appendChild(rd);
   const onScroll = () => { const d = document.documentElement, m = d.scrollHeight - innerHeight; rd.style.transform = `scaleX(${m > 40 ? clamp(scrollY / m, 0, 1) : 0})`; };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { onScroll(); navPill(); }); addEventListener('hashchange', () => setTimeout(onScroll, 60));
