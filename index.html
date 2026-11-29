@@ -15,7 +15,7 @@
   --bg:#ffffff; --panel:#ffffff; --stage:#f2f4f6; --ink:#16212c; --mute:#566472; --line:#d3dae1;
   --acc:#0b6d77; --acc-soft:#dff0f1;
   --wL:#c2362b; --wTp:#9a5b13; --wTs:#1f5fcc; --ok:#1d7a46;
-  --logo-l:block; --logo-d:none;
+  --logo-l:block; --logo-d:none; --cw:900px;
   --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -32,8 +32,8 @@
   --wL:#ff7c6c; --wTp:#e2a55a; --wTs:#74acff; --ok:#5fcf8f; --logo-l:none; --logo-d:block; color-scheme:dark; }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
-.wrap{display:grid;grid-template-columns:248px minmax(0,1fr);gap:0;max-width:1240px;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.65}
+.wrap{display:grid;grid-template-columns:248px minmax(0,1fr);gap:0;max-width:1260px;margin:0 auto}
 nav.rail{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:22px 14px 22px 20px;border-right:1px solid var(--line)}
 .rail a.logo{display:block;margin:0 0 16px -6px;padding:0;line-height:0;border:0;border-radius:0;background:none}
 .logo img{width:100%;max-width:214px;height:auto}
@@ -63,12 +63,12 @@ section.ch.on{display:block}
 h1{font-family:var(--f-display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 10px;text-wrap:balance}
 h2{font-family:var(--f-display);font-weight:600;font-size:23px;line-height:1.2;margin:38px 0 8px;text-wrap:balance}
 h3{font-family:var(--f-body);font-weight:600;font-size:16px;margin:20px 0 4px}
-p{margin:8px 0;max-width:68ch}
-.lead{font-size:17.5px;color:var(--ink);max-width:66ch}
+p{margin:8px 0;max-width:var(--cw)}
+.lead{font-size:17.5px;color:var(--ink);max-width:var(--cw)}
 .where{font-size:13px;color:var(--mute);font-family:var(--f-mono)}
-ul,ol.steps{max-width:68ch;padding-left:22px;margin:8px 0}
+ul,ol.steps{max-width:var(--cw);padding-left:22px;margin:8px 0}
 li{margin:4px 0}
-figure.fig{margin:16px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:920px}
+figure.fig{margin:16px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:var(--cw)}
 figure.fig canvas{display:block;width:100%;background:var(--stage);touch-action:pan-y}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);font-size:13.5px}
 .ctl label{display:flex;align-items:center;gap:8px;color:var(--mute)}
@@ -82,38 +82,38 @@ figure.fig canvas{display:block;width:100%;background:var(--stage);touch-action:
 .ro .cell span{font-family:var(--f-mono);font-size:14px;font-variant-numeric:tabular-nums}
 .ro .wide{flex:1 1 100%;font-size:13.5px;color:var(--mute);line-height:1.5}
 figcaption{padding:10px 14px 12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);line-height:1.5}
-.eq{font-family:var(--f-math);font-size:19px;margin:10px 0;padding:8px 14px;border-left:3px solid var(--acc);background:var(--panel);border-radius:0 6px 6px 0;max-width:72ch;overflow-x:auto;line-height:1.7}
+.eq{font-family:var(--f-math);font-size:19px;margin:10px 0;padding:8px 14px;border-left:3px solid var(--acc);background:var(--panel);border-radius:0 6px 6px 0;max-width:var(--cw);overflow-x:auto;line-height:1.7}
 .eq i,.m i{font-style:italic}
 .m{font-family:var(--f-math);font-size:1.06em;white-space:nowrap}
 .eq small{font-family:var(--f-body);font-size:13px;color:var(--mute);margin-left:14px;white-space:normal}
-.key{background:var(--acc-soft);border-radius:8px;padding:12px 16px;margin:18px 0;max-width:72ch}
+.key{background:var(--acc-soft);border-radius:8px;padding:12px 16px;margin:18px 0;max-width:var(--cw)}
 .key h3{margin:0 0 4px;font-size:13px;font-family:var(--f-mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
 .key ul{margin:0}
-.tbl{overflow-x:auto;max-width:920px;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.tbl{overflow-x:auto;max-width:var(--cw);margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th,td.num{white-space:nowrap}
 th{font-weight:600;font-size:12.5px;color:var(--mute)}
 td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
-details.q{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 14px;margin:8px 0;max-width:72ch}
+details.q{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 14px;margin:8px 0;max-width:var(--cw)}
 details.q summary{cursor:pointer;font-weight:500}
 details.q p{color:var(--mute)}
-.map{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;max-width:720px;margin:14px 0}
+.map{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;max-width:var(--cw);margin:14px 0}
 .map .box{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:10px 12px;font-size:14px}
 .map .box b{display:block;font-family:var(--f-mono);font-size:12px;color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
 .map .bridge{display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:var(--f-math);font-size:18px;color:var(--acc);padding:0 4px;text-align:center}
 .map .bridge small{font-family:var(--f-body);font-size:11.5px;color:var(--mute)}
-.plain{border:1px solid var(--line);border-left:3px solid var(--wTp);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 16px;margin:16px 0;max-width:72ch}
+.plain{border:1px solid var(--line);border-left:3px solid var(--wTp);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 16px;margin:16px 0;max-width:var(--cw)}
 .plain h3,.ex h3,.warn h3{margin:0 0 4px;font-size:13px;font-family:var(--f-mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
 .plain h3{color:var(--wTp)}
-.ex{border:1px solid var(--line);border-left:3px solid var(--wTs);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 16px;margin:16px 0;max-width:72ch}
+.ex{border:1px solid var(--line);border-left:3px solid var(--wTs);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 16px;margin:16px 0;max-width:var(--cw)}
 .ex h3{color:var(--wTs)}
 .ex .calc{font-family:var(--f-mono);font-size:13.5px;line-height:1.7;overflow-x:auto;white-space:nowrap;margin:6px 0}
-.warn{border:1px solid var(--line);border-left:3px solid var(--wL);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 16px;margin:16px 0;max-width:72ch}
+.warn{border:1px solid var(--line);border-left:3px solid var(--wL);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 16px;margin:16px 0;max-width:var(--cw)}
 .warn h3{color:var(--wL)}
 .plain p,.ex p,.warn p{margin:6px 0}.warn ul,.plain ul,.ex ul{margin:4px 0}
-dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.gl dd{margin:2px 0 0 0;color:var(--mute)}
+dl.gl{max-width:var(--cw);margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.gl dd{margin:2px 0 0 0;color:var(--mute)}
 
 /* journey and tests */
 .prog{margin:0 0 14px}.prog .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
@@ -121,16 +121,16 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 #toc a[data-st="passed"] .t::after{content:" ✓";color:var(--ok);font-weight:600}
 #toc a[aria-current="true"][data-st="passed"] .t::after{color:var(--panel)}
 #toc a[data-st="open"] .n{color:var(--acc)}
-.hero{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);max-width:920px;margin:0 0 22px}
+.hero{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);max-width:var(--cw);margin:0 0 22px}
 .hero canvas{display:block;width:100%;background:var(--stage)}
 .hero .in{padding:20px clamp(16px,3vw,30px) 22px}
 .hero h1{margin:0 0 8px}.hero .lead{margin:0 0 16px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 .btn.big{font-size:16px;padding:10px 18px;text-decoration:none}
-.facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin:18px 0 6px;max-width:920px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin:18px 0 6px;max-width:var(--cw)}
 .facts div{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 14px;min-width:130px}
 .facts b{display:block;font-family:var(--f-display);font-size:24px;line-height:1.1}.facts span{font-size:12.5px;color:var(--mute)}
-.jr-stage{margin:26px 0 0;max-width:920px}.jr-stage h3{font-family:var(--f-mono);font-weight:500;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);margin:0 0 10px;padding-left:14px;border-left:3px solid var(--acc)}
+.jr-stage{margin:26px 0 0;max-width:var(--cw)}.jr-stage h3{font-family:var(--f-mono);font-weight:500;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);margin:0 0 10px;padding-left:14px;border-left:3px solid var(--acc)}
 .jr-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .jr-card{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;text-decoration:none;color:var(--ink);align-content:start}
 .jr-card:hover{border-color:var(--acc)}
@@ -141,7 +141,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 .jr-m{grid-column:2;font-family:var(--f-mono);font-size:11.5px;color:var(--mute);margin-top:6px}
 .jr-s{grid-column:2;font-size:12.5px;font-weight:500;color:var(--mute)}
 .jr-card[data-st="passed"] .jr-s{color:var(--ok)}.jr-card[data-st="open"] .jr-s{color:var(--acc)}
-.quiz{margin:44px 0 0;padding:20px clamp(14px,2.5vw,24px) 22px;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:0 0 12px 12px;background:var(--panel);max-width:860px}
+.quiz{margin:44px 0 0;padding:20px clamp(14px,2.5vw,24px) 22px;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:0 0 12px 12px;background:var(--panel);max-width:var(--cw)}
 .quiz h2{margin:0 0 4px}.qz-intro{color:var(--mute);font-size:14px;margin:0 0 14px}
 .qz-q{padding:14px 0;border-top:1px solid var(--line)}
 .qz-t{font-weight:500;margin:0 0 10px;display:grid;grid-template-columns:30px 1fr;gap:6px;max-width:none}
@@ -160,8 +160,27 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 .qz-score{font-family:var(--f-display);font-size:22px;font-weight:600;margin:0 0 4px}
 @media (max-width:860px){.prog{display:none}.qz-o,.qz-e{margin-left:0}}
 @media (max-width:600px){.qz-o{grid-template-columns:1fr}}
+
+/* flashcards */
+.fc-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0;max-width:var(--cw)}
+.fc-bar select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 8px;font:inherit;font-size:14.5px}
+.fc-count{font-family:var(--f-mono);font-size:13px;color:var(--mute)}
+.fc-stage{perspective:1400px;max-width:var(--cw)}
+.fc-card{position:relative;width:100%;min-height:290px;border:0;padding:0;background:none;cursor:pointer;display:block;transform-style:preserve-3d;transition:transform .45s;text-align:left;color:inherit;font:inherit}
+.fc-card.flip{transform:rotateX(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px clamp(18px,4vw,40px);display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:auto}
+.fc-face.back{transform:rotateX(180deg);border-color:var(--acc);border-top:4px solid var(--acc)}
+.fc-face .tag2{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}
+.fc-face .big{font-family:var(--f-display);font-weight:600;font-size:clamp(20px,2.6vw,27px);line-height:1.25;text-wrap:balance}
+.fc-face .ans{font-size:19px;font-weight:600;line-height:1.35}
+.fc-face .why{color:var(--mute);font-size:15.5px;line-height:1.5}
+.fc-face .hint{font-size:12.5px;color:var(--mute);margin-top:auto}
+.fc-act{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;max-width:var(--cw)}
+.fc-act .btn{font-size:15px;padding:9px 16px}
+.fc-act .again{border-color:var(--wL)}.fc-act .got{border-color:var(--ok)}
+@media (prefers-reduced-motion:reduce){.fc-card{transition:none}}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}
-.note{font-size:13px;color:var(--mute);max-width:72ch}
+.note{font-size:13px;color:var(--mute);max-width:var(--cw)}
 .ov{text-decoration:overline}
 .credit{margin-top:18px;font-size:11.5px;line-height:1.45;color:var(--mute)}
 .tag{font-family:var(--f-mono);font-size:11.5px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--mute)}
@@ -200,6 +219,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
     <li><a href="#ch9"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
     <li><a href="#ch10"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
     <li><a href="#exam"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="#cards"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
     <li><a href="#ch11"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
   </ol>
   <div class="tools"><button class="btn" id="playBtn" type="button">Pause animations</button></div>
@@ -219,7 +239,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
     <p class="eyebrow">An interactive course</p>
     <h1>Acoustic waves in solids, from first principles to working devices</h1>
     <p class="lead">Eleven stations take you from “what is a wave” to sizing a surface-wave sensor and reading its measurement. Each station explains one idea in plain words, lets you experiment with live figures, and ends with a short test. No background in physics is assumed.</p>
-    <div class="cta"><a class="btn primary big" id="resumeBtn" href="#ch0">Start the journey →</a><span class="note" data-prog-text></span></div>
+    <div class="cta"><a class="btn primary big" id="resumeBtn" href="#ch0">Start the journey →</a><a class="btn big" href="#cards">Flashcards</a><span class="note" data-prog-text></span></div>
   </div>
 </div>
 <div class="facts">
@@ -239,6 +259,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 <tr><td>Worked examples</td><td>Follow the arithmetic once with a calculator.</td></tr>
 <tr><td>Common mistakes</td><td>Read before the test; most wrong answers come from this list.</td></tr>
 <tr><td>Check yourself</td><td>Open questions inside the text. Answer in your head, then click.</td></tr>
+<tr><td>Flashcards</td><td>One deck per station plus the glossary. Use them a day later to check what stayed.</td></tr>
 <tr><td>Station test</td><td>Multiple choice with an explanation after every answer. Retake as often as you like.</td></tr>
 </table></div>
 <h2>What you will be able to do at the end</h2>
@@ -376,6 +397,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 <details class="q"><summary>Check yourself: two equal waves travelling the same way are 120° apart. How big is the sum?</summary><p>2·cos(60°) = 1 times a single wave. The same size as one alone. Set the figure to 120° to see it.</p></details>
 <details class="q"><summary>Check yourself: a filter passes 1 percent of the power. What is that in decibels?</summary><p>10·log₁₀(0.01) = −20 dB.</p></details>
 <div class="quiz" data-quiz="ch0"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch0">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#start">← The journey</a><a class="btn primary" href="#ch1">Next: what acoustic waves are →</a></div>
 </section>
 <section class="ch" id="ch1">
@@ -510,6 +532,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 <details class="q"><summary>Check yourself: why can a Rayleigh wave not be much slower than the bulk shear wave?</summary><p>It is built from an L part and a TV part that both have to decay with depth. That is only possible when the pattern moves slightly slower than the slowest bulk shear wave; in ordinary solids the Rayleigh speed is roughly 87 to 96 percent of the shear speed.</p></details>
 <details class="q"><summary>Check yourself: the main shock of an earthquake shakes the ground sideways. Which wave is that?</summary><p>A Love wave: transverse, polarized in the horizontal plane, guided by the layering of the crust. Rayleigh waves contribute the vertical and along-path motion.</p></details>
 <div class="quiz" data-quiz="ch1"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch1">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch0">← Foundations</a><a class="btn primary" href="#ch2">Next: elasticity and piezoelectricity →</a></div>
 </section>
 <section class="ch" id="ch2">
@@ -673,6 +696,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 <details class="q"><summary>Check yourself: a tabulated shear strain is 0.002 in a 3×3 strain matrix. What goes into the 6×1 column?</summary><p>0.004. The matrix holds ½γ, the column holds γ.</p></details>
 <details class="q"><summary>Check yourself: why does the L wave in the LiTaO₃ example ignore the piezoelectric coupling?</summary><p>For travel along x in that crystal, the strain of the L wave (stretch along x) is not linked by [e] to an electric field along x, so it creates no field that could push back. The transverse waves do create one.</p></details>
 <div class="quiz" data-quiz="ch2"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch2">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch1">← Chapter 1</a><a class="btn primary" href="#ch3">Next: rotations and Euler angles →</a></div>
 </section>
 <section class="ch" id="ch3">
@@ -793,6 +817,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 <details class="q"><summary>Check yourself: which Euler angles give a Y-cut, Z-propagating plate?</summary><p>(0°, −90°, −90°). The −90° tilt points z along Y; the further −90° turn about that normal swings x from X to Z. Select “YZ” in the figure to see it.</p></details>
 <details class="q"><summary>Check yourself: under a 180° turn about Z, which of the six stress entries change sign?</summary><p>Entries 4 and 5 (yz and xz). x and y both flip sign, so anything with exactly one of them flips; xx, yy, zz and xy do not. Set the [M] figure to Z and 180° to confirm.</p></details>
 <div class="quiz" data-quiz="ch3"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch3">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch2">← Chapter 2</a><a class="btn primary" href="#ch4">Next: crystal symmetry →</a></div>
 </section>
 <section class="ch" id="ch4">
@@ -1006,6 +1031,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 <details class="q"><summary>Check yourself: silicon has only three stiffness constants, yet waves in it travel at different speeds in different directions. Why?</summary><p>Cubic is not isotropic. An isotropic solid needs c₄₄ = (c₁₁ − c₁₂)/2. For silicon (c₁₁ − c₁₂)/2 = 5.09 but c₄₄ = 7.59, so shear stiffness depends on direction.</p></details>
 <details class="q"><summary>Check yourself: you want to drive a thickness vibration with electrodes on the two faces of a plate. Why is a Z-cut quartz plate useless for this?</summary><p>Electrodes on a Z-cut plate make a field along Z, and the Z row of quartz’s piezoelectric matrix is entirely zero. X-cut and rotated Y-cut plates (AT, BT) put the field where the non-zero entries are.</p></details>
 <div class="quiz" data-quiz="ch4"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch4">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch3">← Chapter 3</a><a class="btn primary" href="#ch5">Next: bulk acoustic waves →</a></div>
 </section>
 <section class="ch" id="ch5">
@@ -1151,6 +1177,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 </ul></div>
 <details class="q"><summary>Check yourself: a transducer launches a beam along a direction where the Poynting angle is 6°. Where does the energy arrive after 10 mm?</summary><p>About 10 mm × tan 6° ≈ 1.05 mm to the side of where the wave vector points. A receiver placed straight ahead would miss part of the beam, which is why cuts with zero Poynting angle are preferred.</p></details>
 <div class="quiz" data-quiz="ch5"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch5">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch4">← Chapter 4</a><a class="btn primary" href="#ch6">Next: surface acoustic waves →</a></div>
 </section>
 <section class="ch" id="ch6">
@@ -1347,6 +1374,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 </ul></div>
 <details class="q"><summary>Check yourself: on which of these would an IDT fail to excite the Rayleigh wave, YX ZnO or YZ LiNbO₃?</summary><p>YX ZnO. There the Rayleigh wave carries no potential, so electrodes on the surface cannot drive it; they drive the Bleustein–Gulyaev wave instead. On YZ LiNbO₃ it is the Rayleigh wave that is piezoelectrically coupled.</p></details>
 <div class="quiz" data-quiz="ch6"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch6">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch5">← Chapter 5</a><a class="btn primary" href="#ch7">Next: temperature effects →</a></div>
 </section>
 <section class="ch" id="ch7">
@@ -1413,6 +1441,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 </ul></div>
 <details class="q"><summary>Check yourself: a delay line on LiNbO₃ with TCD = 75 ppm/°C runs at 200 MHz. How far does it move for a 40 °C rise?</summary><p>Δf/f = −75 × 40 = −3000 ppm, so −0.6 MHz. Set the temperature to 65 °C with the first preset to see the same number.</p></details>
 <div class="quiz" data-quiz="ch7"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch7">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch6">← Chapter 6</a><a class="btn primary" href="#ch8">Next: Love and Lamb waves →</a></div>
 </section>
 <section class="ch" id="ch8">
@@ -1516,6 +1545,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 </ul></div>
 <details class="q"><summary>Check yourself: you deposit a layer in which shear waves are faster than in the substrate. Do you get a Love wave?</summary><p>No. Trapping needs the layer to be the slow medium, in the same way that light is guided only in the region of higher refractive index. With a fast layer the energy escapes into the substrate.</p></details>
 <div class="quiz" data-quiz="ch8"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch8">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch7">← Chapter 7</a><a class="btn primary" href="#ch9">Next: BAW and SAW devices →</a></div>
 </section>
 <section class="ch" id="ch9">
@@ -1647,6 +1677,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 <h2>Where to go after the last page</h2>
 <p>The fastest way to make this stick is to reproduce one number per chapter yourself, in MATLAB or Octave: the LiNbO₃ bulk speeds of Chapter 5, the isotropic Rayleigh speed 2997.8 m/s, and the Love and Lamb speeds of Chapter 8. The live figures on this page do exactly those calculations, so you can check your code against them.</p>
 <div class="quiz" data-quiz="ch9"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch9">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch8">← Chapter 8</a><a class="btn primary" href="#ch10">Next: design and measurement →</a></div>
 </section>
 <section class="ch" id="ch10">
@@ -1890,6 +1921,7 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 <details class="q"><summary>Check yourself: the passband ripple of a delay line repeats every 1 MHz. Which path causes it if the acoustic delay is 0.5 µs?</summary><p>Triple transit gives a period of 1/(2τ) = 1 MHz; feedthrough would give 1/τ = 2 MHz. So it is the triple-transit echo.</p></details>
 <details class="q"><summary>Check yourself: you need to weigh a protein layer under water. Rayleigh or Love wave?</summary><p>Love wave. Its motion is parallel to the surface, so it does not radiate sound into the water, and its energy is concentrated in the guiding layer right where the protein binds.</p></details>
 <div class="quiz" data-quiz="ch10"></div>
+<p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch10">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch9">← Chapter 9</a><a class="btn primary" href="#exam">Final test →</a></div>
 </section>
 <section class="ch" id="exam">
@@ -1898,6 +1930,30 @@ dl.gl{max-width:76ch;margin:10px 0}dl.gl dt{font-weight:600;margin-top:10px}dl.g
 <p class="lead">Twenty-five questions drawn at random from all eleven stations, at least one from each. Seventy percent passes. Every retake draws a new set.</p>
 <div class="quiz" data-quiz="exam" style="margin-top:20px"></div>
 <div class="pager"><a class="btn" href="#start">← The journey</a><a class="btn" href="#ch11">Glossary and symbols</a></div>
+</section>
+<section class="ch" id="cards">
+<p class="eyebrow">Review</p>
+<h1>Flashcards</h1>
+<p class="lead">Short question on the front, answer and reason on the back. Pick a station or the glossary, flip each card, and sort it into “got it” or “again”. Cards marked “again” come back until you know them.</p>
+<div class="fc-bar">
+  <label for="fcDeck">Deck</label>
+  <select id="fcDeck"></select>
+  <button class="btn" type="button" id="fcShuffle">Shuffle</button>
+  <button class="btn" type="button" id="fcReset">Forget what I marked in this deck</button>
+  <span class="fc-count" id="fcCount"></span>
+</div>
+<div class="fc-stage"><button type="button" class="fc-card" id="fcCard" aria-label="Flashcard. Activate to flip.">
+  <span class="fc-face front"><span class="tag2" id="fcTag"></span><span class="big" id="fcFront"></span><span class="hint">Click, tap or press Space to turn the card</span></span>
+  <span class="fc-face back"><span class="tag2">Answer</span><span class="ans" id="fcAns"></span><span class="why" id="fcWhy"></span></span>
+</button></div>
+<div class="fc-act">
+  <button class="btn" type="button" id="fcPrev">← Back</button>
+  <button class="btn again" type="button" id="fcAgain">Again</button>
+  <button class="btn got" type="button" id="fcGot">Got it</button>
+  <button class="btn" type="button" id="fcNext">Skip →</button>
+</div>
+<p class="note">Keys: Space turns the card, 1 marks “again”, 2 marks “got it”, arrow keys move. What you mark is kept in this browser only.</p>
+<div class="pager"><a class="btn" href="#start">← The journey</a><a class="btn" href="#exam">Final test</a></div>
 </section>
 <section class="ch" id="ch11">
 <p class="eyebrow">Reference</p>
@@ -2405,7 +2461,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 function route() {
-  let id = (location.hash || '#start').slice(1); if (!document.getElementById(id) || !/^(start|exam|ch\d+)$/.test(id)) id = 'start';
+  let id = (location.hash || '#start').slice(1); if (!document.getElementById(id) || !/^(start|exam|cards|ch\d+)$/.test(id)) id = 'start';
   document.querySelectorAll('section.ch').forEach(s => s.classList.toggle('on', s.id === id));
   document.querySelectorAll('#toc a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'));
   window.scrollTo(0, 0); if (typeof journeyVisit === 'function') journeyVisit(id);
@@ -3747,10 +3803,37 @@ function paintProgress() {
     map.innerHTML = hs; }
   const go = document.getElementById('resumeBtn'); if (go) { const order = ids, next = order.find(i => stationState(i) !== 'passed') || 'exam', started = Object.keys(PROG.seen).length > 0; go.href = '#' + (started ? (PROG.last && stationState(PROG.last) !== 'passed' ? PROG.last : next) : 'ch0'); go.textContent = started ? 'Continue the journey →' : 'Start the journey →'; }
 }
+/* ---------- flashcards ---------- */
+const FC = { deck: 'ch0', order: [], i: 0 };
+function fcDecks() { const d = {}; STAGES.forEach(([, st]) => st.forEach(([id, t]) => { d[id] = { name: `Station ${id.slice(2)}: ${t}`, cards: QUIZ[id].map((q, k) => ({ key: id + '.' + k, tag: `Station ${id.slice(2)}`, front: q[0], ans: q[1][0], why: q[2] })) }; }));
+  const gl = []; document.querySelectorAll('#ch11 dl.gl dt').forEach((dt, k) => { const dd = dt.nextElementSibling; gl.push({ key: 'g.' + dt.textContent, tag: 'Glossary', front: 'What is meant by: ' + dt.textContent + '?', ans: dt.textContent, why: dd ? dd.textContent : '' }); });
+  d.gloss = { name: 'Glossary: ' + gl.length + ' terms', cards: gl }; const all = []; Object.keys(d).forEach(k => { if (k !== 'gloss') all.push(...d[k].cards); }); d.all = { name: 'All stations: ' + all.length + ' cards', cards: all }; return d; }
+function fcInit() {
+  const sel = document.getElementById('fcDeck'); if (!sel) return; const D = fcDecks(), card = document.getElementById('fcCard'); PROG.known = PROG.known || {};
+  sel.innerHTML = Object.keys(D).map(k => `<option value="${k}">${esc(D[k].name)}</option>`).join('');
+  const known = c => !!PROG.known[c.key];
+  const build = shuf => { const cs = D[FC.deck].cards, idx = cs.map((_, i) => i), pend = idx.filter(i => !known(cs[i])), done = idx.filter(i => known(cs[i])); FC.order = (shuf ? shuffle(pend) : pend).concat(done); FC.i = 0; show(); };
+  const show = () => { const cs = D[FC.deck].cards, c = cs[FC.order[FC.i]]; card.classList.remove('flip'); if (!c) return;
+    document.getElementById('fcTag').textContent = c.tag + (known(c) ? ' · marked “got it”' : ''); document.getElementById('fcFront').textContent = c.front; document.getElementById('fcAns').textContent = c.ans; document.getElementById('fcWhy').textContent = c.why;
+    const k = cs.filter(known).length; document.getElementById('fcCount').textContent = `card ${FC.i + 1} of ${cs.length} · ${k} known` + (k === cs.length ? ' · deck complete' : ''); };
+  const step = d => { const n = D[FC.deck].cards.length; FC.i = (FC.i + d + n) % n; show(); };
+  const mark = v => { const c = D[FC.deck].cards[FC.order[FC.i]]; if (!c) return; if (v) PROG.known[c.key] = 1; else { delete PROG.known[c.key]; FC.order.push(FC.order.splice(FC.i, 1)[0]); FC.i--; } saveProg(); step(1); };
+  sel.addEventListener('change', () => { FC.deck = sel.value; PROG.deck = FC.deck; saveProg(); build(false); });
+  card.addEventListener('click', () => card.classList.toggle('flip'));
+  document.getElementById('fcNext').addEventListener('click', () => step(1)); document.getElementById('fcPrev').addEventListener('click', () => step(-1));
+  document.getElementById('fcGot').addEventListener('click', () => mark(true)); document.getElementById('fcAgain').addEventListener('click', () => mark(false));
+  document.getElementById('fcShuffle').addEventListener('click', () => build(true));
+  document.getElementById('fcReset').addEventListener('click', () => { D[FC.deck].cards.forEach(c => delete PROG.known[c.key]); saveProg(); build(false); });
+  document.addEventListener('keydown', e => { const sec = document.getElementById('cards'); if (!sec.classList.contains('on') || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.key === ' ') { e.preventDefault(); if (e.target !== card) card.classList.toggle('flip'); } else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === '1') mark(false); else if (e.key === '2') mark(true); });
+  FC.open = id => { FC.deck = D[id] ? id : 'ch0'; sel.value = FC.deck; build(false); };
+  FC.open(PROG.deck && D[PROG.deck] ? PROG.deck : 'ch0');
+  document.querySelectorAll('[data-cards]').forEach(b => b.addEventListener('click', () => { PROG.deck = b.dataset.cards; saveProg(); FC.open(PROG.deck); location.hash = '#cards'; }));
+}
 function journeyInit() {
   document.querySelectorAll('[data-quiz]').forEach(h => { const id = h.dataset.quiz; if (id === 'exam') renderQuiz(h, 'exam', examSet(), 'Final test'); else if (QUIZ[id]) renderQuiz(h, id, QUIZ[id], 'Station test'); });
   const rb = document.getElementById('resetBtn'); if (rb) rb.addEventListener('click', () => { if (rb.dataset.arm) { PROG = { seen: {}, best: {}, last: null, exam: null }; saveProg(); paintProgress(); rb.textContent = 'Progress cleared'; delete rb.dataset.arm; } else { rb.dataset.arm = '1'; rb.textContent = 'Click again to clear all progress'; } });
-  paintProgress();
+  fcInit(); paintProgress();
 }
 function journeyVisit(id) { if (QUIZ[id]) { PROG.seen[id] = 1; PROG.last = id; saveProg(); } paintProgress(); }
 scene('hero', {
