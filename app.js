@@ -1894,7 +1894,7 @@ function spInit() {
 
 /* ---------- Supabase: one shared client for the live viewer count and for sign-in ---------- */
 const LIVE = { url: 'https://zvuabfnqpikbyoydnohh.supabase.co', key: 'sb_publishable_g0KHWZGDwNC_tV2SJr3bbg_ORZV13VS', room: 'saw-course' };
-const AUTH = { gate: false, gated: /^(ch([1-9]|10)|exam)$/, store: 'sawcourse.auth' };   // switch the gate flag on once sign-in is confirmed working
+const AUTH = { gate: true, gated: /^(ch([1-9]|10)|exam)$/, store: 'sawcourse.auth' };   // switch the gate flag on once sign-in is confirmed working
 let _sb = null;
 function sb() { return _sb || (_sb = import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({ createClient }) => createClient(LIVE.url, LIVE.key, { auth: { storageKey: AUTH.store, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }))); }
 function liveShow(n) { document.querySelectorAll('.live').forEach(el => { el.hidden = !(n > 0); el.querySelector('span').textContent = n === 1 ? '1 person here now' : n + ' people here now'; }); }
