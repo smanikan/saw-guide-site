@@ -1892,6 +1892,22 @@ function spInit() {
       b.addEventListener('click', () => { const t = spSectionText(h2); start(name, [].concat(...[name + '.'].concat(t).map(spSplit)), null); }); h2.appendChild(b); }); });
 }
 
+/* ---------- live viewer count (Supabase Realtime presence). Stays off until both values are filled in. ---------- */
+const LIVE = { url: '', key: '', room: 'saw-course' };
+function liveShow(n) { document.querySelectorAll('.live').forEach(el => { el.hidden = !(n > 0); el.querySelector('span').textContent = n === 1 ? '1 person here now' : n + ' people here now'; }); }
+function liveInit() {
+  if (!LIVE.url || !LIVE.key) return;
+  const mk = () => { const p = document.createElement('p'); p.className = 'live'; p.hidden = true; p.innerHTML = '<i aria-hidden="true"></i><span></span>'; p.setAttribute('aria-live', 'off'); return p; };
+  const prog = document.querySelector('.rail .prog'); if (prog) prog.after(mk());
+  const top = document.querySelector('header.top [data-find]'); if (top) top.before(mk());
+  let id = ''; try { id = sessionStorage.getItem('sawcourse.vid') || ''; if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('sawcourse.vid', id); } } catch (e) { id = Math.random().toString(36).slice(2); }
+  import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({ createClient }) => {
+    const ch = createClient(LIVE.url, LIVE.key).channel(LIVE.room, { config: { presence: { key: id } } });
+    ch.on('presence', { event: 'sync' }, () => liveShow(Object.keys(ch.presenceState()).length))
+      .subscribe(async status => { if (status === 'SUBSCRIBED') await ch.track({ at: new Date().toISOString() }); });
+  }).catch(() => { });
+}
+
 /* ---------- look and motion: hero lattice, page changes, station headers, scroll reveals ---------- */
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function heroInit() {
@@ -1957,7 +1973,7 @@ function findInit() {
   if (location.hash.length > 1) setTimeout(() => hit(decodeURIComponent(location.hash.slice(1))), 500);
 }
 function fxInit() {
-  heroInit(); stationHeads(); if (typeof spInit === 'function') spInit(); themeInit(); findInit();
+  heroInit(); stationHeads(); if (typeof spInit === 'function') spInit(); themeInit(); findInit(); liveInit();
   const rd = document.createElement('div'); rd.id = 'rd'; document.body.appendChild(rd);
   const onScroll = () => { const d = document.documentElement, m = d.scrollHeight - innerHeight; rd.style.transform = `scaleX(${m > 40 ? clamp(scrollY / m, 0, 1) : 0})`; };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { onScroll(); navPill(); }); addEventListener('hashchange', () => setTimeout(onScroll, 60));
