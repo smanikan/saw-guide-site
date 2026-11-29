@@ -37,6 +37,7 @@
     <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
     <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
     <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+    <li><a href="ch12.html"><span class="n">ƒ</span><span class="t">How the solvers work</span></a></li>
   </ol>
   <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
   <div class="legend">
@@ -190,16 +191,28 @@
 <li>LiNbO₃ reaches K²<sub>BAW</sub> near 30 percent; quartz, langasite and GaAs are weak couplers.</li>
 </ul></div>
 <details class="q"><summary>Check yourself: a transducer launches a beam along a direction where the Poynting angle is 6°. Where does the energy arrive after 10 mm?</summary><p>About 10 mm × tan 6° ≈ 1.05 mm to the side of where the wave vector points. A receiver placed straight ahead would miss part of the beam, which is why cuts with zero Poynting angle are preferred.</p></details>
-<h2 id="s17">Questions people ask at this point</h2>
-<h3 id="s18">Why exactly three bulk waves?</h3>
+<h2 id="s17">Bulk waves along the main axes of eight crystals</h2>
+<p>The table is computed on this page with the stiffened Christoffel equation, so it always agrees with the live figures. It gives the three speeds along each crystal axis and the largest coupling among the three waves in that direction.</p>
+<div class="tbl" id="bulkAxes"></div>
+<h3 id="s18">How to read it</h3>
+<ul>
+<li><b>Two equal slow speeds</b> mean the direction is a symmetry axis of order three or higher, around which every sideways direction is equivalent. This happens along Z in the trigonal and hexagonal crystals and along every cube edge.</li>
+<li><b>Coupling “none”</b> means no wave in that direction creates an electric field along its own path, so parallel-plate electrodes across that direction cannot drive it. Quartz along Z is the standard example.</li>
+<li><b>Silicon and gallium arsenide</b> have the same pattern of speeds because they share the cubic stiffness pattern. Gallium arsenide shows no coupling along the cube edges either: its single piezoelectric constant acts only for directions away from them, with the largest effect along the face and body diagonals.</li>
+<li><b>The spread between X, Y and Z</b> in one crystal is its anisotropy. In quartz the fastest wave changes by about ten percent between axes; in zinc oxide by only a few percent.</li>
+</ul>
+<h3 id="s19">From speeds to a device choice</h3>
+<p>A thickness-mode resonator is built on the direction and wave that give the coupling it needs. A zinc oxide or aluminium nitride film grown with its Z axis out of the plane uses the longitudinal wave along Z, which is strongly coupled. A quartz plate uses a rotated cut instead, because along the plain axes its coupled waves are either weak or temperature sensitive. The same table explains why lithium niobate plates cut across X are used when the strongest shear coupling is wanted.</p>
+<h2 id="s20">Questions people ask at this point</h2>
+<h3 id="s21">Why exactly three bulk waves?</h3>
 <p>A point in a solid can move in three independent directions, so there are three independent ways to vibrate for each direction of travel. In a liquid, which cannot resist shear, two of them disappear and only the longitudinal wave is left.</p>
-<h3 id="s19">What does “quasi” mean in quasi-longitudinal?</h3>
+<h3 id="s22">What does “quasi” mean in quasi-longitudinal?</h3>
 <p>In an isotropic solid the motion is exactly along the direction of travel or exactly across it. In a crystal, the stiffness pulls the motion a few degrees away from those ideal directions, except along special symmetry directions. The waves are named for what they mostly are. Along a symmetry axis the “quasi” disappears and the modes are called pure.</p>
-<h3 id="s20">If the energy does not travel along the wave vector, where does my beam go?</h3>
+<h3 id="s23">If the energy does not travel along the wave vector, where does my beam go?</h3>
 <p>It walks off sideways at the power flow angle, which can be several degrees. On a slowness curve, the energy direction is the perpendicular to the curve at your point. Where the curve is locally a circle, the two directions coincide. Device designers pick such directions so the beam hits the second transducer.</p>
-<h3 id="s21">Is a large K always better?</h3>
+<h3 id="s24">Is a large K always better?</h3>
 <p>For wide-band filters and strong sensors, yes. For narrow, stable resonators, no: strongly coupled materials tend to drift with temperature and their electrodes reflect the wave strongly. The right K is the one that matches the bandwidth you need.</p>
-<h2 id="s22">Practice problems with worked solutions</h2>
+<h2 id="s25">Practice problems with worked solutions</h2>
 <p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
 <details class="q"><summary>Problem 1. Silicon has c₁₁ = 16.57, c₁₂ = 6.39, c₄₄ = 7.95 (×10¹⁰ N/m²) and ρ = 2329 kg/m³. Find the bulk speeds along the cube edge [100].</summary><p>Along a cube edge the Christoffel table is already diagonal. v_L = √(c₁₁/ρ) = 8,434.8 m/s. Both shear waves have v_T = √(c₄₄/ρ) = 5,842.5 m/s.</p></details>
 <details class="q"><summary>Problem 2. Same crystal, along the face diagonal [110]. Find the three speeds.</summary><p>v_L = √((c₁₁ + c₁₂ + 2c₄₄)/(2ρ)) = 9,133.8 m/s. Shear moving along z: √(c₄₄/ρ) = 5,842.5 m/s. Shear moving in the face: √((c₁₁ − c₁₂)/(2ρ)) = 4,674.9 m/s. The two shear waves now have different speeds, and the longitudinal wave is faster than along [100]. This is anisotropy in numbers.</p></details>

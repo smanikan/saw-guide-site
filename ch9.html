@@ -37,6 +37,7 @@
     <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
     <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
     <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+    <li><a href="ch12.html"><span class="n">ƒ</span><span class="t">How the solvers work</span></a></li>
   </ol>
   <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
   <div class="legend">
@@ -176,16 +177,47 @@
 </ul></div>
 <h2 id="s18">Where to go after the last page</h2>
 <p>The fastest way to make this stick is to reproduce one number per chapter yourself, in MATLAB or Octave: the LiNbO₃ bulk speeds of Chapter 5, the isotropic Rayleigh speed 2997.8 m/s, and the Love and Lamb speeds of Chapter 8. The live figures on this page do exactly those calculations, so you can check your code against them.</p>
-<h2 id="s19">Questions people ask at this point</h2>
-<h3 id="s20">Why is quartz used for clocks when it couples so weakly?</h3>
+<h2 id="s19">Four designs worked from start to finish</h2>
+<p>Each case starts from a requirement and ends with dimensions. The numbers use the speeds computed in this course; values marked “assumed” are typical figures that a real design would replace with measured ones.</p>
+<h3 id="s20">Case 1. A 10 MHz quartz microbalance</h3>
+<ul>
+<li><b>Thickness.</b> The shear wave across an AT-cut plate travels at about 3320 m/s. Half a wavelength must fit: 3320 / (2 × 10⁷) = 166 µm.</li>
+<li><b>Sensitivity.</b> Added mass acts like extra thickness. The frequency falls by 226 Hz for each microgram per square centimetre.</li>
+<li><b>Limit.</b> The relation holds for thin, rigid layers up to about two percent of the plate mass. A soft or liquid layer does not move as one piece with the surface and gives a smaller shift together with extra damping.</li>
+<li><b>Why AT.</b> The cut angle is chosen so that the frequency against temperature curve is nearly flat around room temperature.</li>
+</ul>
+<h3 id="s21">Case 2. A 32.768 kHz tuning fork</h3>
+<ul>
+<li><b>Model.</b> Each prong is a bar clamped at one end. Its lowest bending frequency is 0.56 × (thickness / length²) × √(E / 12ρ).</li>
+<li><b>Numbers.</b> With E = 78 GPa (assumed), ρ = 2650 kg/m³ and a prong 0.25 mm thick, the length comes out at 2.59 mm.</li>
+<li><b>Why a fork.</b> The two prongs move in opposite directions, so the forces at the base cancel and almost no energy leaks into the mount. That gives the high quality factor a clock needs.</li>
+<li><b>Why this frequency.</b> 32,768 is two to the power fifteen. Fifteen divide-by-two stages give one pulse per second.</li>
+</ul>
+<h3 id="s22">Case 3. A 200 MHz delay-line filter on 128° YX lithium niobate</h3>
+<ul>
+<li><b>Period.</b> Speed 3994.8 m/s gives a wavelength of 19.97 µm and a finger width of 4.99 µm.</li>
+<li><b>Bandwidth.</b> With 25 finger pairs the first nulls are 2 × 200 / 25 = 16 MHz apart and the 3 dB width is about 0.885 × 200 / 25 = 7.1 MHz.</li>
+<li><b>Aperture.</b> An overlap of 50 wavelengths, 1.00 mm, keeps the beam parallel for 50² = 2500 wavelengths, about 50 mm, far longer than the chip.</li>
+<li><b>Echo.</b> Part of the wave is re-launched by the output comb, reflects at the input comb and arrives a second time after three transits. For plain combs it lies about twice the insertion loss plus 6 dB below the main signal. At 15 dB insertion loss the echo is 36 dB down. Lowering the loss by better matching raises the echo, which is the classic trade-off of this filter type.</li>
+</ul>
+<h3 id="s23">Case 4. A 433.92 MHz one-port resonator on ST quartz</h3>
+<ul>
+<li><b>Period.</b> Speed 3158.5 m/s gives a wavelength of 7.279 µm. Fingers and reflector strips are 1.82 µm wide, at a pitch of half a wavelength.</li>
+<li><b>Mirrors.</b> Take a reflection of 1 percent per strip (assumed; it depends on metal thickness). A grating of N strips reflects tanh(N × 0.01) of the amplitude. For 99 percent, N = 265 strips, which is 0.96 mm per mirror.</li>
+<li><b>Effective cavity.</b> The wave turns round inside the mirror, on average a quarter wavelength divided by the strip reflection deep: 182 µm on each side. The cavity is therefore much longer than the gap between the mirrors, which is one reason the quality factor is high.</li>
+<li><b>Stop band.</b> The mirrors only work within a fractional band of about 2 × 0.01 / π = 0.64 percent, which is 2.8 MHz. The comb must radiate inside that band, so comb and mirrors share the same pitch to within a fraction of a percent.</li>
+<li><b>Temperature.</b> On this cut the first-order drift is zero near room temperature and the remainder is the parabola of station 7.</li>
+</ul>
+<h2 id="s24">Questions people ask at this point</h2>
+<h3 id="s25">Why is quartz used for clocks when it couples so weakly?</h3>
 <p>A clock needs stability, not bandwidth. Quartz has very low internal loss, so its resonance is extremely sharp, and it has cuts whose frequency barely changes with temperature. Weak coupling is no handicap when only one frequency is wanted.</p>
-<h3 id="s21">Why does a plain delay line lose at least 6 dB?</h3>
+<h3 id="s26">Why does a plain delay line lose at least 6 dB?</h3>
 <p>A simple comb launches waves equally to the left and to the right, so half the power leaves in the wrong direction: 3 dB. The receiving comb, by the same symmetry, can pick up at most half of what arrives: another 3 dB. Transducers that favour one direction recover most of this.</p>
-<h3 id="s22">Delay line or resonator for a sensor?</h3>
+<h3 id="s27">Delay line or resonator for a sensor?</h3>
 <p>A delay line has a long open path, which is good for coatings, liquids and for measuring phase, but it is lossy. A resonator is compact, has low loss and a sharp peak, which is good for wireless reading of frequency, but offers little free surface. Strain and temperature sensors usually use resonators; chemical and biological sensors usually use delay lines.</p>
-<h3 id="s23">What limits how high in frequency a surface-wave device can go?</h3>
+<h3 id="s28">What limits how high in frequency a surface-wave device can go?</h3>
 <p>The finger width, which is a quarter of the wavelength. At 2.5 GHz on a fast substrate it is about 0.4 µm. Beyond that, electrode resistance and lithography cost rise quickly, and bulk-wave thin-film resonators, whose frequency is set by a film thickness instead of a line width, take over.</p>
-<h2 id="s24">Practice problems with worked solutions</h2>
+<h2 id="s29">Practice problems with worked solutions</h2>
 <p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
 <details class="q"><summary>Problem 1. The thickness-shear wave in AT-cut quartz travels at about 3320 m/s. How thick is a 10 MHz disc?</summary><p>The thickness is half a wavelength: t = v/(2f) = 3320 / (2 × 10⁷) = 166 µm. A 100 MHz fundamental would need 16.6 µm, too fragile to handle, which is one reason thin-film resonators were invented.</p></details>
 <details class="q"><summary>Problem 2. A 10 MHz quartz microbalance (ρ = 2648 kg/m³, shear modulus 2.947×10¹⁰ N/m²) gains 1 µg/cm² of mass. By how much does its frequency fall?</summary><p>Δf = −2f₀²·Δm / (A·√(ρμ)). √(ρμ) = 8.834×10⁶ kg/m²s. With Δm/A = 10⁻⁵ kg/m²: Δf = −2 × 10¹⁴ × 10⁻⁵ / 8.834×10⁶ = −226 Hz. A frequency counter resolves 1 Hz easily, so a few nanograms per square centimetre can be seen.</p></details>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the calculations on this site work | Acoustic waves course</title>
+<meta name="description" content="Every number in a live figure is computed in your browser. This page describes each method in enough detail to reproduce it in any language, and says where">
+<link rel="canonical" href="https://smanikan.github.io/saw-guide-site/ch12.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="ch12">
+<header class="top">
+  <a class="wm" href="index.html">Bulk and Surface Acoustic Waves, Animated</a>
+  <a class="lk" href="ch0.html">Stations</a><a class="lk" href="exam.html">Final test</a><a class="lk" href="cards.html">Flashcards</a><a class="lk" href="ch11.html">Glossary</a><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button>
+</header>
+<div class="wrap">
+<nav class="rail" aria-label="Chapters">
+  <p class="brand">Bulk and Surface Acoustic Waves, Animated</p>
+  <p class="brand-sub">An interactive course on acoustic waves in solids, from elasticity and crystals to SAW devices.</p>
+  <div class="prog"><div class="bar"><i data-prog-bar></i></div><small data-prog-text></small></div>
+  <ol id="toc">
+    <li><a href="index.html"><span class="n">Map</span><span class="t">The journey</span></a></li>
+    <li><a href="ch0.html"><span class="n">0</span><span class="t">Foundations you need</span></a></li>
+    <li><a href="ch1.html"><span class="n">1</span><span class="t">What acoustic waves are</span></a></li>
+    <li><a href="ch2.html"><span class="n">2</span><span class="t">Elasticity and piezoelectricity</span></a></li>
+    <li><a href="ch3.html"><span class="n">3</span><span class="t">Rotations and Euler angles</span></a></li>
+    <li><a href="ch4.html"><span class="n">4</span><span class="t">Crystal symmetry</span></a></li>
+    <li><a href="ch5.html"><span class="n">5</span><span class="t">Bulk acoustic waves</span></a></li>
+    <li><a href="ch6.html"><span class="n">6</span><span class="t">Surface acoustic waves</span></a></li>
+    <li><a href="ch7.html"><span class="n">7</span><span class="t">Temperature effects</span></a></li>
+    <li><a href="ch8.html"><span class="n">8</span><span class="t">Love and Lamb waves</span></a></li>
+    <li><a href="ch9.html"><span class="n">9</span><span class="t">BAW and SAW devices</span></a></li>
+    <li><a href="ch10.html"><span class="n">10</span><span class="t">Design and measurement</span></a></li>
+    <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
+    <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
+    <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+    <li><a href="ch12.html"><span class="n">ƒ</span><span class="t">How the solvers work</span></a></li>
+  </ol>
+  <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
+  <div class="legend">
+    <b>Line colours</b>
+    <span><i class="sw l"></i>L, longitudinal</span>
+    <span><i class="sw tp"></i>T(∥), shear in the section plane</span>
+    <span><i class="sw ts"></i>T(⊥), shear out of the plane</span>
+  </div>
+  <p class="credit">Worked examples and reference values follow G. Zhang, <i>Bulk and Surface Acoustic Waves</i> (2022).</p>
+</nav>
+<main>
+<section class="ch on" id="ch12">
+<p class="eyebrow">Appendix</p>
+<h1>How the calculations on this site work</h1>
+<p class="lead">Every number in a live figure is computed in your browser. This page describes each method in enough detail to reproduce it in any language, and says where it stops being reliable.</p>
+<h2 id="s1">Material data</h2>
+<p>Each crystal is stored as three tables in its own axes: a 6×6 stiffness in N/m², a 3×6 piezoelectric table in C/m², and a 3×3 permittivity in F/m, plus the density. Only the independent constants are typed in; the full tables are filled in from the pattern of the crystal class, so a typing error cannot break the symmetry.</p>
+<h2 id="s2">Rotating to a cut</h2>
+<ol class="steps">
+<li>Build the 3×3 table of direction cosines from the three Euler angles, multiplying the three single turns in order.</li>
+<li>Build the 6×6 stress table from it.</li>
+<li>Rotate stiffness, piezoelectric table and permittivity with the rules of station 3.</li>
+</ol>
+<p>After this step the wave always travels along x and the surface is always the plane z = 0, whatever the cut.</p>
+<h2 id="s3">Bulk waves</h2>
+<ol class="steps">
+<li>For a direction of travel, combine the stiffness with the direction cosines into a symmetric 3×3 table.</li>
+<li>For a piezoelectric crystal add the stiffening term: the piezoelectric table projected on the direction, multiplied by itself and divided by the permittivity along the direction.</li>
+<li>Find the three special directions and their values by Jacobi rotations, a method that zeroes the off-diagonal entries one pair at a time and is very robust for small symmetric tables.</li>
+<li>Each value divided by the density is a speed squared; each special direction is the direction of particle motion.</li>
+</ol>
+<p>The power-flow direction is obtained from the normal to the slowness curve, computed from speeds at two neighbouring angles.</p>
+<h2 id="s4">Surface waves on any cut</h2>
+<ol class="steps">
+<li><b>Choose a trial speed.</b> The search covers speeds from well below up to the slowest bulk wave in that direction.</li>
+<li><b>Find how partial waves fade.</b> Insert a wave of the form e<sup>ik(vt − x − bz)</sup> into the four coupled equations. A non-zero solution requires a 4×4 determinant to vanish, which is a polynomial of degree eight in b. Its coefficients are obtained by evaluating the determinant at nine points on a circle and applying a discrete Fourier transform, which avoids expanding it by hand.</li>
+<li><b>Solve the polynomial</b> with a simultaneous iteration for all eight roots. The roots come in pairs; the four whose waves fade into the crystal are kept.</li>
+<li><b>Find each partial wave’s shape</b> as the null vector of its 4×4 table, taken from the adjugate so that no division by a near-zero number occurs.</li>
+<li><b>Apply the surface conditions.</b> Three stresses vanish. The fourth condition is electrical: zero potential for a metallised surface, or continuity of the electric displacement into the space above for a free one. This gives a 4×4 complex determinant.</li>
+<li><b>Scan the speed</b> and take the points where the size of that determinant drops by many orders of magnitude, then refine each by a local search.</li>
+</ol>
+<p>The coupling is twice the relative difference between the free and metallised speeds.</p>
+<h3 id="s5">Where this solver stops</h3>
+<ul>
+<li>It only looks below the slowest bulk wave. Leaky and high-velocity pseudo surface waves, which lie above it, are not found.</li>
+<li>The electrodes are ideal: infinitely thin and massless. Real metal lowers the speed further and reflects the wave.</li>
+<li>In an isotropic solid the roots coincide and the general method becomes ill-conditioned, so the closed-form Rayleigh equation of station 6 is used there instead.</li>
+</ul>
+<h2 id="s6">Layered and plate waves</h2>
+<p>Love waves are found from the single equation that matches a standing shear wave in the layer to a fading one in the substrate; the roots in speed are bracketed and bisected for each mode. Lamb waves are found from the symmetric and antisymmetric Rayleigh–Lamb equations in the same way, with complex arithmetic for the mode shapes because the partial waves change from fading to oscillating as the speed crosses a bulk speed.</p>
+<h2 id="s7">Crystal symmetry</h2>
+<p>Each class is defined by one to three generating operations. The program multiplies them together until no new operation appears, which gives the whole group. A general property table is then replaced by its average over all operations of the group. What survives the averaging is exactly what the symmetry allows. The number of independent constants is the rank of that averaging applied to each basis entry in turn. Nothing about the 32 classes is typed in by hand.</p>
+<h2 id="s8">Temperature</h2>
+<p>Each constant is scaled by one plus its temperature coefficient times the temperature change. The density is lowered by the sum of the three expansion coefficients. The surface-wave speed is computed at 15, 25 and 35 °C, and the centred difference gives the velocity coefficient. Because the effect is a few tens of parts per million, the speed search is run on a fine grid.</p>
+<h2 id="s9">How the results were checked</h2>
+<div class="tbl"><table>
+<tr><th>Quantity</th><th class="num">This site</th><th>Reference point</th></tr>
+<tr><td>Rayleigh speed, aluminium example</td><td class="num">2997.9 m/s</td><td>Closed-form equation, solved independently</td></tr>
+<tr><td>128° YX lithium niobate, free surface</td><td class="num">3994.8 m/s</td><td>Commonly quoted near 3990 m/s</td></tr>
+<tr><td>YX lithium niobate, coupling</td><td class="num">1.56 %</td><td>Commonly quoted near 1.5 %</td></tr>
+<tr><td>YZ lithium niobate, coupling</td><td class="num">4.82 %</td><td>Commonly quoted near 4.8 %</td></tr>
+<tr><td>ST-X quartz, free surface</td><td class="num">3158.5 m/s</td><td>Commonly quoted 3158 m/s</td></tr>
+<tr><td>Quartz zero-TCD angle, first order</td><td class="num">44.1°</td><td>ST cut at 42.75°</td></tr>
+<tr><td>128° YX lithium niobate, TCD</td><td class="num">72 ppm/°C</td><td>Commonly quoted 72 to 75 ppm/°C</td></tr>
+</table></div>
+<p class="note">The reference points in the right-hand column are widely quoted textbook values given from memory, not taken from a single source. Treat agreement as a sanity check, not as a calibration.</p>
+<div class="pager"><a class="btn" href="ch11.html">← Glossary</a><a class="btn" href="index.html">The journey</a></div>
+</section>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body></html>

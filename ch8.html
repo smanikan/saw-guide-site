@@ -37,6 +37,7 @@
     <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
     <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
     <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+    <li><a href="ch12.html"><span class="n">ƒ</span><span class="t">How the solvers work</span></a></li>
   </ol>
   <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
   <div class="legend">
@@ -148,14 +149,32 @@
 <li>A thick plate recovers the Rayleigh wave.</li>
 </ul></div>
 <details class="q"><summary>Check yourself: you deposit a layer in which shear waves are faster than in the substrate. Do you get a Love wave?</summary><p>No. Trapping needs the layer to be the slow medium, in the same way that light is guided only in the region of higher refractive index. With a fast layer the energy escapes into the substrate.</p></details>
-<h2 id="s11">Questions people ask at this point</h2>
-<h3 id="s12">Why does the Love layer have to be slower than the substrate?</h3>
+<h2 id="s11">Higher Lamb modes and where they switch on</h2>
+<p>A thin plate carries only the bending mode A0 and the stretching mode S0. Every further mode exists only above its own cut-off. At cut-off the wave does not travel along the plate at all: it is a bulk wave bouncing straight up and down between the two faces, and the plate thickness holds a whole number of half wavelengths.</p>
+<div class="tbl"><table>
+<tr><th>Mode</th><th class="num">Cut-off, frequency × thickness (MHz·mm)</th><th class="num">For a 0.5 mm aluminium plate</th><th>Standing wave across the plate at cut-off</th></tr>
+<tr><td>A0, S0</td><td class="num">none</td><td class="num">exist at any frequency</td><td>none needed</td></tr>
+<tr><td>A1</td><td class="num">1.61</td><td class="num">3.22 MHz</td><td>half a shear wavelength across the plate</td></tr><tr><td>S1</td><td class="num">3.15</td><td class="num">6.30 MHz</td><td>half a longitudinal wavelength</td></tr><tr><td>S2</td><td class="num">3.22</td><td class="num">6.44 MHz</td><td>one shear wavelength</td></tr><tr><td>A2</td><td class="num">4.83</td><td class="num">9.66 MHz</td><td>one and a half shear wavelengths</td></tr><tr><td>A3</td><td class="num">6.30</td><td class="num">12.59 MHz</td><td>one longitudinal wavelength</td></tr><tr><td>S3</td><td class="num">6.44</td><td class="num">12.88 MHz</td><td>two shear wavelengths</td></tr>
+</table></div>
+<p>The values follow from the two bulk speeds of aluminium, 6295 and 3220 m/s. Antisymmetric modes switch on at odd multiples of half the shear speed and at whole multiples of the longitudinal speed, divided by the thickness. Symmetric modes switch on at whole multiples of the shear speed and odd multiples of half the longitudinal speed.</p>
+<h3 id="s12">What happens just above cut-off</h3>
+<p>Just above its cut-off a mode has a very large phase velocity and a very small group velocity. The ripples race along the plate while the energy hardly moves. As frequency rises further, the phase velocity falls and the group velocity grows, and at high frequency all higher modes settle towards the shear speed. Only A0 and S0 behave differently: they approach the Rayleigh speed, because they turn into surface waves on the two faces.</p>
+<h3 id="s13">Why this matters in practice</h3>
+<ul>
+<li><b>Thin-film and plate devices</b> are designed to operate where one mode is alone. On a membrane a small fraction of a wavelength thick, A0 and S0 are far apart in speed and easy to separate.</li>
+<li><b>Surface-wave devices on thin wafers</b> can show unwanted plate modes when the wafer is only a few wavelengths thick. They appear as ripples in the measured response and move when the back of the wafer is roughened or loaded.</li>
+<li><b>Thickness-mode resonators</b> work exactly at the cut-off of a plate mode. A film bulk resonator is the S1-type cut-off of its film; a quartz crystal is a shear cut-off of its plate.</li>
+</ul>
+<h3 id="s14">Love waves: the same idea with one free face</h3>
+<p>A Love-wave layer shows the same pattern. Its first mode has no cut-off, and each higher mode appears when the layer has grown by half of a shear wavelength in the layer, corrected for the contrast between layer and substrate. For a layer speed of 3763 m/s on a substrate at 5843 m/s, the worked problem below gives 24.6 µm of extra thickness per mode at 100 MHz. Making the layer thicker lowers every mode’s speed towards the layer’s own shear speed; making it thinner raises them towards the substrate’s.</p>
+<h2 id="s15">Questions people ask at this point</h2>
+<h3 id="s16">Why does the Love layer have to be slower than the substrate?</h3>
 <p>Trapping works like light in a glass fibre: the wave is held in the region where it travels slower, and it fades away in the faster region next to it. If the layer were faster, the energy would escape into the substrate and there would be no guided wave.</p>
-<h3 id="s13">What does “dispersive” change for me in practice?</h3>
+<h3 id="s17">What does “dispersive” change for me in practice?</h3>
 <p>The speed now depends on frequency and on film thickness. A pulse spreads as it travels, group and phase velocity differ, and a few percent of thickness variation across a wafer moves the centre frequency. On the other hand, dispersion gives you a design knob: film thickness tunes both speed and sensitivity.</p>
-<h3 id="s14">How many Lamb modes will I see?</h3>
+<h3 id="s18">How many Lamb modes will I see?</h3>
 <p>In a plate that is thin compared with the wavelength, only two: one bending and one stretching mode. Each higher mode switches on above its own cut-off, where the plate thickness fits a whole number of half wavelengths of a bulk wave across it. Thick plates at high frequency carry many modes, which is why their measured responses look crowded.</p>
-<h2 id="s15">Practice problems with worked solutions</h2>
+<h2 id="s19">Practice problems with worked solutions</h2>
 <p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
 <details class="q"><summary>Problem 1. A layer with a shear speed of 3763.2 m/s sits on a substrate with a shear speed of 5842.5 m/s. In what range must any Love wave speed lie, and how thick must the layer be at 100 MHz before a second mode appears?</summary><p>Between the two shear speeds: faster than 3763.2 and slower than 5842.5 m/s. The second mode appears when the thickness reaches (v₁/2f)/√(1 − v₁²/v₂²) = 18.82 µm / 0.7649 = 24.6 µm. The first mode exists for any thickness, however thin.</p></details>
 <details class="q"><summary>Problem 2. An aluminium plate (E = 74.1 GPa, ν = 0.323, ρ = 2700 kg/m³) is one twentieth of a wavelength thick. Estimate the speed of the bending (A0) wave.</summary><p>For a thin plate, v ≈ k·d·√(E/(12ρ(1 − ν²))), with d the full thickness. k·d = 2π × 0.05 = 0.3142. The square root is 1,598 m/s. So v ≈ 502 m/s. A thin plate bends easily, so its bending wave is very slow, and gets slower the thinner the plate.</p></details>

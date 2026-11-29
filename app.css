@@ -459,5 +459,8 @@ table.mat td{border:0;padding:1px 12px;text-align:center;white-space:nowrap;back
 .mx td{border:0;padding:1px 0;width:30px;text-align:center;background:none!important}
 .mx td.z{color:var(--line);font-style:normal}
 @media (max-width:600px){.mx td{width:24px;font-size:14.5px}}
+.ctl label{max-width:100%;min-width:0}
+.ctl select{min-width:0;max-width:min(100%,calc(100vw - 44px));text-overflow:ellipsis}
+@media (max-width:600px){.ctl label{flex-wrap:wrap}}
 
 @view-transition{navigation:auto}

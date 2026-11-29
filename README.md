@@ -7,6 +7,7 @@ An interactive course on acoustic waves in solids. Static files only: no build s
 | `index.html` | Landing page and route |
 | `ch0.html` … `ch10.html` | The eleven stations |
 | `ch11.html` | Glossary and symbols |
+| `ch12.html` | How the calculations work and how they were checked |
 | `exam.html`, `cards.html` | Final test and flashcards |
 | `app.css`, `app.js` | Shared styles and scripts (figures, solvers, tests, narration) |
 | `search.js` | Search index, loaded when search is opened |

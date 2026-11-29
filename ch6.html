@@ -37,6 +37,7 @@
     <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
     <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
     <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+    <li><a href="ch12.html"><span class="n">ƒ</span><span class="t">How the solvers work</span></a></li>
   </ol>
   <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
   <div class="legend">
@@ -241,16 +242,45 @@
 <li>Crystal symmetry and cut decide whether you get a Rayleigh wave, a Bleustein–Gulyaev wave, or a fully coupled wave.</li>
 </ul></div>
 <details class="q"><summary>Check yourself: on which of these would an IDT fail to excite the Rayleigh wave, YX ZnO or YZ LiNbO₃?</summary><p>YX ZnO. There the Rayleigh wave carries no potential, so electrodes on the surface cannot drive it; they drive the Bleustein–Gulyaev wave instead. On YZ LiNbO₃ it is the Rayleigh wave that is piezoelectrically coupled.</p></details>
-<h2 id="s18">Questions people ask at this point</h2>
-<h3 id="s19">Why is the Rayleigh wave slower than every bulk wave?</h3>
+<h2 id="s18">Every step: the Rayleigh wave in closed form</h2>
+<p>For an isotropic solid the recipe of this station can be carried out on paper. Doing it once shows where every later number comes from.</p>
+<h3 id="s19">Step 1. Two partial waves that fade with depth</h3>
+<p>Look for motion in the plane of travel and depth, moving along x at an unknown speed <i>v</i>. The wave equation allows two kinds of contribution at that speed: one built from compression and one from shear. If <i>v</i> is below both bulk speeds, each of them fades with depth instead of travelling downward.</p>
+<div class="eq">compression part fades as e<sup>−<i>kqz</i></sup>, <i>q</i> = √( 1 − <span class="fr"><span><i>v</i>²</span><span><i>v</i><sub>L</sub>²</span></span> ) &nbsp;&nbsp;&nbsp; shear part fades as e<sup>−<i>ksz</i></sup>, <i>s</i> = √( 1 − <span class="fr"><span><i>v</i>²</span><span><i>v</i><sub>T</sub>²</span></span> )</div>
+
+<p>Since the shear speed is the lower one, <i>s</i> is smaller than <i>q</i>: the shear part reaches deeper. This is why the wave must be slower than the shear wave. At <i>v</i> = <i>v</i><sub>T</sub> the shear part would stop fading and the energy would leave the surface.</p>
+<h3 id="s20">Step 2. Two conditions at the surface</h3>
+<p>Nothing presses on a free surface, so the normal stress and the shear stress there must both be zero. Each condition is one linear equation for the two unknown amplitudes of the partial waves.</p>
+<h3 id="s21">Step 3. Demand a solution that is not zero</h3>
+<p>Two equations with zero on the right-hand side have a non-trivial solution only if their determinant vanishes. Writing that out gives the Rayleigh equation, which contains the speed as its only unknown.</p>
+<div class="eq">( 2 − <span class="fr"><span><i>v</i>²</span><span><i>v</i><sub>T</sub>²</span></span> )² = 4 √( 1 − <span class="fr"><span><i>v</i>²</span><span><i>v</i><sub>L</sub>²</span></span> ) √( 1 − <span class="fr"><span><i>v</i>²</span><span><i>v</i><sub>T</sub>²</span></span> )</div>
+
+<p>Frequency and wavelength do not appear. A Rayleigh wave on a uniform half-space travels at one speed for all frequencies.</p>
+<h3 id="s22">Step 4. Solve it for aluminium</h3>
+<p>With <i>v</i><sub>L</sub> = 6295.2 m/s and <i>v</i><sub>T</sub> = 3220.3 m/s the two sides are equal at <i>v</i> = 2997.9 m/s, which is 0.931 of the shear speed. Try <i>v</i> = 2900 m/s and the left side is larger; try 3100 m/s and the right side is larger. The root is found by halving the interval a few dozen times.</p>
+<h3 id="s23">Step 5. Go back for the shape of the wave</h3>
+<p>Put the speed into either surface condition to get the ratio of the two amplitudes. Add the two parts to obtain the displacements at every depth. The two displacement components come out a quarter of a cycle apart, which is the ellipse, and the horizontal one passes through zero at a depth of about 0.2 wavelengths, which is where the sense of rotation reverses.</p>
+<h3 id="s24">What changes in a crystal</h3>
+<p>The same five steps apply, with three changes. There are three displacement components and an electric potential, so four partial waves and four surface conditions. The fading constants are no longer simple square roots; they are roots of a polynomial of degree eight, of which the four that fade are kept. And the determinant is complex, so the speed is found where its size drops to zero. The methods page describes how this site does it.</p>
+<h2 id="s25">Rotated Y cuts in numbers</h2>
+<p>Rotated Y cuts with the wave along X are the most used family. The table gives the free-surface speed and the coupling every 15° of rotation, computed with this site’s solver. Zero degrees is the plain Y cut.</p>
+<div class="tbl" id="cutTable"></div>
+<ul>
+<li><b>Lithium niobate</b> peaks near 130°, the reason the 128° cut is the standard choice for strong coupling. Near 60° to 75° the coupling almost vanishes: the surface wave there is nearly invisible to electrodes.</li>
+<li><b>Lithium tantalate</b> has only weak coupling to the Rayleigh-type wave in this family. Its widely used 36° to 42° cuts rely on a faster, leaky, sideways-polarised wave that this solver does not find.</li>
+<li><b>Quartz</b> has low coupling at every angle. It is chosen for its temperature behaviour, treated in the next station.</li>
+<li><b>A dash</b> means the solver found no surface wave slower than the slowest bulk wave at that angle.</li>
+</ul>
+<h2 id="s26">Questions people ask at this point</h2>
+<h3 id="s27">Why is the Rayleigh wave slower than every bulk wave?</h3>
 <p>A wave that is faster than a bulk wave would shed energy into the depth as that bulk wave, so it could not stay at the surface. Only a wave slower than all bulk waves in that direction is fully trapped. Waves that break this rule do exist; they leak slowly and are called leaky or pseudo surface waves.</p>
-<h3 id="s20">Why does a metal film slow the wave?</h3>
+<h3 id="s28">Why does a metal film slow the wave?</h3>
 <p>A perfect conductor forces the electric potential at the surface to zero. That removes part of the electric restoring force, so the crystal acts a little softer and the wave runs slower. A thin ideal film does this without adding mass; real electrodes add a mass effect on top.</p>
-<h3 id="s21">Rayleigh or Bleustein–Gulyaev: what is the difference?</h3>
+<h3 id="s29">Rayleigh or Bleustein–Gulyaev: what is the difference?</h3>
 <p>A Rayleigh wave moves the material in the plane that contains the surface normal and the travel direction: up, down, forward, back. A Bleustein–Gulyaev wave moves it sideways, parallel to the surface, and exists only because of piezoelectricity. It reaches many wavelengths deep and hardly disturbs a liquid on top.</p>
-<h3 id="s22">Why are only a handful of cuts used in practice?</h3>
+<h3 id="s30">Why are only a handful of cuts used in practice?</h3>
 <p>Out of all possible orientations, a useful one must offer several things at once: reasonable coupling, a beam that goes straight, low loss, no nearby unwanted waves, and acceptable temperature behaviour. Very few orientations pass all tests, and wafers are only stocked for those.</p>
-<h2 id="s23">Practice problems with worked solutions</h2>
+<h2 id="s31">Practice problems with worked solutions</h2>
 <p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
 <details class="q"><summary>Problem 1. Estimate the Rayleigh speed in aluminium from v_T = 3220.3 m/s and ν = 0.323, using v_R ≈ v_T(0.87 + 1.12ν)/(1 + ν).</summary><p>(0.87 + 1.12 × 0.323)/(1.323) = 0.9310, so v_R ≈ 2,998 m/s. The exact search in this station gives 2997.9 m/s. The Rayleigh wave is always a few percent slower than the shear wave.</p></details>
 <details class="q"><summary>Problem 2. On YZ lithium niobate the surface wave speed is 3487.76 m/s on a free surface and 3403.75 m/s on a metallised one. Find K².</summary><p>K² = 2(v_free − v_metal)/v_free = 2 × 84.01 / 3487.76 = 4.82 percent.</p></details>

@@ -37,6 +37,7 @@
     <li><a href="exam.html"><span class="n">★</span><span class="t">Final test</span></a></li>
     <li><a href="cards.html"><span class="n">▢</span><span class="t">Flashcards</span></a></li>
     <li><a href="ch11.html"><span class="n">A–Z</span><span class="t">Glossary and symbols</span></a></li>
+    <li><a href="ch12.html"><span class="n">ƒ</span><span class="t">How the solvers work</span></a></li>
   </ol>
   <div class="tools"><button class="btn" type="button" data-find>Search</button><button class="btn" type="button" data-theme-btn>Dark</button><button class="btn" id="playBtn" type="button">Pause animations</button></div>
   <div class="legend">
@@ -111,14 +112,35 @@
 <li>Metallising the surface barely changes the speed of a weak coupler but can move its zero-TCD angles noticeably.</li>
 </ul></div>
 <details class="q"><summary>Check yourself: a delay line on LiNbO₃ with TCD = 75 ppm/°C runs at 200 MHz. How far does it move for a 40 °C rise?</summary><p>Δf/f = −75 × 40 = −3000 ppm, so −0.6 MHz. Set the temperature to 65 °C with the first preset to see the same number.</p></details>
-<h2 id="s10">Questions people ask at this point</h2>
-<h3 id="s11">Which matters more, the expansion or the speed change?</h3>
+<h2 id="s10">Temperature coefficient against cut angle, computed</h2>
+<p>The curves below were produced with the method of this station and the site’s own solver. Each stiffness, piezoelectric and permittivity constant was shifted by its first-order temperature coefficient, the density was lowered by the thermal expansion, the surface-wave speed was found at 15, 25 and 35 °C, and TCD was taken as the expansion along the path minus TCV.</p>
+<figure class="fig" data-scene="tcdcut"><canvas></canvas><figcaption>TCD of rotated Y cuts with the wave along X, free surface, first-order coefficients only. Quartz crosses zero twice; lithium niobate never comes close. The gap in the quartz curve is a range where the solver finds no trapped surface wave.</figcaption></figure>
+<div class="tbl"><table>
+<tr><th class="num">Rotation of the Y cut</th><th class="num">Quartz TCD, ppm/°C</th><th class="num">Lithium niobate TCD, ppm/°C</th></tr>
+<tr><td class="num">0°</td><td class="num">−24.8</td><td class="num">+77.1</td></tr><tr><td class="num">15°</td><td class="num">−16.8</td><td class="num">+77.4</td></tr><tr><td class="num">30°</td><td class="num">−7.7</td><td class="num">+78.2</td></tr><tr><td class="num">45°</td><td class="num">+0.4</td><td class="num">+78.9</td></tr><tr><td class="num">60°</td><td class="num">+5.1</td><td class="num">+79.1</td></tr><tr><td class="num">75°</td><td class="num">+5.0</td><td class="num">+78.5</td></tr><tr><td class="num">90°</td><td class="num">−0.3</td><td class="num">+77.4</td></tr><tr><td class="num">100°</td><td class="num">−6.9</td><td class="num">+76.6</td></tr><tr><td class="num">140°</td><td class="num">−26.4</td><td class="num">+74.7</td></tr><tr><td class="num">150°</td><td class="num">−30.9</td><td class="num">+76.2</td></tr><tr><td class="num">165°</td><td class="num">−30.0</td><td class="num">+76.9</td></tr>
+</table></div>
+<h3 id="s11">What the curves show</h3>
+<ul>
+<li><b>Quartz.</b> The computed TCD is zero at 44.1° and again at 89.4°. The cut used in practice, ST, is at 42.75°. The difference of about one degree is what first-order coefficients and a bare surface leave out; the electrodes and the second-order terms move the zero. At 42.75° the same calculation gives a speed of 3158.5 m/s.</li>
+<li><b>The plain Y cut of quartz</b> has a TCD of about −25 ppm/°C, so its frequency rises as it warms. The sign changes on the way to the ST angle, which is exactly why a zero must exist in between.</li>
+<li><b>Lithium niobate</b> stays between 72 and 79 ppm/°C over the whole family. At the 128° cut the value is 72 ppm/°C. No rotation of this kind makes it stable.</li>
+</ul>
+<h3 id="s12">Why quartz can cancel and lithium niobate cannot</h3>
+<p>Most stiffness constants fall as a crystal warms. Quartz is unusual: one of its shear constants, c₆₆, rises with temperature, by about 180 ppm/°C. A rotated cut mixes the constants in proportions that depend on the angle. At the right angle the rising and falling contributions leave a speed that increases with temperature by just the amount of the thermal expansion, and the delay stops changing. In lithium niobate every constant that matters falls with temperature, so there is nothing to balance against.</p>
+<h3 id="s13">Limits of this calculation</h3>
+<ul>
+<li>First-order coefficients only. The curvature around the turnover temperature needs second-order terms.</li>
+<li>Free surface without electrodes. Metal moves the zero-TCD angle by a degree or more.</li>
+<li>Langasite and lithium tantalate are left out. Their behaviour depends strongly on second-order terms and on waves this solver does not find, and a first-order result would be misleading.</li>
+</ul>
+<h2 id="s14">Questions people ask at this point</h2>
+<h3 id="s15">Which matters more, the expansion or the speed change?</h3>
 <p>Usually the speed change. Expansion coefficients are around 5 to 15 ppm per degree, while the speed can change by 20 to 90 ppm per degree in strongly coupled crystals. A cut is stable only when the speed happens to rise with temperature by just the amount of the expansion, which is rare.</p>
-<h3 id="s12">Can a layer on top fix the drift?</h3>
+<h3 id="s16">Can a layer on top fix the drift?</h3>
 <p>Yes, and this is how many commercial filters are made. Silicon dioxide gets stiffer when it is warmed, the opposite of almost every other material. A film of it over the electrodes pulls the temperature coefficient towards zero, at the cost of some coupling and extra process steps.</p>
-<h3 id="s13">Is the temperature behaviour of a finished device the same as that of the bare crystal?</h3>
+<h3 id="s17">Is the temperature behaviour of a finished device the same as that of the bare crystal?</h3>
 <p>No. The electrodes, any coating, the glue and the package all expand differently and stress the chip. A glued sensor often shows more drift from that stress than from the crystal itself. Measure the finished part over temperature before trusting a table value.</p>
-<h2 id="s14">Practice problems with worked solutions</h2>
+<h2 id="s18">Practice problems with worked solutions</h2>
 <p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
 <details class="q"><summary>Problem 1. A 433.92 MHz device has a TCD of 75 ppm/°C. How far does its frequency move when it warms by 30 °C?</summary><p>Δf/f = −TCD × ΔT = −75×10⁻⁶ × 30 = −2250 ppm. Δf = −0.00225 × 433.92 MHz = −0.976 MHz. The whole 433 MHz licence-free band is only 1.74 MHz wide.</p></details>
 <details class="q"><summary>Problem 2. A velocity search gives 3490.78 m/s at 15 °C, 3487.76 m/s at 25 °C and 3484.74 m/s at 35 °C (illustrative values). The expansion along the path is 7.5 ppm/°C. Find TCV and TCD.</summary><p>TCV = (v₃₅ − v₁₅)/(20 × v₂₅) = −6.04 / 69,755.2 = −86.6 ppm/°C. TCD = α − TCV = 7.5 − (−86.6) = 94.1 ppm/°C. Note how small the speed change is: six metres per second out of 3488. This is why the speed must be computed to high precision.</p></details>
