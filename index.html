@@ -489,6 +489,8 @@ body.sp-open main{padding-bottom:230px}
 <tr><td>Narration</td><td>Press “Listen to the tour” at the top of a station for a spoken, plain-language walk through it. Every section also has its own Listen button.</td></tr>
 <tr><td>Live figures</td><td>Move every slider. They run the real calculation, so what you see is what the physics does.</td></tr>
 <tr><td>Worked examples</td><td>Follow the arithmetic once with a calculator.</td></tr>
+<tr><td>Questions people ask</td><td>Short answers to the points where readers usually get stuck.</td></tr>
+<tr><td>Practice problems</td><td>Four or five numerical problems per station, each with a worked solution.</td></tr>
 <tr><td>Common mistakes</td><td>Read before the test; most wrong answers come from this list.</td></tr>
 <tr><td>Check yourself</td><td>Open questions inside the text. Answer in your head, then click.</td></tr>
 <tr><td>Flashcards</td><td>One deck per station plus the glossary. Use them a day later to check what stayed.</td></tr>
@@ -629,6 +631,20 @@ body.sp-open main{padding-bottom:230px}
 <details class="q"><summary>Check yourself: a wave has frequency 100 MHz and speed 4000 m/s. What is its wavelength, and what is k?</summary><p>λ = v/f = 4000 / 10⁸ = 40 µm. k = 2π/λ ≈ 157 000 rad/m, or 0.157 rad per micrometre.</p></details>
 <details class="q"><summary>Check yourself: two equal waves travelling the same way are 120° apart. How big is the sum?</summary><p>2·cos(60°) = 1 times a single wave. The same size as one alone. Set the figure to 120° to see it.</p></details>
 <details class="q"><summary>Check yourself: a filter passes 1 percent of the power. What is that in decibels?</summary><p>10·log₁₀(0.01) = −20 dB.</p></details>
+<h2>9. Questions people ask at this point</h2>
+<h3>Why describe a real vibration with a rotating arrow or a complex number?</h3>
+<p>Because adding sines with different phases by trigonometry is slow and error-prone, while adding arrows is one step. The physical quantity is always the shadow of the arrow on one axis. Nothing about the material is “imaginary”; the second axis is bookkeeping that keeps amplitude and phase together.</p>
+<h3>Is a decaying wave losing energy?</h3>
+<p>Not necessarily. A surface wave fades with depth, but it is not being absorbed. The energy simply is not there at depth; it travels along the surface. Fading along the direction of travel is different: that is real loss, and it is what attenuation in decibels per millimetre measures.</p>
+<h3>Which of the two speeds do I measure with a network analyser?</h3>
+<p>Both, from different readings. The slope of the phase against frequency gives the group delay, so it gives the group velocity over a known path. The centre frequency of a transducer with a known period gives the phase velocity. On a plain substrate with no layers they agree to within a fraction of a percent.</p>
+<h2>10. Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A surface wave travels at 3488 m/s on a chip driven at 433.92 MHz. What is the wavelength, and how wide is each electrode finger if finger and gap are each a quarter wavelength?</summary><p>λ = v / f = 3488 / 433.92×10⁶ = 8.04 µm. Finger width = λ/4 = 2.01 µm. This is why SAW devices need lithography: the features are a few micrometres at most.</p></details>
+<details class="q"><summary>Problem 2. Two waves of equal amplitude A meet. What is the amplitude of the sum if they are 90° apart in phase? 120° apart? 180° apart?</summary><p>Add the two arrows tip to tail. The length of the sum is 2A·cos(φ/2). For 90°: 2A·cos 45° = 1.414 A. For 120°: 2A·cos 60° = 1.000 A, the same as one wave alone. For 180°: zero. Phase decides everything.</p></details>
+<details class="q"><summary>Problem 3. A surface wave amplitude falls as e^(−z/δ) with δ = 0.4 λ. What fraction is left one wavelength down, and what is that in decibels?</summary><p>At z = λ the exponent is −1/0.4 = −2.5, so the amplitude is e^(−2.5) = 0.082 of the surface value, about 8 percent. In decibels: 20·log₁₀(0.082) = −21.7 dB. One wavelength down, almost nothing is left.</p></details>
+<details class="q"><summary>Problem 4. A delay line has an insertion loss of 23 dB. What fraction of the input power comes out? What is the voltage ratio?</summary><p>Power: 10^(−23/10) = 0.0050, that is 0.50 percent. Voltage: 10^(−23/20) = 0.071. Decibels use 10·log for power and 20·log for amplitude; both describe the same 23 dB.</p></details>
+<details class="q"><summary>Problem 5. At 100 MHz a guided wave has a phase velocity of 3000 m/s, and the phase velocity drops by 0.3 m/s for every extra megahertz. What is the group velocity?</summary><p>v_g = v_p / (1 − (f/v_p)·dv_p/df). Here (f/v_p)·dv_p/df = 100 × (−0.3) / 3000 = −0.01, so v_g = 3000 / 1.01 = 2,970.3 m/s. When the phase velocity falls with frequency, the signal travels slower than the ripples.</p></details>
 <div class="quiz" data-quiz="ch0"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch0">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#start">← The journey</a><a class="btn primary" href="#ch1">Next: what acoustic waves are →</a></div>
@@ -764,6 +780,19 @@ body.sp-open main{padding-bottom:230px}
 <details class="q"><summary>Check yourself: you need a 30 µm wavelength. How wide are the fingers and gaps?</summary><p>λ = 4W<sub>e</sub>, so finger width and gap are both 7.5 µm.</p></details>
 <details class="q"><summary>Check yourself: why can a Rayleigh wave not be much slower than the bulk shear wave?</summary><p>It is built from an L part and a TV part that both have to decay with depth. That is only possible when the pattern moves slightly slower than the slowest bulk shear wave; in ordinary solids the Rayleigh speed is roughly 87 to 96 percent of the shear speed.</p></details>
 <details class="q"><summary>Check yourself: the main shock of an earthquake shakes the ground sideways. Which wave is that?</summary><p>A Love wave: transverse, polarized in the horizontal plane, guided by the layering of the crust. Rayleigh waves contribute the vertical and along-path motion.</p></details>
+<h2>Questions people ask at this point</h2>
+<h3>If the wave carries no material with it, what actually travels?</h3>
+<p>Energy and information. Each small volume moves by less than a nanometre around its rest position and passes that motion on to its neighbour. It is the same as a stadium wave: every person only stands up and sits down, yet the pattern runs around the ground.</p>
+<h3>Why can electrodes on the surface drive a surface wave but not easily a bulk wave?</h3>
+<p>Fingers on one surface create an electric field that reaches about one finger period into the crystal. A surface wave has its energy in exactly that region, so the overlap is good. A bulk wave fills the whole thickness, so it is normally driven by electrodes on two opposite faces of a thin plate.</p>
+<h3>Why are there no surface waves in a liquid of this kind?</h3>
+<p>A Rayleigh wave needs shear stiffness: the material must resist sliding. A liquid does not, so it only carries longitudinal sound. Ripples on water are a different thing, held by gravity and surface tension, and they are millions of times slower.</p>
+<h2>Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. Compare the wavelength of a 1 GHz radio wave in air with a 1 GHz acoustic wave travelling at 4000 m/s.</summary><p>Radio: 3×10⁸ / 10⁹ = 0.3 m. Acoustic: 4000 / 10⁹ = 4 µm. The ratio is 75,000. Any structure that must be about a wavelength long shrinks by that factor.</p></details>
+<details class="q"><summary>Problem 2. A quartz delay line has 5 mm between its transducers and a wave speed of 3158 m/s. What is the delay? How long a cable would give the same delay to a signal moving at the speed of light?</summary><p>Delay = 0.005 / 3158 = 1.583 µs. A signal at 3×10⁸ m/s covers 475 m in that time. A 5 mm chip replaces nearly half a kilometre of cable.</p></details>
+<details class="q"><summary>Problem 3. Aluminium has c₁₁ = 10.7×10¹⁰ N/m², c₄₄ = 2.8×10¹⁰ N/m² and ρ = 2700 kg/m³. Find the longitudinal and shear bulk speeds.</summary><p>v_L = √(c₁₁/ρ) = 6,295.2 m/s. v_T = √(c₄₄/ρ) = 3,220.3 m/s. The longitudinal wave is 1.95 times faster. In every solid the longitudinal wave is the faster one, because compressing a material is always resisted more than shearing it.</p></details>
+<details class="q"><summary>Problem 4. An electrode comb has a period of 20 µm on a substrate with a surface wave speed of 3990 m/s. What frequency does it work at, and how many wavelengths thick is a 500 µm wafer?</summary><p>f = v / period = 3990 / 20×10⁻⁶ = 199.5 MHz. The wavelength is the period, 20 µm, so the wafer is 25 wavelengths thick. The wave lives in the top one or two wavelengths; the other 480 µm is only a carrier.</p></details>
 <div class="quiz" data-quiz="ch1"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch1">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch0">← Foundations</a><a class="btn primary" href="#ch2">Next: elasticity and piezoelectricity →</a></div>
@@ -928,6 +957,22 @@ body.sp-open main{padding-bottom:230px}
 <details class="q"><summary>Check yourself: what happens to a wave’s speed when piezoelectric coupling is switched on?</summary><p>It can only go up or stay the same. The electric field the wave generates adds a restoring force, so the material acts stiffer.</p></details>
 <details class="q"><summary>Check yourself: a tabulated shear strain is 0.002 in a 3×3 strain matrix. What goes into the 6×1 column?</summary><p>0.004. The matrix holds ½γ, the column holds γ.</p></details>
 <details class="q"><summary>Check yourself: why does the L wave in the LiTaO₃ example ignore the piezoelectric coupling?</summary><p>For travel along x in that crystal, the strain of the L wave (stretch along x) is not linked by [e] to an electric field along x, so it creates no field that could push back. The transverse waves do create one.</p></details>
+<h2>Questions people ask at this point</h2>
+<h3>Why six stresses and not nine?</h3>
+<p>A small cube has three faces and three force directions on each, which makes nine. But if the two shear stresses of a pair were unequal the cube would start to spin faster and faster, which does not happen. So the pairs are equal and six independent numbers remain. The same argument applies to strain.</p>
+<h3>Why does the stiffness table have at most 21 independent entries and not 36?</h3>
+<p>Because the energy stored in a deformed solid cannot depend on the order in which the strains were applied. That forces the 6×6 table to be symmetric about its diagonal: 6 entries on the diagonal plus 15 above it. Crystal symmetry then removes more, as station 4 shows.</p>
+<h3>Stiffness or compliance: which one should I use?</h3>
+<p>Stiffness [c] gives stress from strain and is the natural choice for waves, because the wave equation is written in displacements. Compliance [s] gives strain from stress and is the natural choice for static loading and for strain sensors. One is the matrix inverse of the other; never invert entry by entry.</p>
+<h3>Does the electric field in the crystal travel at the speed of light?</h3>
+<p>The field is tied to the mechanical wave and moves with it at a few kilometres per second. Since that is a hundred thousand times slower than light, the electric part can be treated as static at each instant. This “quasi-static” assumption is why one electric potential is enough and no magnetic field appears in the equations.</p>
+<h2>Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A force of 10 N pulls on a bar with a cross-section of 2 mm × 0.5 mm. The bar has a Young’s modulus of 70 GPa and is 5 mm long. Find the stress, the strain and the extension.</summary><p>Area = 1×10⁻⁶ m², so stress = 10 / 10⁻⁶ = 10 MPa. Strain = stress / E = 10⁷ / 7×10¹⁰ = 143 microstrain. Extension = strain × length = 0.71 µm.</p></details>
+<details class="q"><summary>Problem 2. An isotropic solid has c₁₁ = 10.7 and c₄₄ = 2.8 (×10¹⁰ N/m²). Find c₁₂, Young’s modulus and Poisson’s ratio.</summary><p>Isotropy ties the three constants together: c₁₂ = c₁₁ − 2c₄₄ = 5.1×10¹⁰ N/m². Young’s modulus E = c₄₄(3c₁₁ − 4c₄₄)/(c₁₁ − c₄₄) = 74.1 GPa. Poisson’s ratio ν = (c₁₁ − 2c₄₄)/(2(c₁₁ − c₄₄)) = 0.323. Two numbers describe an isotropic solid; any pair can be converted to any other pair.</p></details>
+<details class="q"><summary>Problem 3. The 3×3 strain matrix of a point has a shear entry ε_xy = 0.0004. What goes in the six-entry strain column, and what shear stress results if c₆₆ = 2.8×10¹⁰ N/m²?</summary><p>The column stores the engineering shear, which is twice the matrix entry: 0.0008. Stress = 2.8×10¹⁰ × 0.0008 = 22.4 MPa. Forgetting the factor of two is the most common numerical slip in this subject.</p></details>
+<details class="q"><summary>Problem 4. A piezoelectric constant is e = 3.7 C/m². A strain of 10⁻⁵ is applied with the electrodes shorted. What charge appears on an electrode of 1 mm²?</summary><p>Electric displacement D = e × strain = 3.7×10⁻⁵ C/m². Charge = D × area = 3.7×10⁻⁵ × 10⁻⁶ = 37 pC. Small, but easy to measure, which is why piezoelectric sensors work.</p></details>
+<details class="q"><summary>Problem 5. A shear wave sees c = 7.5×10¹⁰ N/m², e = 3.7 C/m² and ε = 3.9×10⁻¹⁰ F/m. Find the stiffened constant, the speed-up of the wave and K².</summary><p>e²/ε = 3.51×10¹⁰ N/m². Stiffened constant = c + e²/ε = 11.01×10¹⁰ N/m². The speed rises by √(1.468) = 1.212, so about 21 percent. K² = (e²/ε) / stiffened constant = 0.319. That is a very strongly coupled wave.</p></details>
 <div class="quiz" data-quiz="ch2"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch2">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch1">← Chapter 1</a><a class="btn primary" href="#ch3">Next: rotations and Euler angles →</a></div>
@@ -1049,6 +1094,20 @@ body.sp-open main{padding-bottom:230px}
 </ul></div>
 <details class="q"><summary>Check yourself: which Euler angles give a Y-cut, Z-propagating plate?</summary><p>(0°, −90°, −90°). The −90° tilt points z along Y; the further −90° turn about that normal swings x from X to Z. Select “YZ” in the figure to see it.</p></details>
 <details class="q"><summary>Check yourself: under a 180° turn about Z, which of the six stress entries change sign?</summary><p>Entries 4 and 5 (yz and xz). x and y both flip sign, so anything with exactly one of them flips; xx, yy, zz and xy do not. Set the [M] figure to Z and 180° to confirm.</p></details>
+<h2>Questions people ask at this point</h2>
+<h3>Am I rotating the crystal or the axes?</h3>
+<p>The axes. The crystal sits still and you describe it from a new viewpoint that is lined up with the device: x along the direction of travel, z out of the surface. All the rotation tables in this course are of this “passive” kind. Mixing it up with turning the object itself flips the sign of every angle.</p>
+<h3>Why not simply keep the crystal axes and work there?</h3>
+<p>You can, but then the surface is a tilted plane and the direction of travel is a slanted line, and every boundary condition becomes awkward. Rotating the constants once puts all the awkwardness into one table, after which the surface is always z = 0 and the wave always runs along x.</p>
+<h3>Do different books use the same Euler angles?</h3>
+<p>No. The order of the turns and the names of the angles vary, and some authors rotate the object instead of the axes. Before comparing a cut between two sources, check that both give the same known result, for example that the 128° YX cut of lithium niobate comes out with a speed near 3990 m/s.</p>
+<h2>Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A vector has components (1, 0) in the old axes. The axes are turned by 30° anticlockwise. What are its components in the new axes?</summary><p>x′ = cos 30° = 0.866, y′ = −sin 30° = −0.500. The vector did not move; the axes turned under it, so it appears to have turned the other way.</p></details>
+<details class="q"><summary>Problem 2. A bar carries a pure tension of 100 MPa along x. What are the stresses in axes turned by 45°?</summary><p>Apply the rotation twice: σ_x′ = 100·cos²45° = 50 MPa, σ_y′ = 100·sin²45° = 50 MPa, and the shear is −100·sin45°·cos45° = −50 MPa. A pure pull looks like equal pull in two directions plus shear when seen at 45°. That is why a bar in tension can fail along a slanted plane.</p></details>
+<details class="q"><summary>Problem 3. How many numbers are needed to specify (a) the direction of the surface normal of a wafer and (b) the complete orientation of a SAW device?</summary><p>A direction in space needs two angles, like latitude and longitude. The device also needs the direction of travel within the surface, which is one more angle. Three in total, which is why there are three Euler angles.</p></details>
+<details class="q"><summary>Problem 4. An isotropic material is rotated by any angle. What happens to its stiffness table? What does that tell you about a crystal whose table does change?</summary><p>Nothing happens: every direction is equivalent, so the table is identical in all axes. A table that changes under rotation is the mathematical statement that the material is anisotropic. The size of the change is a measure of how strongly the wave speed depends on direction.</p></details>
+<details class="q"><summary>Problem 5. Why does the 6×6 rotation table for strain differ from the one for stress?</summary><p>Because the strain column stores twice the shear strain, and the stress column stores the shear stress itself. The physics rotates in the same way, but the factor of two sits in different places, so the two 6×6 tables differ by factors of two in their off-diagonal blocks. Using the stress table on a strain column gives wrong shear terms.</p></details>
 <div class="quiz" data-quiz="ch3"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch3">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch2">← Chapter 2</a><a class="btn primary" href="#ch4">Next: crystal symmetry →</a></div>
@@ -1263,6 +1322,22 @@ body.sp-open main{padding-bottom:230px}
 <details class="q"><summary>Check yourself: a crystal has a mirror plane perpendicular to X. Which entries of [e] survive?</summary><p>Only x flips. Mechanical entries 5 (xz) and 6 (xy) are “−”, the rest “+”. The electrical index is “−” for x and “+” for y, z. Survivors need a product of +: e<sub>x5</sub>, e<sub>x6</sub>, and e<sub>y1</sub>, e<sub>y2</sub>, e<sub>y3</sub>, e<sub>y4</sub>, e<sub>z1</sub>, e<sub>z2</sub>, e<sub>z3</sub>, e<sub>z4</sub>: 10 of 18. Pick class m in the sieve to see the same count (there the mirror is perpendicular to Y, so the letters are permuted).</p></details>
 <details class="q"><summary>Check yourself: silicon has only three stiffness constants, yet waves in it travel at different speeds in different directions. Why?</summary><p>Cubic is not isotropic. An isotropic solid needs c₄₄ = (c₁₁ − c₁₂)/2. For silicon (c₁₁ − c₁₂)/2 = 5.09 but c₄₄ = 7.59, so shear stiffness depends on direction.</p></details>
 <details class="q"><summary>Check yourself: you want to drive a thickness vibration with electrodes on the two faces of a plate. Why is a Z-cut quartz plate useless for this?</summary><p>Electrodes on a Z-cut plate make a field along Z, and the Z row of quartz’s piezoelectric matrix is entirely zero. X-cut and rotated Y-cut plates (AT, BT) put the field where the non-zero entries are.</p></details>
+<h2>10. Questions people ask at this point</h2>
+<h3>Why only 32 classes? Why no five-fold symmetry?</h3>
+<p>Because the pattern has to repeat and fill space without gaps. Only rotations by a half, third, quarter and sixth of a turn are compatible with a repeating lattice. You can tile a floor with rectangles, triangles, squares and hexagons, but not with regular pentagons. Combining the allowed rotations with mirrors and inversion gives exactly 32 possibilities.</p>
+<h3>Do I have to memorise the tables?</h3>
+<p>No. Remember the method and three patterns: isotropic (two constants), cubic (three), and the trigonal pattern of quartz and lithium niobate, where c₁₄ couples stretching to shear. Everything else can be looked up or regenerated with the symmetry sieve figure in this station.</p>
+<h3>Is a piezoelectric ceramic a crystal?</h3>
+<p>It is made of many small crystals pointing in all directions, so before poling it is isotropic on average and not piezoelectric. Poling gives it one special axis. Its tables then have the same pattern as a hexagonal 6mm crystal such as zinc oxide: five elastic, three piezoelectric and two permittivity constants.</p>
+<h3>Why does symmetry matter for a device designer?</h3>
+<p>It tells you in advance which waves can be driven. A zero in the piezoelectric table means a certain strain produces no electric field, so electrodes cannot reach that wave on that cut. Whole families of cuts are ruled in or out before any calculation.</p>
+<h2>11. Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. Silicon is cubic with c₁₁ = 16.57, c₁₂ = 6.39 and c₄₄ = 7.96 (×10¹⁰ N/m²). Is it isotropic?</summary><p>An isotropic solid has c₄₄ = (c₁₁ − c₁₂)/2. Here (c₁₁ − c₁₂)/2 = 5.09, not 7.96. The anisotropy ratio 2c₄₄/(c₁₁ − c₁₂) = 1.56; it would be 1 for an isotropic solid. Cubic does not mean isotropic for elastic waves.</p></details>
+<details class="q"><summary>Problem 2. Which of these can be piezoelectric: silicon, gallium arsenide, quartz, table salt, zinc oxide, diamond?</summary><p>Gallium arsenide, quartz and zinc oxide. Silicon, salt and diamond each have a centre of symmetry, which forbids the effect. Gallium arsenide has the same atom positions as silicon but two different atoms, and that difference removes the centre.</p></details>
+<details class="q"><summary>Problem 3. How many independent piezoelectric constants do quartz, lithium niobate, zinc oxide and gallium arsenide have?</summary><p>Quartz (class 32): two. Lithium niobate (class 3m): four. Zinc oxide (class 6mm): three. Gallium arsenide (class 4̄3m): one. More symmetry leaves fewer constants.</p></details>
+<details class="q"><summary>Problem 4. A crystal has a two-fold rotation axis along z. Show without matrices that c₁₄ must be zero.</summary><p>A half turn about z sends x to −x and y to −y, and leaves z alone. In four-index form c₁₄ is c with indices x, x, y, z. It contains x twice, y once and z once, so the half turn multiplies it by (−1)×(−1)×(−1) = −1. The crystal is unchanged by the turn, so c₁₄ must equal −c₁₄, which is only possible if it is zero. The same counting works for every entry: an odd number of flipped indices means zero.</p></details>
+<details class="q"><summary>Problem 5. How many independent elastic constants do triclinic, monoclinic, orthorhombic, hexagonal, cubic and isotropic materials have?</summary><p>21, 13, 9, 5, 3 and 2. Each step up in symmetry removes constants. Trigonal crystals such as quartz and lithium niobate have 6.</p></details>
 <div class="quiz" data-quiz="ch4"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch4">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch3">← Chapter 3</a><a class="btn primary" href="#ch5">Next: bulk acoustic waves →</a></div>
@@ -1409,6 +1484,21 @@ body.sp-open main{padding-bottom:230px}
 <li>LiNbO₃ reaches K²<sub>BAW</sub> near 30 percent; quartz, langasite and GaAs are weak couplers.</li>
 </ul></div>
 <details class="q"><summary>Check yourself: a transducer launches a beam along a direction where the Poynting angle is 6°. Where does the energy arrive after 10 mm?</summary><p>About 10 mm × tan 6° ≈ 1.05 mm to the side of where the wave vector points. A receiver placed straight ahead would miss part of the beam, which is why cuts with zero Poynting angle are preferred.</p></details>
+<h2>Questions people ask at this point</h2>
+<h3>Why exactly three bulk waves?</h3>
+<p>A point in a solid can move in three independent directions, so there are three independent ways to vibrate for each direction of travel. In a liquid, which cannot resist shear, two of them disappear and only the longitudinal wave is left.</p>
+<h3>What does “quasi” mean in quasi-longitudinal?</h3>
+<p>In an isotropic solid the motion is exactly along the direction of travel or exactly across it. In a crystal, the stiffness pulls the motion a few degrees away from those ideal directions, except along special symmetry directions. The waves are named for what they mostly are. Along a symmetry axis the “quasi” disappears and the modes are called pure.</p>
+<h3>If the energy does not travel along the wave vector, where does my beam go?</h3>
+<p>It walks off sideways at the power flow angle, which can be several degrees. On a slowness curve, the energy direction is the perpendicular to the curve at your point. Where the curve is locally a circle, the two directions coincide. Device designers pick such directions so the beam hits the second transducer.</p>
+<h3>Is a large K always better?</h3>
+<p>For wide-band filters and strong sensors, yes. For narrow, stable resonators, no: strongly coupled materials tend to drift with temperature and their electrodes reflect the wave strongly. The right K is the one that matches the bandwidth you need.</p>
+<h2>Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. Silicon has c₁₁ = 16.57, c₁₂ = 6.39, c₄₄ = 7.95 (×10¹⁰ N/m²) and ρ = 2329 kg/m³. Find the bulk speeds along the cube edge [100].</summary><p>Along a cube edge the Christoffel table is already diagonal. v_L = √(c₁₁/ρ) = 8,434.8 m/s. Both shear waves have v_T = √(c₄₄/ρ) = 5,842.5 m/s.</p></details>
+<details class="q"><summary>Problem 2. Same crystal, along the face diagonal [110]. Find the three speeds.</summary><p>v_L = √((c₁₁ + c₁₂ + 2c₄₄)/(2ρ)) = 9,133.8 m/s. Shear moving along z: √(c₄₄/ρ) = 5,842.5 m/s. Shear moving in the face: √((c₁₁ − c₁₂)/(2ρ)) = 4,674.9 m/s. The two shear waves now have different speeds, and the longitudinal wave is faster than along [100]. This is anisotropy in numbers.</p></details>
+<details class="q"><summary>Problem 3. A longitudinal wave in aluminium (ρ = 2700 kg/m³, v = 6295 m/s) meets water (ρ = 1000 kg/m³, v = 1480 m/s) head on. How much power is reflected? And against air (Z = 413 kg/m²s)?</summary><p>Z_Al = 17.0×10⁶, Z_water = 1.48×10⁶ kg/m²s. Amplitude reflection = (Z₂ − Z₁)/(Z₂ + Z₁) = −0.84; power reflected = 71 percent. Against air the power reflected is 99.99 percent. A free surface is an almost perfect mirror, which is what makes resonators possible.</p></details>
+<details class="q"><summary>Problem 4. In lithium niobate a shear wave along X travels at 4079.2 m/s with the piezoelectric effect switched off and 4794.8 m/s with it on. What is K²?</summary><p>The stiffened constant is proportional to speed squared, so K² = 1 − (4079.2/4794.8)² = 0.276. About 28 percent of the stiffness this wave feels is electrical in origin.</p></details>
 <div class="quiz" data-quiz="ch5"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch5">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch4">← Chapter 4</a><a class="btn primary" href="#ch6">Next: surface acoustic waves →</a></div>
@@ -1606,6 +1696,21 @@ body.sp-open main{padding-bottom:230px}
 <li>Crystal symmetry and cut decide whether you get a Rayleigh wave, a Bleustein–Gulyaev wave, or a fully coupled wave.</li>
 </ul></div>
 <details class="q"><summary>Check yourself: on which of these would an IDT fail to excite the Rayleigh wave, YX ZnO or YZ LiNbO₃?</summary><p>YX ZnO. There the Rayleigh wave carries no potential, so electrodes on the surface cannot drive it; they drive the Bleustein–Gulyaev wave instead. On YZ LiNbO₃ it is the Rayleigh wave that is piezoelectrically coupled.</p></details>
+<h2>Questions people ask at this point</h2>
+<h3>Why is the Rayleigh wave slower than every bulk wave?</h3>
+<p>A wave that is faster than a bulk wave would shed energy into the depth as that bulk wave, so it could not stay at the surface. Only a wave slower than all bulk waves in that direction is fully trapped. Waves that break this rule do exist; they leak slowly and are called leaky or pseudo surface waves.</p>
+<h3>Why does a metal film slow the wave?</h3>
+<p>A perfect conductor forces the electric potential at the surface to zero. That removes part of the electric restoring force, so the crystal acts a little softer and the wave runs slower. A thin ideal film does this without adding mass; real electrodes add a mass effect on top.</p>
+<h3>Rayleigh or Bleustein–Gulyaev: what is the difference?</h3>
+<p>A Rayleigh wave moves the material in the plane that contains the surface normal and the travel direction: up, down, forward, back. A Bleustein–Gulyaev wave moves it sideways, parallel to the surface, and exists only because of piezoelectricity. It reaches many wavelengths deep and hardly disturbs a liquid on top.</p>
+<h3>Why are only a handful of cuts used in practice?</h3>
+<p>Out of all possible orientations, a useful one must offer several things at once: reasonable coupling, a beam that goes straight, low loss, no nearby unwanted waves, and acceptable temperature behaviour. Very few orientations pass all tests, and wafers are only stocked for those.</p>
+<h2>Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. Estimate the Rayleigh speed in aluminium from v_T = 3220.3 m/s and ν = 0.323, using v_R ≈ v_T(0.87 + 1.12ν)/(1 + ν).</summary><p>(0.87 + 1.12 × 0.323)/(1.323) = 0.9310, so v_R ≈ 2,998 m/s. The exact search in this station gives 2997.9 m/s. The Rayleigh wave is always a few percent slower than the shear wave.</p></details>
+<details class="q"><summary>Problem 2. On YZ lithium niobate the surface wave speed is 3487.76 m/s on a free surface and 3403.75 m/s on a metallised one. Find K².</summary><p>K² = 2(v_free − v_metal)/v_free = 2 × 84.01 / 3487.76 = 4.82 percent.</p></details>
+<details class="q"><summary>Problem 3. What electrode period and finger width are needed for 868 MHz on ST-X quartz, taking 3158 m/s?</summary><p>Period = wavelength = 3158 / 868×10⁶ = 3.638 µm. Finger width = a quarter of that = 0.910 µm. Below one micrometre, ordinary contact lithography is at its limit.</p></details>
+<details class="q"><summary>Problem 4. At 433.92 MHz on 128° YX lithium niobate (3994.8 m/s), roughly how deep does the wave reach, and how does that compare with a 100 nm aluminium electrode?</summary><p>λ = 9.21 µm, and the wave lives within about one wavelength of the surface. The electrode is 100 nm, about 1.1 percent of a wavelength. Thin, but not negligible: electrode thickness of one or two percent of the wavelength already shifts the speed and reflects the wave measurably.</p></details>
 <div class="quiz" data-quiz="ch6"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch6">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch5">← Chapter 5</a><a class="btn primary" href="#ch7">Next: temperature effects →</a></div>
@@ -1673,6 +1778,19 @@ body.sp-open main{padding-bottom:230px}
 <li>Metallising the surface barely changes the speed of a weak coupler but can move its zero-TCD angles noticeably.</li>
 </ul></div>
 <details class="q"><summary>Check yourself: a delay line on LiNbO₃ with TCD = 75 ppm/°C runs at 200 MHz. How far does it move for a 40 °C rise?</summary><p>Δf/f = −75 × 40 = −3000 ppm, so −0.6 MHz. Set the temperature to 65 °C with the first preset to see the same number.</p></details>
+<h2>Questions people ask at this point</h2>
+<h3>Which matters more, the expansion or the speed change?</h3>
+<p>Usually the speed change. Expansion coefficients are around 5 to 15 ppm per degree, while the speed can change by 20 to 90 ppm per degree in strongly coupled crystals. A cut is stable only when the speed happens to rise with temperature by just the amount of the expansion, which is rare.</p>
+<h3>Can a layer on top fix the drift?</h3>
+<p>Yes, and this is how many commercial filters are made. Silicon dioxide gets stiffer when it is warmed, the opposite of almost every other material. A film of it over the electrodes pulls the temperature coefficient towards zero, at the cost of some coupling and extra process steps.</p>
+<h3>Is the temperature behaviour of a finished device the same as that of the bare crystal?</h3>
+<p>No. The electrodes, any coating, the glue and the package all expand differently and stress the chip. A glued sensor often shows more drift from that stress than from the crystal itself. Measure the finished part over temperature before trusting a table value.</p>
+<h2>Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A 433.92 MHz device has a TCD of 75 ppm/°C. How far does its frequency move when it warms by 30 °C?</summary><p>Δf/f = −TCD × ΔT = −75×10⁻⁶ × 30 = −2250 ppm. Δf = −0.00225 × 433.92 MHz = −0.976 MHz. The whole 433 MHz licence-free band is only 1.74 MHz wide.</p></details>
+<details class="q"><summary>Problem 2. A velocity search gives 3490.78 m/s at 15 °C, 3487.76 m/s at 25 °C and 3484.74 m/s at 35 °C (illustrative values). The expansion along the path is 7.5 ppm/°C. Find TCV and TCD.</summary><p>TCV = (v₃₅ − v₁₅)/(20 × v₂₅) = −6.04 / 69,755.2 = −86.6 ppm/°C. TCD = α − TCV = 7.5 − (−86.6) = 94.1 ppm/°C. Note how small the speed change is: six metres per second out of 3488. This is why the speed must be computed to high precision.</p></details>
+<details class="q"><summary>Problem 3. A crystal expands by 15.4, 15.4 and 7.5 ppm/°C along its three axes. Its density is 4700 kg/m³ at 25 °C. What is it at 75 °C?</summary><p>The volume grows by the sum, 38.3 ppm/°C, and the mass stays the same. Over 50 °C the density falls by 38.3×10⁻⁶ × 50 = 0.19 percent, to 4,691.0 kg/m³.</p></details>
+<details class="q"><summary>Problem 4. A quartz cut has its turnover at 25 °C and a second-order coefficient of 0.032 ppm/°C². How far has the delay moved at −20 °C and at +85 °C? Express it as a frequency shift at 433.92 MHz.</summary><p>At −20 °C: 0.032 × 45² = 64.8 ppm, which is 28.1 kHz. At +85 °C: 0.032 × 60² = 115.2 ppm, which is 50.0 kHz. Both shifts have the same sign, because the curve is a parabola.</p></details>
 <div class="quiz" data-quiz="ch7"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch7">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch6">← Chapter 6</a><a class="btn primary" href="#ch8">Next: Love and Lamb waves →</a></div>
@@ -1777,6 +1895,19 @@ body.sp-open main{padding-bottom:230px}
 <li>A thick plate recovers the Rayleigh wave.</li>
 </ul></div>
 <details class="q"><summary>Check yourself: you deposit a layer in which shear waves are faster than in the substrate. Do you get a Love wave?</summary><p>No. Trapping needs the layer to be the slow medium, in the same way that light is guided only in the region of higher refractive index. With a fast layer the energy escapes into the substrate.</p></details>
+<h2>Questions people ask at this point</h2>
+<h3>Why does the Love layer have to be slower than the substrate?</h3>
+<p>Trapping works like light in a glass fibre: the wave is held in the region where it travels slower, and it fades away in the faster region next to it. If the layer were faster, the energy would escape into the substrate and there would be no guided wave.</p>
+<h3>What does “dispersive” change for me in practice?</h3>
+<p>The speed now depends on frequency and on film thickness. A pulse spreads as it travels, group and phase velocity differ, and a few percent of thickness variation across a wafer moves the centre frequency. On the other hand, dispersion gives you a design knob: film thickness tunes both speed and sensitivity.</p>
+<h3>How many Lamb modes will I see?</h3>
+<p>In a plate that is thin compared with the wavelength, only two: one bending and one stretching mode. Each higher mode switches on above its own cut-off, where the plate thickness fits a whole number of half wavelengths of a bulk wave across it. Thick plates at high frequency carry many modes, which is why their measured responses look crowded.</p>
+<h2>Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A layer with a shear speed of 3763.2 m/s sits on a substrate with a shear speed of 5842.5 m/s. In what range must any Love wave speed lie, and how thick must the layer be at 100 MHz before a second mode appears?</summary><p>Between the two shear speeds: faster than 3763.2 and slower than 5842.5 m/s. The second mode appears when the thickness reaches (v₁/2f)/√(1 − v₁²/v₂²) = 18.82 µm / 0.7649 = 24.6 µm. The first mode exists for any thickness, however thin.</p></details>
+<details class="q"><summary>Problem 2. An aluminium plate (E = 74.1 GPa, ν = 0.323, ρ = 2700 kg/m³) is one twentieth of a wavelength thick. Estimate the speed of the bending (A0) wave.</summary><p>For a thin plate, v ≈ k·d·√(E/(12ρ(1 − ν²))), with d the full thickness. k·d = 2π × 0.05 = 0.3142. The square root is 1,598 m/s. So v ≈ 502 m/s. A thin plate bends easily, so its bending wave is very slow, and gets slower the thinner the plate.</p></details>
+<details class="q"><summary>Problem 3. For the same thin plate, estimate the speed of the stretching (S0) wave.</summary><p>v ≈ √(E/(ρ(1 − ν²))) = 5,534 m/s, and it hardly depends on thickness while the plate is thin. The two lowest modes of the same plate differ in speed by a factor of about 11 here.</p></details>
+<details class="q"><summary>Problem 4. A shear-horizontal wave at 100 MHz runs under water (viscosity 0.001 Pa·s, density 1000 kg/m³). How thick is the layer of water that the surface drags along?</summary><p>δ = √(2η/(ρω)) = √(2 × 0.001 / (1000 × 2π × 10⁸)) = 56 nm. Only this very thin layer moves with the surface, which is why sideways waves survive in liquids and why they sense what binds within tens of nanometres of the surface.</p></details>
 <div class="quiz" data-quiz="ch8"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch8">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch7">← Chapter 7</a><a class="btn primary" href="#ch9">Next: BAW and SAW devices →</a></div>
@@ -1909,6 +2040,22 @@ body.sp-open main{padding-bottom:230px}
 </ul></div>
 <h2>Where to go after the last page</h2>
 <p>The fastest way to make this stick is to reproduce one number per chapter yourself, in MATLAB or Octave: the LiNbO₃ bulk speeds of Chapter 5, the isotropic Rayleigh speed 2997.8 m/s, and the Love and Lamb speeds of Chapter 8. The live figures on this page do exactly those calculations, so you can check your code against them.</p>
+<h2>Questions people ask at this point</h2>
+<h3>Why is quartz used for clocks when it couples so weakly?</h3>
+<p>A clock needs stability, not bandwidth. Quartz has very low internal loss, so its resonance is extremely sharp, and it has cuts whose frequency barely changes with temperature. Weak coupling is no handicap when only one frequency is wanted.</p>
+<h3>Why does a plain delay line lose at least 6 dB?</h3>
+<p>A simple comb launches waves equally to the left and to the right, so half the power leaves in the wrong direction: 3 dB. The receiving comb, by the same symmetry, can pick up at most half of what arrives: another 3 dB. Transducers that favour one direction recover most of this.</p>
+<h3>Delay line or resonator for a sensor?</h3>
+<p>A delay line has a long open path, which is good for coatings, liquids and for measuring phase, but it is lossy. A resonator is compact, has low loss and a sharp peak, which is good for wireless reading of frequency, but offers little free surface. Strain and temperature sensors usually use resonators; chemical and biological sensors usually use delay lines.</p>
+<h3>What limits how high in frequency a surface-wave device can go?</h3>
+<p>The finger width, which is a quarter of the wavelength. At 2.5 GHz on a fast substrate it is about 0.4 µm. Beyond that, electrode resistance and lithography cost rise quickly, and bulk-wave thin-film resonators, whose frequency is set by a film thickness instead of a line width, take over.</p>
+<h2>Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. The thickness-shear wave in AT-cut quartz travels at about 3320 m/s. How thick is a 10 MHz disc?</summary><p>The thickness is half a wavelength: t = v/(2f) = 3320 / (2 × 10⁷) = 166 µm. A 100 MHz fundamental would need 16.6 µm, too fragile to handle, which is one reason thin-film resonators were invented.</p></details>
+<details class="q"><summary>Problem 2. A 10 MHz quartz microbalance (ρ = 2648 kg/m³, shear modulus 2.947×10¹⁰ N/m²) gains 1 µg/cm² of mass. By how much does its frequency fall?</summary><p>Δf = −2f₀²·Δm / (A·√(ρμ)). √(ρμ) = 8.834×10⁶ kg/m²s. With Δm/A = 10⁻⁵ kg/m²: Δf = −2 × 10¹⁴ × 10⁻⁵ / 8.834×10⁶ = −226 Hz. A frequency counter resolves 1 Hz easily, so a few nanograms per square centimetre can be seen.</p></details>
+<details class="q"><summary>Problem 3. A watch crystal is 20 ppm fast. How many seconds does the watch gain per day?</summary><p>A day has 86,400 s. 20×10⁻⁶ × 86,400 = 1.73 s per day, close to a minute per month.</p></details>
+<details class="q"><summary>Problem 4. A uniform transducer has 50 finger pairs and works at 200 MHz. Estimate its bandwidth.</summary><p>The response has a sin(x)/x shape. Its first nulls are 2f/N = 8 MHz apart, and the 3 dB width is about 0.885·f/N = 3.54 MHz. Doubling the number of fingers halves the bandwidth.</p></details>
+<details class="q"><summary>Problem 5. A one-port resonator at 433.92 MHz has a 3 dB width of 40 kHz. What is its Q, and for how long does it ring?</summary><p>Q = f/Δf = 433,920 / 40 = 10,848. The stored energy decays with a time constant Q/(2πf) = 3.98 µs. That ringing is what a wireless reader listens to after its own pulse has ended.</p></details>
 <div class="quiz" data-quiz="ch9"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch9">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch8">← Chapter 8</a><a class="btn primary" href="#ch10">Next: design and measurement →</a></div>
@@ -2153,6 +2300,22 @@ body.sp-open main{padding-bottom:230px}
 <details class="q"><summary>Check yourself: a resonator shows f<sub>s</sub> = 433.0 MHz and f<sub>a</sub> = 433.4 MHz. What is k²<sub>eff</sub>?</summary><p>(f<sub>a</sub>² − f<sub>s</sub>²)/f<sub>a</sub>² ≈ 2 × 0.4/433.4 = 0.18 percent. A weak coupler, as expected for quartz. Set the figure to 433 MHz and 0.18 % to see the same spacing.</p></details>
 <details class="q"><summary>Check yourself: the passband ripple of a delay line repeats every 1 MHz. Which path causes it if the acoustic delay is 0.5 µs?</summary><p>Triple transit gives a period of 1/(2τ) = 1 MHz; feedthrough would give 1/τ = 2 MHz. So it is the triple-transit echo.</p></details>
 <details class="q"><summary>Check yourself: you need to weigh a protein layer under water. Rayleigh or Love wave?</summary><p>Love wave. Its motion is parallel to the surface, so it does not radiate sound into the water, and its energy is concentrated in the guiding layer right where the protein binds.</p></details>
+<h2>13. Questions people ask at this point</h2>
+<h3>My measured frequency is lower than v divided by the period. Why?</h3>
+<p>The electrodes. Their mass and the shorting of the surface slow the wave under the transducer, typically by a fraction of a percent to a few percent depending on metal thickness and coupling. Use the speed under the electrode grating, not the free-surface speed, to predict the centre frequency.</p>
+<h3>Why match to 50 ohms at all?</h3>
+<p>Instruments, cables and most antennas are built for 50 ohms. Whatever the device does not accept is reflected and lost, and the reflection also distorts the response. A small matching network of one coil and one capacitor often recovers several decibels.</p>
+<h3>How do I tell the acoustic response from electrical leakage?</h3>
+<p>Electrical feedthrough arrives at once; the acoustic signal arrives after the delay. Transform the measurement to the time domain and the two separate cleanly. Gating out the first few tens of nanoseconds and transforming back shows the true acoustic response.</p>
+<h3>How can one device tell strain from temperature?</h3>
+<p>It cannot with a single reading, because both shift the same frequency. You need two readings that respond differently: two resonators at different angles on the same chip, two wave modes with different coefficients, or one strained and one unstrained reference device. The difference then carries the strain and the common part carries the temperature.</p>
+<h2>14. Practice problems with worked solutions</h2>
+<p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
+<details class="q"><summary>Problem 1. A resonator has its resonance at 433.5 MHz and its anti-resonance at 433.9 MHz. Estimate the effective coupling and the capacitance ratio.</summary><p>K²_eff ≈ (π²/4)(f_p − f_s)/f_p = 2.467 × 0.4 / 433.9 = 0.23 percent. C₀/C_m ≈ f_s/(2(f_p − f_s)) = 542. A small gap between the two frequencies means weak coupling, as expected for quartz.</p></details>
+<details class="q"><summary>Problem 2. An antenna port shows S₁₁ = −10 dB. What fraction of the power is reflected, and what is the standing wave ratio?</summary><p>Power reflected = 10^(−10/10) = 10 percent, so 90 percent is accepted. The amplitude reflection is 10^(−10/20) = 0.316, and the standing wave ratio is (1 + 0.316)/(1 − 0.316) = 1.92. −10 dB is the usual “good enough” line.</p></details>
+<details class="q"><summary>Problem 3. Size a 200 MHz delay line on 128° YX lithium niobate (3994.8 m/s) with 3 mm between transducer centres: wavelength, finger width, delay.</summary><p>λ = 3994.8 / 2×10⁸ = 19.97 µm. Finger width = λ/4 = 4.99 µm. Delay = 0.003 / 3994.8 = 0.751 µs.</p></details>
+<details class="q"><summary>Problem 4. For that delay line, how many degrees does the phase at 200 MHz change if the delay changes by 100 ppm?</summary><p>The path holds f × delay = 2×10⁸ × 0.751×10⁻⁶ = 150.2 cycles, which is 54,070°. A change of 100 ppm is 5.4°. A long path multiplies a tiny change into an easily measured phase shift; this is the working principle of delay-line sensors.</p></details>
+<details class="q"><summary>Problem 5. A reader sends a pulse and environmental radio echoes from up to 150 m away must die out before the sensor answers. How long is that, and how long an acoustic path gives the same delay at 3994.8 m/s?</summary><p>Radio round trip over 150 m: 300 / 3×10⁸ = 1 µs. Acoustic path for 1 µs: 3.99 mm, or half of that if the wave is reflected back to the same transducer. A few millimetres of crystal separate the sensor’s answer from every echo in the surroundings.</p></details>
 <div class="quiz" data-quiz="ch10"></div>
 <p class="note" style="margin-top:12px"><button class="btn" type="button" data-cards="ch10">Review this station as flashcards</button></p>
 <div class="pager"><a class="btn" href="#ch9">← Chapter 9</a><a class="btn primary" href="#exam">Final test →</a></div>
