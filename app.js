@@ -2040,5 +2040,23 @@ function classMap() { const el = document.getElementById('classMap'); if (!el) r
   el.addEventListener('click', e => { const a = e.target.closest('a.cm-t'); if (!a) return; const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return; e.preventDefault(); t.scrollIntoView({ block: 'start' }); t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); });
 }
 
-classTable(); classCatalogue(); classMap(); bulkAxes(); cutTable(); k2Table();
+/* ---------- station 4: put one stiffness entry through one operation ---------- */
+function symTest() { const el = document.getElementById('symTest'); if (!el) return;
+  const PR = [[0, 0], [1, 1], [2, 2], [1, 2], [0, 2], [0, 1]], AX = 'xyz', subs = '₁₂₃₄₅₆';
+  const OPSL = [['Half turn about z', [[0, -1], [1, -1], [2, 1]]], ['Half turn about x', [[0, 1], [1, -1], [2, -1]]], ['Half turn about y', [[0, -1], [1, 1], [2, -1]]], ['Mirror across z (flips z)', [[0, 1], [1, 1], [2, -1]]], ['Mirror across x (flips x)', [[0, -1], [1, 1], [2, 1]]], ['Quarter turn about z', [[1, 1], [0, -1], [2, 1]]], ['Inversion through the centre', [[0, -1], [1, -1], [2, -1]]]];
+  let I = 0, J = 3, op = 0; const idx = (a, b) => PR.findIndex(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a)), nm = (i, j) => 'c' + subs[Math.min(i, j)] + subs[Math.max(i, j)];
+  el.innerHTML = `<div class="st-wrap"><div class="st-grid" role="grid" aria-label="Stiffness entries"></div><div class="st-side"><label>Operation <select>${OPSL.map((o, k) => `<option value="${k}">${o[0]}</option>`).join('')}</select></label><div class="st-out" aria-live="polite"></div></div></div>`;
+  const grid = el.querySelector('.st-grid'), out = el.querySelector('.st-out'), sel = el.querySelector('select');
+  const verdict = (i, j) => { const L = PR[i].concat(PR[j]), m = OPSL[op][1], nl = L.map(a => m[a][0]), sg = L.reduce((s, a) => s * m[a][1], 1), i2 = idx(nl[0], nl[1]), j2 = idx(nl[2], nl[3]), same = (Math.min(i, j) === Math.min(i2, j2) && Math.max(i, j) === Math.max(i2, j2)); return { L, m, nl, sg, i2, j2, same, kind: same ? (sg > 0 ? 'kfree' : 'kzero') : (sg > 0 ? 'keq' : 'kneg') }; };
+  const paint = () => { let hs = '<span class="st-h"></span>' + [1, 2, 3, 4, 5, 6].map(n => `<span class="st-h">${n}</span>`).join('');
+    for (let i = 0; i < 6; i++) { hs += `<span class="st-h">${i + 1}</span>`; for (let j = 0; j < 6; j++) { const v = verdict(i, j); hs += `<button type="button" class="st-c ${v.kind}${(i === I && j === J) || (i === J && j === I) ? ' on' : ''}" data-i="${i}" data-j="${j}" aria-label="${nm(i, j)}">${v.kind === 'kzero' ? '0' : v.kind === 'kneg' ? '−' : v.kind === 'keq' ? '=' : '·'}</button>`; } }
+    grid.innerHTML = hs; const v = verdict(I, J), n = v.L.filter(a => v.m[a][1] < 0).length;
+    const letters = v.L.map(a => `<span class="st-l${v.m[a][1] < 0 || v.m[a][0] !== a ? ' ch' : ''}">${AX[a]}<small>→ ${v.m[a][1] < 0 ? '−' : ''}${AX[v.m[a][0]]}</small></span>`).join('');
+    const msg = v.kind === 'kzero' ? `<b>${nm(I, J)} must be zero.</b> It comes back as its own negative, and only zero equals its own negative.` : v.kind === 'kfree' ? `<b>${nm(I, J)} is not restricted</b> by this operation. It comes back as itself.` : v.kind === 'keq' ? `<b>${nm(I, J)} = ${nm(v.i2, v.j2)}.</b> The operation turns one into the other with a plus sign, so they must be equal.` : `<b>${nm(I, J)} = −${nm(v.i2, v.j2)}.</b> The operation turns one into the other with a minus sign, so they must be equal and opposite.`;
+    out.innerHTML = `<p class="st-t">${nm(I, J)}: row ${AX[PR[I][0]]}${AX[PR[I][1]]}, column ${AX[PR[J][0]]}${AX[PR[J][1]]}</p><div class="st-ls">${letters}</div><p>Minus signs collected: ${n}. Total factor: ${v.sg > 0 ? '+1' : '−1'}.</p><p class="st-v ${v.kind}">${msg}</p>`; };
+  grid.addEventListener('click', e => { const b = e.target.closest('.st-c'); if (!b) return; I = +b.dataset.i; J = +b.dataset.j; paint(); });
+  sel.addEventListener('change', () => { op = +sel.value; paint(); }); paint();
+}
+
+classTable(); classCatalogue(); classMap(); symTest(); bulkAxes(); cutTable(); k2Table();
 boot();

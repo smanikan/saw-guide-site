@@ -305,20 +305,63 @@
 <details class="q"><summary>Check yourself: is class 4/m piezoelectric, and how many elastic constants does it have?</summary><p>The slash-m means a mirror across the axis, which together with the four-fold axis gives a centre. So it is not piezoelectric. It is tetragonal with a bare axis, so it has seven elastic constants.</p></details>
 <details class="q"><summary>Check yourself: which family is 6̄m2, and can it be poled?</summary><p>The main axis is six-fold, so it is hexagonal with five elastic constants. It is not among the ten classes with a built-in direction, because the bar means the axis is turned upside down by one of its own operations. It is piezoelectric but cannot be pyroelectric.</p></details>
 <details class="q"><summary>Check yourself: a new film material is reported as class 4mm. What can you say before seeing any data?</summary><p>Tetragonal with extra symbols after the axis: six elastic constants. No slash and no bar: no centre, so it is piezoelectric. One axis with only mirrors containing it: it has a built-in direction, so it has stretch-type constants such as e₃₃ and may be ferroelectric. Barium titanate is the classic example.</p></details>
-<h2 id="s29">11. All 32 classes, one by one</h2>
+<h2 id="s29">11. How a table gets filled: why zero, why equal, why negative</h2>
+<div class="plain"><h3 id="s30">In plain words</h3>
+<p>Every entry of a property table has to pass one test, once for each symmetry operation of the crystal: do the operation and the entry must come out unchanged. The test has only three outcomes. The entry must be zero, it must equal another entry, or it must be equal and opposite to another entry. That is the whole story behind the dots, the repeated letters and the minus signs.</p></div>
+<h3 id="s31">What one entry stands for</h3>
+<p>Rows and columns 1 to 6 stand for the pairs xx, yy, zz, yz, xz and xy. The entry c₁₄ tells you how much pull along x (the pair xx) you get from a shear in the yz plane. So c₁₄ carries four letters: x, x, y, z. Every stiffness entry carries four letters in this way, two from its row and two from its column.</p>
+<h3 id="s32">Start: nothing is forced</h3>
+<p>With no symmetry at all, the 21 entries on and above the diagonal are 21 different numbers.</p>
+<h3 id="s33">Why some entries are zero</h3>
+<p>Take a half turn about z. It sends x to −x and y to −y and leaves z alone. Each entry is multiplied by −1 once for every x or y among its four letters.</p>
+<div class="tbl"><table>
+<tr><th>Entry</th><th>Its four letters</th><th class="num">Letters that flip</th><th class="num">Factor</th><th>Result</th></tr>
+<tr><td>c₁₁</td><td>x x x x</td><td class="num">4</td><td class="num">+1</td><td>survives</td></tr>
+<tr><td>c₁₄</td><td>x x y z</td><td class="num">3</td><td class="num">−1</td><td>must be zero</td></tr>
+<tr><td>c₁₆</td><td>x x x y</td><td class="num">4</td><td class="num">+1</td><td>survives</td></tr>
+<tr><td>c₄₅</td><td>y z x z</td><td class="num">2</td><td class="num">+1</td><td>survives</td></tr>
+</table></div>
+<p>The crystal looks the same after the half turn, so each entry must equal itself after the turn. For c₁₄ that reads c₁₄ = −c₁₄, and the only number equal to its own negative is zero. In physical terms a zero means that this strain cannot produce that stress, because the crystal has no way of choosing which direction the result should point.</p>
+<h3 id="s34">Why some entries are equal</h3>
+<p>A quarter turn about z sends the x axis to where the y axis was. It turns c₁₁ into c₂₂, c₁₃ into c₂₃ and c₄₄ into c₅₅. Nothing may change, so the two members of each pair must be the same number. In the patterns they get the same letter.</p>
+<h3 id="s35">Why some entries are negative</h3>
+<p>The same quarter turn sends y to −x. An entry that swaps partners and collects an odd number of minus signs on the way must be equal and opposite to its partner. The entry c₁₆ (letters x x x y) turns into c₂₆ (letters y y y x) with one minus sign, so c₂₆ = −c₁₆.</p>
+<h3 id="s36">Try it: put any entry through any operation</h3>
+<p>Choose an entry in the grid and an operation. The panel shows the four letters, which of them change, the total sign, and the verdict.</p>
+<p>The grid shows the verdict for all 36 positions at once for the chosen operation: a small dot means not restricted, 0 means forced to zero, = means forced equal to another entry, and − means forced equal and opposite to another entry.</p>
+<div id="symTest"></div>
+<h3 id="s37">Quartz as the worked case</h3>
+<p>Quartz has a three-fold axis along z. A third of a turn does not simply swap axes; it mixes x and y with the cosine and sine of 120°. Running every entry through that test gives three relations that define the trigonal pattern.</p>
+<div class="tbl"><table>
+<tr><th>Relation</th><th>What it means</th></tr>
+<tr><td>c₂₄ = −c₁₄</td><td>Stretching along x shears the yz plane one way; stretching along y shears it the other way</td></tr>
+<tr><td>c₅₆ = c₁₄</td><td>The same constant also links the two other shears</td></tr>
+<tr><td>c₆₆ = (c₁₁ − c₁₂)/2</td><td>Not a free number: the plane across the axis behaves isotropically</td></tr>
+</table></div>
+<p>The minus sign in the first line has a simple reason. Stretch quartz equally along x and y at the same time. That deformation looks identical from all three positions of the three-fold axis, so it cannot produce a shear that points in one particular direction. The two contributions therefore have to cancel, which is only possible if they are equal and opposite.</p>
+<h3 id="s38">The piezoelectric table follows the same test with three letters</h3>
+<p>A piezoelectric entry has one letter for the electric direction and two for the stress, three in total. Inversion flips all three, giving a factor of −1 for every entry, so a crystal with a centre has an empty piezoelectric table. A stiffness entry has four letters, inversion gives +1, and the stiffness never notices a centre. That one count explains rule 2 of the previous section.</p>
+<div class="key"><h3 id="s39">How to read any pattern on this page</h3>
+<ul>
+<li>A dot is an entry forced to zero.</li>
+<li>A repeated letter marks entries forced to be equal.</li>
+<li>A minus sign marks an entry forced to be equal and opposite to the one with the same letter.</li>
+<li>Symmetry decides the pattern only. The numbers behind the letters come from measurement.</li>
+</ul></div>
+<h2 id="s40">12. All 32 classes, one by one</h2>
 <p>Each entry below gives the operations that define the class, the number of independent constants, and the pattern of the three property tables. The patterns are not typed in: they are produced on this page by applying the operations to a general table and keeping what survives, the same sieve as in section 4. A dot is an entry forced to zero. Entries that share a letter are equal, and a minus sign means equal and opposite.</p>
 <p>Two points to keep in mind when reading the patterns. In the trigonal and hexagonal classes the entry c₆₆ has its own letter but is not independent: it equals (c₁₁ − c₁₂)/2. And the [e] table lists stress constants; in the strain-constant table [d] some of the same positions carry an extra factor of two.</p>
 <div id="classCatalogue"></div>
-<h2 id="s30">12. Questions people ask at this point</h2>
-<h3 id="s31">Why only 32 classes? Why no five-fold symmetry?</h3>
+<h2 id="s41">13. Questions people ask at this point</h2>
+<h3 id="s42">Why only 32 classes? Why no five-fold symmetry?</h3>
 <p>Because the pattern has to repeat and fill space without gaps. Only rotations by a half, third, quarter and sixth of a turn are compatible with a repeating lattice. You can tile a floor with rectangles, triangles, squares and hexagons, but not with regular pentagons. Combining the allowed rotations with mirrors and inversion gives exactly 32 possibilities.</p>
-<h3 id="s32">Do I have to memorise the tables?</h3>
+<h3 id="s43">Do I have to memorise the tables?</h3>
 <p>No. Remember the method and three patterns: isotropic (two constants), cubic (three), and the trigonal pattern of quartz and lithium niobate, where c₁₄ couples stretching to shear. Everything else can be looked up or regenerated with the symmetry sieve figure in this station.</p>
-<h3 id="s33">Is a piezoelectric ceramic a crystal?</h3>
+<h3 id="s44">Is a piezoelectric ceramic a crystal?</h3>
 <p>It is made of many small crystals pointing in all directions, so before poling it is isotropic on average and not piezoelectric. Poling gives it one special axis. Its tables then have the same pattern as a hexagonal 6mm crystal such as zinc oxide: five elastic, three piezoelectric and two permittivity constants.</p>
-<h3 id="s34">Why does symmetry matter for a device designer?</h3>
+<h3 id="s45">Why does symmetry matter for a device designer?</h3>
 <p>It tells you in advance which waves can be driven. A zero in the piezoelectric table means a certain strain produces no electric field, so electrodes cannot reach that wave on that cut. Whole families of cuts are ruled in or out before any calculation.</p>
-<h2 id="s35">13. Practice problems with worked solutions</h2>
+<h2 id="s46">14. Practice problems with worked solutions</h2>
 <p>Try each one on paper before opening the solution. The numbers are chosen so that a pocket calculator is enough.</p>
 <details class="q"><summary>Problem 1. Silicon is cubic with c₁₁ = 16.57, c₁₂ = 6.39 and c₄₄ = 7.96 (×10¹⁰ N/m²). Is it isotropic?</summary><p>An isotropic solid has c₄₄ = (c₁₁ − c₁₂)/2. Here (c₁₁ − c₁₂)/2 = 5.09, not 7.96. The anisotropy ratio 2c₄₄/(c₁₁ − c₁₂) = 1.56; it would be 1 for an isotropic solid. Cubic does not mean isotropic for elastic waves.</p></details>
 <details class="q"><summary>Problem 2. Which of these can be piezoelectric: silicon, gallium arsenide, quartz, table salt, zinc oxide, diamond?</summary><p>Gallium arsenide, quartz and zinc oxide. Silicon, salt and diamond each have a centre of symmetry, which forbids the effect. Gallium arsenide has the same atom positions as silicon but two different atoms, and that difference removes the centre.</p></details>
