@@ -427,6 +427,13 @@ button:hover > .eqz i:nth-child(2){animation-delay:-.2s}button:hover > .eqz i:nt
 body.sp-open main{padding-bottom:230px}
 @media (max-width:600px){#spCap{font-size:16px}.sp-sec{margin-left:8px}}
 @media (prefers-reduced-motion:reduce){.spbar,button:hover > .eqz i{animation:none}}
+
+/* stacked fractions in displayed equations */
+.eq{line-height:3}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .14em;white-space:nowrap}
+.fr > span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em .08em}
+.fr > span:last-child{padding:.1em .3em 0}
+.fr .fr{font-size:.86em}
 </style>
 </head>
 <body>
@@ -678,7 +685,7 @@ body.sp-open main{padding-bottom:230px}
 <li><b>Phase velocity v</b>: how fast the pattern moves. It is fixed by the material (Chapter 2).</li>
 <li><b>Wavenumber k = 2π/λ</b>: every wave is written as e<sup>ik(vt − x)</sup>, a pattern moving along +x at speed v.</li>
 </ul>
-<div class="eq"><i>v</i> = <i>f</i> <i>λ</i> &nbsp;&nbsp;&nbsp; <i>λ</i> = <i>v</i> / <i>f</i></div>
+<div class="eq"><i>v</i> = <i>f</i> <i>λ</i> &nbsp;&nbsp;&nbsp; <i>λ</i> = <span class="fr"><span><i>v</i></span><span><i>f</i></span></span></div>
 <figure class="fig" data-scene="waveanat">
   <canvas></canvas>
   <div class="ctl">
@@ -722,7 +729,7 @@ body.sp-open main{padding-bottom:230px}
 <h2>Why acoustic devices are small</h2>
 <p>Bulk waves in solids travel at 10³ to 10⁴ m/s; light travels at 3 × 10⁸ m/s. At 100 MHz that means a 3 m electromagnetic wavelength against 30 µm for a 3000 m/s acoustic wave, a factor of 10⁵. A component that has to be about a wavelength long therefore shrinks from metres to tens of micrometres.</p>
 <p>For an electrode pattern with equal finger width and gap, one wavelength spans two fingers and two gaps:</p>
-<div class="eq"><i>λ</i> = 2 × (width + spacing) = 4 <i>W</i><sub>e</sub> &nbsp;&nbsp;&nbsp; <i>f</i> = <i>v</i> / <i>λ</i></div>
+<div class="eq"><i>λ</i> = 2 × (width + spacing) = 4 <i>W</i><sub>e</sub> &nbsp;&nbsp;&nbsp; <i>f</i> = <span class="fr"><span><i>v</i></span><span><i>λ</i></span></span></div>
 <figure class="fig" data-scene="scale">
   <canvas></canvas>
   <div class="ctl">
@@ -818,7 +825,7 @@ body.sp-open main{padding-bottom:230px}
 
 <h2>Equations of motion</h2>
 <p>If the stress were the same on opposite faces the cube would feel no net force. A net force arises only when stress changes from one face to the opposite one. Summing those differences in each direction and applying F = ma, per unit volume, gives three equations:</p>
-<div class="eq">∂<i>σ</i><sub>x</sub>/∂<i>x</i> + ∂<i>τ</i><sub>xy</sub>/∂<i>y</i> + ∂<i>τ</i><sub>xz</sub>/∂<i>z</i> + <i>f</i><sub>x</sub> = <i>ρ</i> ∂²<i>u</i><sub>x</sub>/∂<i>t</i>²<br>∂<i>τ</i><sub>xy</sub>/∂<i>x</i> + ∂<i>σ</i><sub>y</sub>/∂<i>y</i> + ∂<i>τ</i><sub>yz</sub>/∂<i>z</i> + <i>f</i><sub>y</sub> = <i>ρ</i> ∂²<i>u</i><sub>y</sub>/∂<i>t</i>²<br>∂<i>τ</i><sub>xz</sub>/∂<i>x</i> + ∂<i>τ</i><sub>yz</sub>/∂<i>y</i> + ∂<i>σ</i><sub>z</sub>/∂<i>z</i> + <i>f</i><sub>z</sub> = <i>ρ</i> ∂²<i>u</i><sub>z</sub>/∂<i>t</i>²</div>
+<div class="eq"><span class="fr"><span>∂<i>σ</i><sub>x</sub></span><span>∂<i>x</i></span></span> + <span class="fr"><span>∂<i>τ</i><sub>xy</sub></span><span>∂<i>y</i></span></span> + <span class="fr"><span>∂<i>τ</i><sub>xz</sub></span><span>∂<i>z</i></span></span> + <i>f</i><sub>x</sub> = <i>ρ</i> <span class="fr"><span>∂²<i>u</i><sub>x</sub></span><span>∂<i>t</i>²</span></span><br><span class="fr"><span>∂<i>τ</i><sub>xy</sub></span><span>∂<i>x</i></span></span> + <span class="fr"><span>∂<i>σ</i><sub>y</sub></span><span>∂<i>y</i></span></span> + <span class="fr"><span>∂<i>τ</i><sub>yz</sub></span><span>∂<i>z</i></span></span> + <i>f</i><sub>y</sub> = <i>ρ</i> <span class="fr"><span>∂²<i>u</i><sub>y</sub></span><span>∂<i>t</i>²</span></span><br><span class="fr"><span>∂<i>τ</i><sub>xz</sub></span><span>∂<i>x</i></span></span> + <span class="fr"><span>∂<i>τ</i><sub>yz</sub></span><span>∂<i>y</i></span></span> + <span class="fr"><span>∂<i>σ</i><sub>z</sub></span><span>∂<i>z</i></span></span> + <i>f</i><sub>z</sub> = <i>ρ</i> <span class="fr"><span>∂²<i>u</i><sub>z</sub></span><span>∂<i>t</i>²</span></span></div>
 <p>Left side: net force per volume from the stresses, plus any body force f. Right side: mass per volume times acceleration. u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub> are the displacements of the material point. This is Newton’s second law with stress gradients playing the role of force.</p>
 
 <h2>Strain: how displacement varies from point to point</h2>
@@ -850,7 +857,7 @@ body.sp-open main{padding-bottom:230px}
 
 <h3>Isotropic materials: two constants</h3>
 <p>If the material behaves the same in every direction, only two numbers survive. They are written either as c₁₁ and c₄₄, as the Lamé constants λ<sub>L</sub> and μ<sub>L</sub>, or as Young’s modulus E and Poisson’s ratio ν.</p>
-<div class="eq"><i>λ</i><sub>L</sub> = <i>Eν</i> / ((1+<i>ν</i>)(1−2<i>ν</i>)) &nbsp;&nbsp; <i>μ</i><sub>L</sub> = <i>E</i> / (2(1+<i>ν</i>)) &nbsp;&nbsp; <i>c</i><sub>11</sub> = <i>λ</i><sub>L</sub>+2<i>μ</i><sub>L</sub> &nbsp;&nbsp; <i>c</i><sub>12</sub> = <i>λ</i><sub>L</sub> &nbsp;&nbsp; <i>c</i><sub>44</sub> = <i>μ</i><sub>L</sub></div>
+<div class="eq"><i>λ</i><sub>L</sub> = <span class="fr"><span><i>Eν</i></span><span>(1+<i>ν</i>)(1−2<i>ν</i>)</span></span> &nbsp;&nbsp; <i>μ</i><sub>L</sub> = <span class="fr"><span><i>E</i></span><span>2(1+<i>ν</i>)</span></span> &nbsp;&nbsp; <i>c</i><sub>11</sub> = <i>λ</i><sub>L</sub>+2<i>μ</i><sub>L</sub> &nbsp;&nbsp; <i>c</i><sub>12</sub> = <i>λ</i><sub>L</sub> &nbsp;&nbsp; <i>c</i><sub>44</sub> = <i>μ</i><sub>L</sub></div>
 <figure class="fig" data-scene="isocalc">
   <canvas></canvas>
   <div class="ctl">
@@ -874,8 +881,8 @@ body.sp-open main{padding-bottom:230px}
 
 <h2>The governing equation for acoustic waves in an elastic solid</h2>
 <p>Pack the derivatives into an operator matrix and the whole derivation becomes matrix multiplication:</p>
-<div class="eq">{<i>S</i>} = [∇<sub>s</sub>]<sup>T</sup>{<i>u</i>} &nbsp;&nbsp;&nbsp; [∇<sub>s</sub>]{<i>T</i>} + {<i>f</i>} = <i>ρ</i> ∂²{<i>u</i>}/∂<i>t</i>² &nbsp;&nbsp;&nbsp; {<i>T</i>} = [<i>c</i>]{<i>S</i>}</div>
-<div class="eq">[∇<sub>s</sub>] [<i>c</i>] [∇<sub>s</sub>]<sup>T</sup> {<i>u</i>} + {<i>f</i>} = <i>ρ</i> ∂²{<i>u</i>}/∂<i>t</i>²</div>
+<div class="eq">{<i>S</i>} = [∇<sub>s</sub>]<sup>T</sup>{<i>u</i>} &nbsp;&nbsp;&nbsp; [∇<sub>s</sub>]{<i>T</i>} + {<i>f</i>} = <i>ρ</i> <span class="fr"><span>∂²{<i>u</i>}</span><span>∂<i>t</i>²</span></span> &nbsp;&nbsp;&nbsp; {<i>T</i>} = [<i>c</i>]{<i>S</i>}</div>
+<div class="eq">[∇<sub>s</sub>] [<i>c</i>] [∇<sub>s</sub>]<sup>T</sup> {<i>u</i>} + {<i>f</i>} = <i>ρ</i> <span class="fr"><span>∂²{<i>u</i>}</span><span>∂<i>t</i>²</span></span></div>
 <p>[∇<sub>s</sub>] is a 3×6 array of ∂/∂x, ∂/∂y, ∂/∂z placed so that its transpose turns displacements into the six strains (the table above) and it turns the six stresses into three net forces (the equations of motion). Three steps chained together: displacement → strain → stress → force.</p>
 <h3>Worked example: waves along x in LiTaO₃</h3>
 <ol class="steps">
@@ -919,7 +926,7 @@ body.sp-open main{padding-bottom:230px}
 
 <h2>Governing equations for waves in a piezoelectric solid</h2>
 <p>Acoustic waves are about 10⁵ times slower than light, so the electric field keeps up instantly and can be treated as static. It then comes from a scalar potential, {E} = −[∇]<sup>T</sup>{φ}, and with no free charge inside the crystal Gauss’s law says the divergence of D is zero. Insert the constitutive relations:</p>
-<div class="eq">[∇<sub>s</sub>][<i>c</i>][∇<sub>s</sub>]<sup>T</sup>{<i>u</i>} + [∇<sub>s</sub>][<i>e</i>]<sup>T</sup>[∇]<sup>T</sup>{<i>φ</i>} = <i>ρ</i> ∂²{<i>u</i>}/∂<i>t</i>²<br>[∇][<i>e</i>][∇<sub>s</sub>]<sup>T</sup>{<i>u</i>} − [∇][<i>ϵ</i>][∇]<sup>T</sup>{<i>φ</i>} = 0</div>
+<div class="eq">[∇<sub>s</sub>][<i>c</i>][∇<sub>s</sub>]<sup>T</sup>{<i>u</i>} + [∇<sub>s</sub>][<i>e</i>]<sup>T</sup>[∇]<sup>T</sup>{<i>φ</i>} = <i>ρ</i> <span class="fr"><span>∂²{<i>u</i>}</span><span>∂<i>t</i>²</span></span><br>[∇][<i>e</i>][∇<sub>s</sub>]<sup>T</sup>{<i>u</i>} − [∇][<i>ϵ</i>][∇]<sup>T</sup>{<i>φ</i>} = 0</div>
 <p>Four equations, four unknowns: u<sub>x</sub>, u<sub>y</sub>, u<sub>z</sub> and φ. The second equation lets you express φ through the displacements; substituting it into the first gives the elastic problem again with a larger effective stiffness. Running the LiTaO₃ example with coupling, the L wave stays at 5592.4 m/s while the T waves rise from 3327.5 to 3338.1 m/s and from 3745.4 to 4171.8 m/s. That increase is piezoelectric stiffening.</p>
 
 <h2>Unit analysis</h2>
@@ -1426,7 +1433,7 @@ body.sp-open main{padding-bottom:230px}
 
 <h2>Piezoelectric stiffening and the coupling coefficient</h2>
 <p>In a piezoelectric crystal the wave drags an electric field along with it, and that field pushes back. The result is the same Christoffel problem with an effectively larger stiffness, [c] plus a term built from [e] and [ϵ] along the direction of travel. The effect is quantified by comparing the speed with and without the coupling:</p>
-<div class="eq"><i>K</i>²<sub>BAW</sub> = 1 − ( <i>v</i><sub>unstiffened</sub> / <i>v</i><sub>stiffened</sub> )²</div>
+<div class="eq"><i>K</i>²<sub>BAW</sub> = 1 − ( <span class="fr"><span><i>v</i><sub>unstiffened</sub></span><span><i>v</i><sub>stiffened</sub></span></span> )²</div>
 <h3>Things to try in the figure</h3>
 <ul>
 <li><b>Lithium niobate, XY section, 0°.</b> The L wave is untouched at 6572 m/s. The two T waves jump from 3445 to 4079 m/s and from 4105 to 4795 m/s, K ≈ 0.54 and 0.52.</li>
@@ -1437,14 +1444,14 @@ body.sp-open main{padding-bottom:230px}
 </ul>
 <h3>How it is derived</h3>
 <p>Take the two governing equations of Chapter 2 with the plane-wave form for both the displacement and the potential. The electrical equation gives the potential in terms of the displacements, because for a plane wave [l<sub>v</sub>][ϵ][l<sub>v</sub>]<sup>T</sup> is a single number (l<sub>v</sub> being the direction as a row vector). Substituting back:</p>
-<div class="eq">( [<i>l</i>][<i>c</i>][<i>l</i>]<sup>T</sup> + [<i>l</i>][<i>e</i>]<sup>T</sup>{<i>l</i><sub>v</sub>} {<i>l</i><sub>v</sub>}<sup>T</sup>[<i>e</i>][<i>l</i>]<sup>T</sup> / ϵ<sub>l</sub> − <i>ρv</i>²[<i>I</i>] ) {<i>u</i>} = 0 <small>the stiffened Christoffel equation, with ϵ<sub>l</sub> the permittivity along the direction of travel</small></div>
+<div class="eq">( [<i>l</i>][<i>c</i>][<i>l</i>]<sup>T</sup> + <span class="fr"><span>[<i>l</i>][<i>e</i>]<sup>T</sup>{<i>l</i><sub>v</sub>} {<i>l</i><sub>v</sub>}<sup>T</sup>[<i>e</i>][<i>l</i>]<sup>T</sup></span><span>ϵ<sub>l</sub></span></span> − <i>ρv</i>²[<i>I</i>] ) {<i>u</i>} = 0 <small>the stiffened Christoffel equation, with ϵ<sub>l</sub> the permittivity along the direction of travel</small></div>
 <p>The added term is never negative, so stiffening can only raise speeds. It depends on direction through [l], so the effect is direction dependent, and it vanishes for any wave whose strain is not coupled by [e] to a field along the direction of travel.</p>
 <h3>Largest K²<sub>BAW</sub> in each section, computed from the constants of Chapter 4</h3>
 <div class="tbl" id="k2Table"></div>
 <p class="note">Maximum over direction and over the three waves, pairing the waves by speed order.</p>
 <h2>Acoustic impedance: what happens at a boundary</h2>
 <p>When a bulk wave meets a boundary between two materials, part goes through and part comes back. One number per material decides the split: the <b>acoustic impedance</b> Z = ρv, density times wave speed, in units of rayl (kg/m²s; 1 MRayl = 10⁶). It measures how much stress it takes to move the material at a given particle velocity.</p>
-<div class="eq"><i>r</i> = (<i>Z</i><sub>2</sub> − <i>Z</i><sub>1</sub>) / (<i>Z</i><sub>2</sub> + <i>Z</i><sub>1</sub>) &nbsp;&nbsp;&nbsp; power reflected = <i>r</i>² &nbsp;&nbsp;&nbsp; power transmitted = 4<i>Z</i><sub>1</sub><i>Z</i><sub>2</sub> / (<i>Z</i><sub>1</sub> + <i>Z</i><sub>2</sub>)² <small>stress amplitude, wave arriving at right angles</small></div>
+<div class="eq"><i>r</i> = <span class="fr"><span><i>Z</i><sub>2</sub> − <i>Z</i><sub>1</sub></span><span><i>Z</i><sub>2</sub> + <i>Z</i><sub>1</sub></span></span> &nbsp;&nbsp;&nbsp; power reflected = <i>r</i>² &nbsp;&nbsp;&nbsp; power transmitted = <span class="fr"><span>4<i>Z</i><sub>1</sub><i>Z</i><sub>2</sub></span><span>(<i>Z</i><sub>1</sub> + <i>Z</i><sub>2</sub>)²</span></span> <small>stress amplitude, wave arriving at right angles</small></div>
 <figure class="fig" data-scene="interface">
   <canvas></canvas>
   <div class="ctl">
@@ -1559,7 +1566,7 @@ body.sp-open main{padding-bottom:230px}
 <li><b>Metallised surface.</b> A thin, massless metal film shorts the surface: φ = 0 at z = 0.</li>
 </ul>
 <p>Shorting the surface removes part of the piezoelectric stiffening, so the wave slows down. The size of that drop is how the coupling coefficient of a SAW is defined:</p>
-<div class="eq"><i>K</i>²<sub>SAW</sub> = 2 ( 1 − <i>v</i><sub>metallised</sub> / <i>v</i><sub>free</sub> )</div>
+<div class="eq"><i>K</i>²<sub>SAW</sub> = 2 ( 1 − <span class="fr"><span><i>v</i><sub>metallised</sub></span><span><i>v</i><sub>free</sub></span></span> )</div>
 <figure class="fig" data-scene="metal">
   <canvas></canvas>
   <div class="ctl">
@@ -1724,7 +1731,7 @@ body.sp-open main{padding-bottom:230px}
 
 <h2>TCD and TCV</h2>
 <p>The delay is τ = l / v<sub>s</sub>. Differentiating with respect to temperature gives the relation the chapter is built on:</p>
-<div class="eq">TCD = (1/<i>τ</i>) d<i>τ</i>/d<i>T</i> &nbsp;&nbsp; TCV = (1/<i>v</i><sub>s</sub>) d<i>v</i><sub>s</sub>/d<i>T</i> &nbsp;&nbsp; TCD = <i>α</i> − TCV</div>
+<div class="eq">TCD = <span class="fr"><span>1</span><span><i>τ</i></span></span> <span class="fr"><span>d<i>τ</i></span><span>d<i>T</i></span></span> &nbsp;&nbsp; TCV = <span class="fr"><span>1</span><span><i>v</i><sub>s</sub></span></span> <span class="fr"><span>d<i>v</i><sub>s</sub></span><span>d<i>T</i></span></span> &nbsp;&nbsp; TCD = <i>α</i> − TCV</div>
 <p>α is the thermal expansion coefficient along the direction of travel. A cut has zero TCD when the speed change exactly makes up for the expansion. Frequency moves opposite to delay: Δf/f = −Δτ/τ.</p>
 <figure class="fig" data-scene="tcd">
   <canvas></canvas>
@@ -1747,7 +1754,7 @@ body.sp-open main{padding-bottom:230px}
 <li>Run the Chapter 6 velocity search three times, at 15, 25 and 35 °C.</li>
 <li>Take the centred difference:</li>
 </ol>
-<div class="eq">TCV ≈ [ <i>v</i><sub>s</sub>(35 °C) − <i>v</i><sub>s</sub>(15 °C) ] / [ 20 °C · <i>v</i><sub>s</sub>(25 °C) ] &nbsp;&nbsp; TCD ≈ <i>α</i>(25 °C) − TCV</div>
+<div class="eq">TCV ≈ <span class="fr"><span><i>v</i><sub>s</sub>(35 °C) − <i>v</i><sub>s</sub>(15 °C)</span><span>20 °C · <i>v</i><sub>s</sub>(25 °C)</span></span> &nbsp;&nbsp; TCD ≈ <i>α</i>(25 °C) − TCV</div>
 <p>The effect is a few parts per million per degree, so the velocity has to be found to about 0.001 m/s. Where that precision is too slow to reach, the result is smoothed with a running average, which is why published TCD plots often show a noisy trace and a smooth one.</p>
 
 <h3>Why two parts per million matter</h3>
@@ -1867,7 +1874,7 @@ body.sp-open main{padding-bottom:230px}
 <p>When the film is the slower material, additional guided modes appear above certain thicknesses, as they do for Love waves. The second one is called the <b>Sezawa wave</b>. It is faster than the first Rayleigh-type mode and, at the right thickness, can couple more strongly, which makes it attractive for high-frequency film devices. The coupling of any of these modes depends strongly on h/λ and on whether the electrodes sit on top of the film or at the interface.</p>
 <h2>A surface next to a liquid</h2>
 <p>A surface moving sideways drags the liquid next to it. The motion does not travel far: it dies away over the <b>viscous penetration depth</b></p>
-<div class="eq"><i>δ</i> = √( <i>η</i> / (π <i>f</i> <i>ρ</i>) ) <small>η viscosity, ρ density of the liquid, f frequency</small></div>
+<div class="eq"><i>δ</i> = √( <span class="fr"><span><i>η</i></span><span>π <i>f</i> <i>ρ</i></span></span> ) <small>η viscosity, ρ density of the liquid, f frequency</small></div>
 <p>Only that thin entrained layer loads the wave, which is why shear-horizontal devices survive in liquids and why their response measures the product of density and viscosity.</p>
 <figure class="fig" data-scene="liquid">
   <canvas></canvas>
@@ -1921,7 +1928,7 @@ body.sp-open main{padding-bottom:230px}
 
 <h2>BAW device 1: the quartz disc resonator</h2>
 <p>A quartz disc with an electrode on each face. The voltage drives a transverse bulk wave across the thickness; it reflects from both faces and resonates when half a wavelength fits in the thickness. The frequency is therefore set by a bulk shear speed from Chapter 5 and by how thick the disc is.</p>
-<div class="eq"><i>f</i><sub>0</sub> ≈ <i>v</i><sub>T</sub> / (2 <i>t</i>) <small>t is the plate thickness, v<sub>T</sub> the speed of the shear wave travelling along the plate normal for that cut</small></div>
+<div class="eq"><i>f</i><sub>0</sub> ≈ <span class="fr"><span><i>v</i><sub>T</sub></span><span>2 <i>t</i></span></span> <small>t is the plate thickness, v<sub>T</sub> the speed of the shear wave travelling along the plate normal for that cut</small></div>
 <figure class="fig" data-scene="qcm">
   <canvas></canvas>
   <div class="ctl">
@@ -2095,7 +2102,7 @@ body.sp-open main{padding-bottom:230px}
   <div class="ro"><div class="cell"><small>Anti-resonance f<sub>a</sub></small><span data-o="fa"></span></div><div class="cell"><small>Spacing f<sub>a</sub> − f<sub>s</sub></small><span data-o="df"></span></div><div class="cell"><small>Capacitance ratio C₀/C₁</small><span data-o="r"></span></div><div class="cell"><small>Width of the resonance, f<sub>s</sub>/Q</small><span data-o="bw"></span></div><div class="cell"><small>Motional resistance (for C₀ = 1 pF)</small><span data-o="R"></span></div></div>
   <figcaption>At f<sub>s</sub> the motional branch conducts freely: the admittance peaks. Slightly higher, at f<sub>a</sub>, the two branches cancel and almost no current flows. The gap between the two is a direct measure of coupling; the sharpness of the peaks measures Q.</figcaption>
 </figure>
-<div class="eq"><i>f</i><sub>s</sub> = 1 / (2π√(<i>L</i><sub>1</sub><i>C</i><sub>1</sub>)) &nbsp;&nbsp; <i>f</i><sub>a</sub> = <i>f</i><sub>s</sub> √(1 + <i>C</i><sub>1</sub>/<i>C</i><sub>0</sub>) &nbsp;&nbsp; <i>k</i>²<sub>eff</sub> = (<i>f</i><sub>a</sub>² − <i>f</i><sub>s</sub>²) / <i>f</i><sub>a</sub>² &nbsp;&nbsp; <i>Q</i> = 2π<i>f</i><sub>s</sub><i>L</i><sub>1</sub> / <i>R</i><sub>1</sub></div>
+<div class="eq"><i>f</i><sub>s</sub> = <span class="fr"><span>1</span><span>2π√(<i>L</i><sub>1</sub><i>C</i><sub>1</sub>)</span></span> &nbsp;&nbsp; <i>f</i><sub>a</sub> = <i>f</i><sub>s</sub> √(1 + <span class="fr"><span><i>C</i><sub>1</sub></span><span><i>C</i><sub>0</sub></span></span>) &nbsp;&nbsp; <i>k</i>²<sub>eff</sub> = <span class="fr"><span><i>f</i><sub>a</sub>² − <i>f</i><sub>s</sub>²</span><span><i>f</i><sub>a</sub>²</span></span> &nbsp;&nbsp; <i>Q</i> = <span class="fr"><span>2π<i>f</i><sub>s</sub><i>L</i><sub>1</sub></span><span><i>R</i><sub>1</sub></span></span></div>
 <ul>
 <li><b>Strong coupling</b> (lithium niobate) pushes f<sub>a</sub> far from f<sub>s</sub>: wide filters are possible.</li>
 <li><b>Weak coupling</b> (quartz) keeps them close: narrow, very stable resonators.</li>
@@ -2215,7 +2222,7 @@ body.sp-open main{padding-bottom:230px}
 
 <h2>8. Strain sensing in more detail</h2>
 <p>Stretching the substrate changes the frequency through two effects at once. The electrode period grows with the strain, which lowers the frequency. And the wave speed itself changes, because a strained crystal has slightly different stiffness (this is governed by the third-order elastic constants, which go beyond the linear theory of Chapter 2). The two are lumped into one measured number, a gauge factor G:</p>
-<div class="eq">Δ<i>f</i> / <i>f</i> = −<i>G</i> <i>ε</i> <small>ε the strain along the wave path; G of order 1, specific to the cut, the direction of strain and the device</small></div>
+<div class="eq"><span class="fr"><span>Δ<i>f</i></span><span><i>f</i></span></span> = −<i>G</i> <i>ε</i> <small>ε the strain along the wave path; G of order 1, specific to the cut, the direction of strain and the device</small></div>
 <figure class="fig" data-scene="strainsens">
   <canvas></canvas>
   <div class="ctl">
@@ -2230,7 +2237,7 @@ body.sp-open main{padding-bottom:230px}
 
 <h2>9. Conductive loads: the acoustoelectric effect</h2>
 <p>A surface wave on a piezoelectric crystal carries an electric field. A thin film with mobile charge on the surface partly screens that field. A perfect conductor shorts it completely (the metallised case of Chapter 6); an insulator leaves it alone; in between, the charges lag behind the wave, which both slows it and absorbs energy from it.</p>
-<div class="eq">Δ<i>v</i>/<i>v</i> = −(<i>K</i>²/2) · <i>σ</i>² / (<i>σ</i>² + <i>σ</i><sub>m</sub>²) &nbsp;&nbsp;&nbsp; attenuation per radian = (<i>K</i>²/2) · <i>σ σ</i><sub>m</sub> / (<i>σ</i>² + <i>σ</i><sub>m</sub>²) &nbsp;&nbsp;&nbsp; <i>σ</i><sub>m</sub> = <i>v</i> (<i>ϵ</i><sub>0</sub> + <i>ϵ</i><sub>substrate</sub>)</div>
+<div class="eq"><span class="fr"><span>Δ<i>v</i></span><span><i>v</i></span></span> = −<span class="fr"><span><i>K</i>²</span><span>2</span></span> · <span class="fr"><span><i>σ</i>²</span><span><i>σ</i>² + <i>σ</i><sub>m</sub>²</span></span> &nbsp;&nbsp;&nbsp; attenuation per radian = <span class="fr"><span><i>K</i>²</span><span>2</span></span> · <span class="fr"><span><i>σσ</i><sub>m</sub></span><span><i>σ</i>² + <i>σ</i><sub>m</sub>²</span></span> &nbsp;&nbsp;&nbsp; <i>σ</i><sub>m</sub> = <i>v</i> (<i>ϵ</i><sub>0</sub> + <i>ϵ</i><sub>substrate</sub>)</div>
 <figure class="fig" data-scene="acel">
   <canvas></canvas>
   <div class="ctl">
