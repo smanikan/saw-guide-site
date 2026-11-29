@@ -1892,20 +1892,51 @@ function spInit() {
       b.addEventListener('click', () => { const t = spSectionText(h2); start(name, [].concat(...[name + '.'].concat(t).map(spSplit)), null); }); h2.appendChild(b); }); });
 }
 
-/* ---------- live viewer count (Supabase Realtime presence). Stays off until both values are filled in. ---------- */
+/* ---------- Supabase: one shared client for the live viewer count and for sign-in ---------- */
 const LIVE = { url: 'https://zvuabfnqpikbyoydnohh.supabase.co', key: 'sb_publishable_g0KHWZGDwNC_tV2SJr3bbg_ORZV13VS', room: 'saw-course' };
+const AUTH = { gate: false, gated: /^(ch([1-9]|10)|exam)$/, store: 'sawcourse.auth' };   // set gate: true once sign-in is confirmed working
+let _sb = null;
+function sb() { return _sb || (_sb = import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({ createClient }) => createClient(LIVE.url, LIVE.key, { auth: { storageKey: AUTH.store, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }))); }
 function liveShow(n) { document.querySelectorAll('.live').forEach(el => { el.hidden = !(n > 0); el.querySelector('span').textContent = n === 1 ? '1 person here now' : n + ' people here now'; }); }
 function liveInit() {
   if (!LIVE.url || !LIVE.key) return;
-  const mk = () => { const p = document.createElement('p'); p.className = 'live'; p.hidden = true; p.innerHTML = '<i aria-hidden="true"></i><span></span>'; p.setAttribute('aria-live', 'off'); return p; };
+  const mk = () => { const p = document.createElement('p'); p.className = 'live'; p.hidden = true; p.innerHTML = '<i aria-hidden="true"></i><span></span>'; return p; };
   const prog = document.querySelector('.rail .prog'); if (prog) prog.after(mk());
   const top = document.querySelector('header.top [data-find]'); if (top) top.before(mk());
   let id = ''; try { id = sessionStorage.getItem('sawcourse.vid') || ''; if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('sawcourse.vid', id); } } catch (e) { id = Math.random().toString(36).slice(2); }
-  import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({ createClient }) => {
-    const ch = createClient(LIVE.url, LIVE.key).channel(LIVE.room, { config: { presence: { key: id } } });
-    ch.on('presence', { event: 'sync' }, () => liveShow(Object.keys(ch.presenceState()).length))
-      .subscribe(async status => { if (status === 'SUBSCRIBED') await ch.track({ at: new Date().toISOString() }); });
-  }).catch(() => { });
+  sb().then(c => { const ch = c.channel(LIVE.room, { config: { presence: { key: id } } });
+    ch.on('presence', { event: 'sync' }, () => liveShow(Object.keys(ch.presenceState()).length)).subscribe(async status => { if (status === 'SUBSCRIBED') await ch.track({ at: new Date().toISOString() }); }); }).catch(() => { });
+}
+/* ---------- sign-in ---------- */
+const hasToken = () => { try { return !!localStorage.getItem(AUTH.store); } catch (e) { return true; } };
+const safeNext = s => /^(index|ch\d+|exam|cards)\.html(#[\w-]+)?$/.test(s || '') ? s : 'ch1.html';
+function authInit() {
+  const page = document.body.dataset.page || 'start', toLogin = () => location.replace('login.html?next=' + encodeURIComponent(HREF(page) + location.hash));
+  if (page === 'login') return loginInit();
+  if (AUTH.gate && AUTH.gated.test(page) && !hasToken()) return toLogin();
+  const slots = []; const mk = () => { const p = document.createElement('p'); p.className = 'acct'; slots.push(p); return p; };
+  const tools = document.querySelector('.rail .tools'); if (tools) tools.after(mk()); const top = document.querySelector('header.top [data-find]'); if (top) top.before(mk());
+  const paint = user => slots.forEach(p => { p.innerHTML = user ? `<span>${esc(user.email || 'Signed in')}</span><button type="button" class="acct-out">Sign out</button>` : '<a href="login.html?next=' + encodeURIComponent(HREF(page)) + '">Sign in</a>'; });
+  paint(null); if (!hasToken()) return;
+  sb().then(c => c.auth.getSession().then(({ data }) => { const s = data && data.session; if (!s) { if (AUTH.gate && AUTH.gated.test(page)) toLogin(); return; } paint(s.user);
+    document.addEventListener('click', e => { if (e.target.closest('.acct-out')) c.auth.signOut().then(() => { location.href = 'index.html'; }); }); })).catch(() => { });
+}
+function loginInit() {
+  const q = new URLSearchParams(location.search), next = safeNext(q.get('next')), box = document.getElementById('provBtns'), msg = document.getElementById('loginMsg'), form = document.getElementById('emailForm');
+  const say = (t, bad) => { msg.textContent = t; msg.className = 'login-msg' + (bad ? ' bad' : ''); msg.hidden = !t; };
+  const back = location.origin + location.pathname + '?next=' + encodeURIComponent(next);
+  const err = q.get('error_description') || new URLSearchParams(location.hash.slice(1)).get('error_description'); if (err) say(err.replace(/\+/g, ' '), true);
+  const PROV = [['google', 'Google'], ['apple', 'Apple'], ['azure', 'Microsoft'], ['github', 'GitHub'], ['facebook', 'Facebook'], ['twitter', 'X'], ['linkedin_oidc', 'LinkedIn'], ['discord', 'Discord'], ['gitlab', 'GitLab'], ['slack_oidc', 'Slack'], ['twitch', 'Twitch'], ['spotify', 'Spotify'], ['notion', 'Notion'], ['bitbucket', 'Bitbucket'], ['zoom', 'Zoom'], ['figma', 'Figma'], ['kakao', 'Kakao']];
+  fetch(LIVE.url + '/auth/v1/settings', { headers: { apikey: LIVE.key } }).then(r => r.json()).then(s => { const ex = s.external || {}, on = PROV.filter(p => ex[p[0]]);
+    box.innerHTML = on.map(p => `<button type="button" class="btn big prov" data-p="${p[0]}">Continue with ${p[1]}</button>`).join('') || '<p class="note">No social sign-in is switched on yet. Use the email link below.</p>';
+    form.hidden = ex.email === false; }).catch(() => { box.innerHTML = '<p class="note">The sign-in service could not be reached. Check your connection and reload.</p>'; });
+  sb().then(c => {
+    c.auth.onAuthStateChange((ev, session) => { if (session) location.replace(next); });
+    c.auth.getSession().then(({ data }) => { if (data && data.session) location.replace(next); });
+    box.addEventListener('click', e => { const b = e.target.closest('.prov'); if (!b) return; say('Opening ' + b.textContent.replace('Continue with ', '') + '…'); c.auth.signInWithOAuth({ provider: b.dataset.p, options: { redirectTo: back } }).then(({ error }) => { if (error) say(error.message, true); }); });
+    form.addEventListener('submit', e => { e.preventDefault(); const em = form.querySelector('input').value.trim(); if (!em) return; const bt = form.querySelector('button'); bt.disabled = true; say('Sending the link…');
+      c.auth.signInWithOtp({ email: em, options: { emailRedirectTo: back } }).then(({ error }) => { bt.disabled = false; if (error) say(error.message, true); else say('Check your inbox: we sent a sign-in link to ' + em + '. Open it on this device.'); }); });
+  }).catch(() => say('The sign-in service could not be loaded. Check your connection and reload.', true));
 }
 
 /* ---------- look and motion: hero lattice, page changes, station headers, scroll reveals ---------- */
@@ -1973,7 +2004,7 @@ function findInit() {
   if (location.hash.length > 1) setTimeout(() => hit(decodeURIComponent(location.hash.slice(1))), 500);
 }
 function fxInit() {
-  heroInit(); stationHeads(); if (typeof spInit === 'function') spInit(); themeInit(); findInit(); liveInit();
+  heroInit(); stationHeads(); if (typeof spInit === 'function') spInit(); themeInit(); findInit(); authInit(); liveInit();
   const rd = document.createElement('div'); rd.id = 'rd'; document.body.appendChild(rd);
   const onScroll = () => { const d = document.documentElement, m = d.scrollHeight - innerHeight; rd.style.transform = `scaleX(${m > 40 ? clamp(scrollY / m, 0, 1) : 0})`; };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { onScroll(); navPill(); }); addEventListener('hashchange', () => setTimeout(onScroll, 60));
